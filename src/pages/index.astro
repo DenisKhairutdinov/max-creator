@@ -1,0 +1,3326 @@
+---
+import {
+  Download,
+  Eye,
+  Factory,
+  Droplets,
+  Sun,
+  Contrast,
+  Hand,
+  RotateCw,
+  Text,
+  Handshake,
+  Image as PhotoIcon,
+  PackageCheck,
+} from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import stockBadge from '../../Frame 6.svg?url'
+import productionBadge from '../../Frame 7.svg?url'
+import stockBadgeSvg from '../../Frame 6.svg?raw'
+import productionBadgeSvg from '../../Frame 7.svg?raw'
+import {
+  logoPositions,
+  modelTop,
+  photoHeight,
+  storyLayout,
+  wordmarkWidth,
+} from '@/lib/story-layout'
+import orangeMark from '@/assets/Group (1).svg?url'
+import orangeWordmark from '@/assets/Group (2).svg?url'
+import whiteMark from '@/assets/Group (3).svg?url'
+import whiteWordmark from '@/assets/Group (4).svg?url'
+import blackMark from '@/assets/Group (5).svg?url'
+import blackWordmark from '@/assets/Group (6).svg?url'
+import '@/styles/global.css'
+
+const contentWidth = storyLayout.width - 2 * storyLayout.padding
+const contentHeight = storyLayout.height - 2 * storyLayout.padding
+
+const palette = [
+  { color: '#ffffff', name: 'Белый', hint: 'Белый фон макета' },
+  { color: '#212121', name: 'Чёрный', hint: 'Чёрный фон макета' },
+  {
+    color: '#bdbdbd',
+    name: 'Серый',
+    hint: 'Серый фон макета',
+  },
+  { color: '#b85533', name: 'Оранжевый', hint: 'Оранжевый фон макета' },
+]
+const stickerPalette = [palette[1], palette[0], palette[2], palette[3]]
+const logoShapes = [
+  { id: 'mark', name: 'Только знак', preview: orangeMark },
+  { id: 'wordmark', name: 'Знак и слово', preview: orangeWordmark },
+]
+const logoColors = [
+  {
+    color: '#b85533',
+    name: 'Оранжевый логотип',
+    mark: orangeMark,
+    wordmark: orangeWordmark,
+  },
+  {
+    color: '#ffffff',
+    name: 'Белый логотип',
+    mark: whiteMark,
+    wordmark: whiteWordmark,
+  },
+  {
+    color: '#212121',
+    name: 'Чёрный логотип',
+    mark: blackMark,
+    wordmark: blackWordmark,
+  },
+]
+const designs = [
+  {
+    id: 'in-stock',
+    name: 'В наличии',
+    hint: 'Макет «В наличии»',
+    Icon: PackageCheck,
+  },
+  {
+    id: 'in-production',
+    name: 'В производстве',
+    hint: 'Макет «В производстве»',
+    Icon: Factory,
+  },
+]
+const leasingCompanies = [
+  { id: 'europlan', name: 'Европлан' },
+  { id: 'sberleasing', name: 'СберЛизинг' },
+]
+const leasingHint = 'Выбрать лизинговую компанию'
+const downloadHint = 'Скачать PNG · 1080 × 1920'
+---
+
+<!doctype html>
+<html lang="ru" data-type="software">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Onest:wght@400;700&family=Oswald:wght@300&display=swap"
+      rel="stylesheet"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Редактор вертикальных сторис 1080 × 1920 для MAX."
+    />
+    <meta name="theme-color" content="#4c4c4c" />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <meta property="og:title" content="Редактор сторис для MAX" />
+    <meta
+      property="og:description"
+      content="Создайте вертикальную сторис в формате 1080 × 1920."
+    />
+    <title>Редактор сторис для MAX</title>
+  </head>
+  <body>
+    <main class="workspace">
+      <div class="editor-frame">
+        <aside class="settings-panel new-settings-panel" aria-label="Новая панель настроек">
+          <section class="settings-group new-settings-section" aria-labelledby="new-setting-photo">
+            <p class="settings-label" id="new-setting-photo">Фотография</p>
+            <div class="settings-options">
+              {[
+                { label: '1:1', height: 1080 },
+                { label: '5:6', height: 1296 },
+              ].map(({ label, height }) => (
+                <Button className="action-button photo-ratio" variant="ghost" size="icon"
+                  aria-label={`Пропорции фото ${label}`} aria-pressed={height === photoHeight}
+                  data-tooltip={`Фото ${label}`} data-proxy-selector={`[data-photo-height="${height}"]`}>
+                  <span class="action-face">{label}</span>
+                </Button>
+              ))}
+            </div>
+            <div class="settings-options">
+              <Button className="action-button" variant="ghost" size="icon"
+                aria-label="Повысить насыщенность фото" aria-pressed="false"
+                data-tooltip="Повысить насыщенность фото" data-proxy-selector=".settings-photo-saturation">
+                <span class="action-face"><Droplets aria-hidden="true" /></span>
+              </Button>
+              <Button className="action-button" variant="ghost" size="icon"
+                aria-label="Повысить яркость фото" aria-pressed="false"
+                data-tooltip="Повысить яркость фото" data-photo-filter="brightness">
+                <span class="action-face"><Sun aria-hidden="true" /></span>
+              </Button>
+              <Button className="action-button" variant="ghost" size="icon"
+                aria-label="Повысить контраст фото" aria-pressed="false"
+                data-tooltip="Повысить контраст фото" data-photo-filter="contrast">
+                <span class="action-face"><Contrast aria-hidden="true" /></span>
+              </Button>
+            </div>
+          </section>
+          <section class="settings-group new-settings-section" aria-labelledby="new-setting-background">
+            <p class="settings-label" id="new-setting-background">Фон</p>
+            <div class="settings-options">
+              {stickerPalette.map(({ color, bottom, name, hint }) => (
+                <Button variant="ghost" size="icon" className="palette-button"
+                  aria-label={name} aria-description={hint} aria-pressed={color === '#ffffff'}
+                  data-tooltip={hint} data-proxy-selector={`[data-story-color="${color}"]`}>
+                  <span class="palette-preview" style={{ background: bottom ? `linear-gradient(to bottom, ${color}, ${bottom})` : color }} />
+                </Button>
+              ))}
+            </div>
+          </section>
+          <section class="settings-group new-settings-section" aria-labelledby="new-setting-model">
+            <p class="settings-label" id="new-setting-model">Модель</p>
+            <input id="new-model-name" class="settings-text" type="text" maxlength="70"
+              aria-label="Название модели" placeholder="Название модели" />
+            <div class="settings-options" role="group" aria-label="Цвет плашки модели">
+              {stickerPalette.map(({ color, bottom, name }, index) => (
+                <Button className="palette-button" variant="ghost" size="icon"
+                  aria-label={`${name} плашка модели`} aria-pressed={index === 0}
+                  data-tooltip={`${name} плашка модели`}
+                  data-proxy-selector={`[data-model-sticker-color="${color}"]`}>
+                  <span class="palette-preview" style={{ background: bottom ? `linear-gradient(to bottom, ${color}, ${bottom})` : color }} />
+                </Button>
+              ))}
+            </div>
+            <div class="new-scale-row">
+              <input id="new-model-scale" class="price-scale" type="range" min="50" max="200" step="5" value="100" aria-label="Размер плашки модели" />
+              <output id="new-model-scale-value" for="new-model-scale">100%</output>
+            </div>
+          </section>
+          <section class="settings-group new-settings-section" aria-labelledby="new-setting-price">
+            <p class="settings-label" id="new-setting-price">Цена</p>
+            <input id="new-model-price" class="settings-text" type="text" inputmode="decimal" maxlength="30"
+              aria-label="Цена" placeholder="Цена" />
+            <div class="settings-options" role="group" aria-label="Цвет плашки цены">
+              {stickerPalette.map(({ color, bottom, name }, index) => (
+                <Button className="palette-button" variant="ghost" size="icon"
+                  aria-label={`${name} плашка цены`} aria-pressed={index === 0}
+                  data-tooltip={`${name} плашка цены`}
+                  data-proxy-selector={`[data-price-color="${color}"]`}>
+                  <span class="palette-preview" style={{ background: bottom ? `linear-gradient(to bottom, ${color}, ${bottom})` : color }} />
+                </Button>
+              ))}
+            </div>
+            <div class="new-scale-row">
+              <input id="new-price-scale" class="price-scale" type="range" min="50" max="200" step="5" value="100" aria-label="Размер плашки цены" />
+              <output id="new-price-scale-value" for="new-price-scale">100%</output>
+            </div>
+          </section>
+          <section class="settings-group new-settings-section status-settings" aria-labelledby="new-setting-status">
+            <p class="settings-label" id="new-setting-status">Статус</p>
+            <div class="status-settings-row">
+            <div class="settings-options" role="group" aria-label="Плашка статуса">
+              {designs.map(({ id, name, Icon }) => (
+                <Button className="action-button" variant="ghost" size="icon"
+                  aria-label={name} aria-pressed={id === 'in-stock'} data-tooltip={name} data-story-design={id}>
+                  <span class="action-face"><Icon aria-hidden="true" /></span>
+                </Button>
+              ))}
+              <Button className="action-button" variant="ghost" size="icon"
+                aria-label="Без плашки" aria-pressed="false" data-tooltip="Без плашки" data-story-design="none">
+                <span class="action-face">×</span>
+              </Button>
+            </div>
+            <div class="settings-options" role="group" aria-label="Цвет плашки статуса">
+              {stickerPalette.map(({ color, bottom, name }, index) => (
+                <Button className="palette-button" variant="ghost" size="icon"
+                  aria-label={`${name} плашка статуса`} aria-pressed={index === 0}
+                  data-tooltip={`${name} плашка статуса`} data-status-color={color}>
+                  <span class="palette-preview" style={{ background: bottom ? `linear-gradient(to bottom, ${color}, ${bottom})` : color }} />
+                </Button>
+              ))}
+            </div>
+            </div>
+          </section>
+          <section class="settings-group new-settings-section characteristics-settings" aria-labelledby="new-setting-characteristics">
+            <p class="settings-label" id="new-setting-characteristics">Характеристики</p>
+            <textarea id="new-model-purpose" class="settings-text characteristics-purpose" rows="2" maxlength="160" aria-label="Назначение" placeholder="Назначение"></textarea>
+            <div class="characteristics-fields">
+              {[
+                { id: 'volume', label: 'Объём', valueLabel: 'Значение объёма' },
+                { id: 'axles', label: 'Оси', valueLabel: 'Значение количества осей' },
+                { id: 'section', label: 'Сечение', valueLabel: 'Значение сечения' },
+              ].map(({ id, label, valueLabel }) => (
+                <>
+                  <input id={`spec-label-${id}`} class="settings-text" type="text" maxlength="30" value={label} aria-label={`Название характеристики: ${label}`} />
+                  <input id={`new-cistern-${id}`} class="settings-text" type="text" maxlength="50" aria-label={valueLabel} placeholder="Значение" />
+                </>
+              ))}
+            </div>
+          </section>
+          <section class="settings-group new-settings-section custom-badges-settings" aria-labelledby="new-setting-badges">
+            <p class="settings-label" id="new-setting-badges">Плашки</p>
+            {[
+              { id: 'subsidy', value: 'Субсидия Минпромторга РФ до 500 000 ₽' },
+              { id: 'registry', value: 'В реестре ПП РФ № 719, госзакупки без ограничений' },
+            ].map(({ id, value }, index) => (
+              <div class="custom-badge-row">
+                <input id={`badge-text-${id}`} class="settings-text" type="text" maxlength="160" value={value}
+                  aria-label={`Текст плашки ${index + 1}`} placeholder={`Текст плашки ${index + 1}`} />
+                <div class="settings-options" role="group" aria-label={`Цвет плашки ${index + 1}`}>
+                  {stickerPalette.map(({ color, bottom, name }, colorIndex) => (
+                    <Button className="palette-button" variant="ghost" size="icon"
+                      aria-label={`${name}: плашка ${index + 1}`} aria-pressed={colorIndex === 0}
+                      data-tooltip={`${name}: плашка ${index + 1}`}
+                      data-proxy-selector={`[data-badge-color-for="${id}"][data-badge-color="${color}"]`}>
+                      <span class="palette-preview" style={{ background: bottom ? `linear-gradient(to bottom, ${color}, ${bottom})` : color }} />
+                    </Button>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </section>
+          <section class="settings-group new-settings-section cta-settings" aria-labelledby="new-setting-cta">
+            <p class="settings-label" id="new-setting-cta">Призыв к действию</p>
+            <textarea id="new-story-cta" class="settings-text characteristics-purpose" rows="2" maxlength="160"
+              aria-label="Призыв к действию" placeholder="Например, оставьте заявку"></textarea>
+          </section>
+          <section class="settings-group new-settings-section footer-settings" aria-labelledby="new-setting-footer">
+            <p class="settings-label" id="new-setting-footer">Футер</p>
+            <div class="footer-contact-fields">
+              <input id="new-manager-phone" class="settings-text" type="tel" maxlength="18" aria-label="Контактный телефон" placeholder="Телефон" />
+              <input id="new-manager-email" class="settings-text" type="email" maxlength="100" aria-label="Электронная почта" placeholder="Электронная почта" />
+              <input id="new-manager-name" class="settings-text" type="text" maxlength="100" aria-label="Имя менеджера" placeholder="Имя менеджера" />
+            </div>
+            <div class="footer-controls">
+            <div class="footer-option-group">
+            <div class="settings-options" role="group" aria-label="Цвет фона футера">
+              {stickerPalette.map(({ color, bottom, name }, index) => (
+                <Button className="palette-button" variant="ghost" size="icon"
+                  aria-label={`${name} фон футера`} aria-pressed={index === 0}
+                  data-tooltip={`${name} фон футера`} data-proxy-selector={`[data-footer-color="${color}"]`}>
+                  <span class="palette-preview" style={{ background: bottom ? `linear-gradient(to bottom, ${color}, ${bottom})` : color }} />
+                </Button>
+              ))}
+            </div>
+            </div>
+            <div class="footer-option-group">
+            <div class="settings-options" role="group" aria-label="Форма и подпись логотипа">
+              {logoShapes.map(({ id, name, preview }, index) => (
+                <Button className="palette-button" variant="ghost" size="icon" aria-label={name}
+                  aria-pressed={index === 0} data-tooltip={name} data-proxy-selector={`[data-logo-shape="${id}"]`}>
+                  <span class="palette-preview logo-shape-preview"><img src={preview} alt="" /></span>
+                </Button>
+              ))}
+              <Button className="action-button" variant="ghost" size="icon" aria-label="Подпись логотипа"
+                aria-pressed="false" data-tooltip="Подпись логотипа" data-proxy-selector=".logo-caption-toggle">
+                <span class="action-face"><Text aria-hidden="true" /></span>
+              </Button>
+            </div>
+            <div class="settings-options" role="group" aria-label="Цвет логотипа">
+              {logoColors.map(({ color, name }, index) => (
+                <Button className="palette-button" variant="ghost" size="icon" aria-label={name}
+                  aria-pressed={index === 0} data-tooltip={name} data-proxy-selector={`[data-logo-color="${color}"]`}>
+                  <span class="palette-preview" style={{ backgroundColor: color }} />
+                </Button>
+              ))}
+            </div>
+            </div>
+            </div>
+          </section>
+        </aside>
+        <aside class="settings-panel legacy-settings-panel" aria-label="Настройки макета" hidden>
+          <div class="settings-group">
+            <div class="settings-fields">
+              <div class="settings-field">
+                <textarea
+                  id="model-purpose"
+                  class="settings-text"
+                  rows="1"
+                  maxlength="160"
+
+                  aria-label="Назначение"
+                  placeholder="Назначение"
+                ></textarea>
+              </div>
+              <div class="settings-field">
+                <input
+                  id="model-name"
+                  class="settings-text"
+                  type="text"
+                  value="ППЦ-32"
+                  maxlength="70"
+                  aria-label="Название модели"
+                  placeholder="Название модели"
+                />
+              </div>
+              <div class="settings-field">
+                <input
+                  id="model-price"
+                  class="settings-text"
+                  type="text"
+                  value="9999999"
+                  inputmode="decimal"
+                  maxlength="30"
+                  aria-label="Цена"
+                  placeholder="Цена"
+                />
+              </div>
+              <div class="settings-field">
+                <input
+                  id="manager-phone"
+                  class="settings-text"
+                  type="tel"
+                  maxlength="18"
+                  aria-label="Контактный телефон"
+                  placeholder="Телефон"
+                />
+              </div>
+              <div class="settings-field">
+                <input
+                  id="manager-email"
+                  class="settings-text"
+                  type="email"
+                  maxlength="100"
+                  aria-label="Электронная почта"
+                  placeholder="Электронная почта"
+                />
+              </div>
+              <div class="settings-field">
+                <input
+                  id="manager-name"
+                  class="settings-text"
+                  type="text"
+                  maxlength="100"
+                  aria-label="Имя менеджера"
+                  placeholder="Имя менеджера"
+                />
+              </div>
+              <div class="settings-field">
+                <input
+                  id="cistern-volume"
+                  class="settings-text"
+                  type="text"
+                  inputmode="decimal"
+                  maxlength="30"
+                  aria-label="Объём цистерны"
+                  placeholder="Объём цистерны"
+                />
+              </div>
+              <div class="settings-field">
+                <input
+                  id="cistern-axles"
+                  class="settings-text"
+                  type="text"
+                  maxlength="50"
+                  aria-label="Количество осей"
+                  placeholder="Количество осей"
+                />
+              </div>
+              <div class="settings-field">
+                <input
+                  id="cistern-section"
+                  class="settings-text"
+                  type="text"
+                  maxlength="50"
+                  aria-label="Тип сечения"
+                  placeholder="Тип сечения"
+                />
+              </div>
+              <div class="settings-field settings-field-wide">
+                <label class="settings-label" for="story-cta">
+                  Призыв к действию
+                </label>
+                <textarea
+                  id="story-cta"
+                  class="settings-text"
+                  rows="2"
+                  maxlength="160"
+                  placeholder="Например, оставьте заявку"
+                ></textarea>
+              </div>
+            </div>
+          </div>
+          <div class="settings-group">
+            <p class="settings-label" id="setting-model-color">
+              Цвет плашки модели
+            </p>
+            <div
+              class="settings-options"
+              role="group"
+              aria-labelledby="setting-model-color"
+            >
+              {stickerPalette.map(({ color, bottom, name }, index) => (
+                <Button
+                  className="palette-button"
+                  variant="ghost"
+                  size="icon"
+                  aria-label={`${name} плашка модели`}
+                  aria-pressed={index === 0}
+                  data-tooltip={`${name} плашка модели`}
+                  data-model-sticker-color={color}
+                >
+                  <span
+                    class="palette-preview"
+                    style={{ background: bottom ? `linear-gradient(to bottom, ${color}, ${bottom})` : color }}
+                  />
+                </Button>
+              ))}
+            </div>
+            <label class="price-scale-label" for="model-scale">
+              Размер плашки модели{' '}
+              <output id="model-scale-value" for="model-scale">
+                100%
+              </output>
+            </label>
+            <input
+              id="model-scale"
+              class="price-scale"
+              type="range"
+              min="50"
+              max="200"
+              step="5"
+              value="100"
+            />
+          </div>
+          <div
+            class="settings-group"
+            role="group"
+            aria-labelledby="setting-price-color"
+          >
+            <p class="settings-label" id="setting-price-color">
+              Цвет плашки цены
+            </p>
+            <div class="settings-options">
+              {stickerPalette.map(({ color, bottom, name }, index) => (
+                <Button
+                  className="palette-button"
+                  variant="ghost"
+                  size="icon"
+                  aria-label={`${name} плашка цены`}
+                  aria-pressed={index === 0}
+                  data-tooltip={`${name} плашка цены`}
+                  data-price-color={color}
+                >
+                  <span
+                    class="palette-preview"
+                    style={{ background: bottom ? `linear-gradient(to bottom, ${color}, ${bottom})` : color }}
+                  />
+                </Button>
+              ))}
+            </div>
+            <label class="price-scale-label" for="price-scale">
+              Размер плашки{' '}
+              <output id="price-scale-value" for="price-scale">
+                100%
+              </output>
+            </label>
+            <input
+              id="price-scale"
+              class="price-scale"
+              type="range"
+              min="50"
+              max="200"
+              step="5"
+              value="100"
+            />
+          </div>
+          <div
+            class="settings-group"
+            role="group"
+            aria-labelledby="setting-footer-color"
+          >
+            <p class="settings-label" id="setting-footer-color">
+              Цвет фона футера
+            </p>
+            <div class="settings-options">
+              {stickerPalette.map(({ color, bottom, name }, index) => (
+                <Button
+                  className="palette-button"
+                  variant="ghost"
+                  size="icon"
+                  aria-label={`${name} фон футера`}
+                  aria-pressed={index === 0}
+                  data-tooltip={`${name} фон футера`}
+                  data-footer-color={color}
+                >
+                  <span
+                    class="palette-preview"
+                    style={{ background: bottom ? `linear-gradient(to bottom, ${color}, ${bottom})` : color }}
+                  />
+                </Button>
+              ))}
+            </div>
+          </div>
+          <div
+            class="settings-group"
+            role="group"
+            aria-labelledby="setting-badges"
+          >
+            <p class="settings-label" id="setting-badges">
+              Плашки
+            </p>
+            <div class="settings-options">
+              <Button
+                className="action-button badge-text-button"
+                variant="ghost"
+                data-badge-toggle="subsidy"
+                aria-pressed="true"
+                aria-label="Субсидия Минпромторга РФ до 500 000 ₽"
+                data-tooltip="Субсидия Минпромторга РФ до 500 000 ₽"
+              >
+                <span class="action-face">Субсидия Минпромторга</span>
+              </Button>
+              <Button
+                className="action-button badge-text-button"
+                variant="ghost"
+                data-badge-toggle="registry"
+                aria-pressed="true"
+                aria-label="В реестре ПП РФ № 719, госзакупки без ограничений"
+                data-tooltip="В реестре ПП РФ № 719, госзакупки без ограничений"
+              >
+                <span class="action-face">Реестр по ПП РФ № 719</span>
+              </Button>
+            </div>
+          </div>
+          {[
+            { id: 'subsidy', label: 'Цвет плашки субсидии' },
+            { id: 'registry', label: 'Цвет плашки ПП' },
+          ].map(({ id, label }) => (
+            <div class="settings-group" role="group" aria-label={label}>
+              <p class="settings-label">{label}</p>
+              <div class="settings-options">
+                {stickerPalette.map(({ color, bottom, name }, index) => (
+                  <Button
+                    className="palette-button"
+                    variant="ghost"
+                    size="icon"
+                    aria-label={`${name}: ${label.toLowerCase()}`}
+                    aria-pressed={index === 0}
+                    data-tooltip={`${name}: ${label.toLowerCase()}`}
+                    data-badge-color-for={id}
+                    data-badge-color={color}
+                  >
+                    <span class="palette-preview" style={{ background: bottom ? `linear-gradient(to bottom, ${color}, ${bottom})` : color }} />
+                  </Button>
+                ))}
+              </div>
+            </div>
+          ))}
+          <div
+            class="settings-group"
+            role="group"
+            aria-labelledby="setting-photo"
+          >
+            <p class="settings-label" id="setting-photo">
+              Фото
+            </p>
+            <div class="settings-options">
+              {[
+                { label: '1:1', height: 1080 },
+                { label: '5:6', height: 1296 },
+              ].map(({ label, height }) => (
+                <Button
+                  className="action-button photo-ratio"
+                  variant="ghost"
+                  size="icon"
+                  aria-label={`Пропорции фото ${label}`}
+                  aria-pressed={height === photoHeight}
+                  data-tooltip={`Фото ${label}`}
+                  data-photo-height={height}
+                >
+                  <span class="action-face">{label}</span>
+                </Button>
+              ))}
+            </div>
+            <div class="settings-options">
+              <Button
+                className="settings-photo-saturation action-button"
+                variant="ghost"
+                size="icon"
+                aria-label="Повысить насыщенность фото"
+                aria-pressed="false"
+                data-tooltip="Повысить насыщенность фото"
+              >
+                <span class="action-face">
+                  <Droplets aria-hidden="true" />
+                </span>
+              </Button>
+            </div>
+          </div>
+          <div
+            class="settings-group"
+            role="group"
+            aria-labelledby="setting-background"
+          >
+            <p class="settings-label" id="setting-background">
+              Фон
+            </p>
+            <div class="settings-options">
+              {stickerPalette.map(({ color, bottom, name, hint }) => (
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="palette-button"
+                  aria-label={name}
+                  aria-description={hint}
+                  aria-pressed={color === '#ffffff'}
+                  data-tooltip={hint}
+                  data-story-color={color}
+                  data-story-color-bottom={bottom}
+                >
+                  <span
+                    class="palette-preview"
+                    style={{
+                      background: bottom
+                        ? `linear-gradient(to bottom, ${color}, ${bottom})`
+                        : color,
+                    }}
+                  />
+                </Button>
+              ))}
+            </div>
+          </div>
+          <div
+            class="settings-group"
+            role="group"
+            aria-labelledby="setting-design"
+          >
+            <p class="settings-label" id="setting-design">
+              Вариант дизайна
+            </p>
+            <div class="settings-options">
+              {designs.map(({ id, name, hint, Icon }) => (
+                <Button
+                  className="action-button"
+                  variant="ghost"
+                  size="icon"
+                  aria-label={name}
+                  aria-description={hint}
+                  aria-pressed={id === 'in-stock'}
+                  data-tooltip={hint}
+                  data-story-design={id}
+                >
+                  <span class="action-face">
+                    <Icon aria-hidden="true" />
+                  </span>
+                </Button>
+              ))}
+              <Button
+                className="action-button leasing-trigger"
+                variant="ghost"
+                size="icon"
+                aria-label="Лизинг"
+                aria-description={leasingHint}
+                data-tooltip={leasingHint}
+                popoverTarget="leasing-companies"
+              >
+                <span class="action-face">
+                  <Handshake aria-hidden="true" />
+                </span>
+              </Button>
+              <div
+                class="leasing-menu"
+                id="leasing-companies"
+                popover="auto"
+                role="group"
+                aria-label="Лизинговая компания"
+              >
+                {leasingCompanies.map(({ id, name }) => (
+                  <Button
+                    className="leasing-option"
+                    variant="ghost"
+                    aria-pressed="false"
+                    data-story-design="leasing"
+                    data-leasing-company={id}
+                  >
+                    {name}
+                  </Button>
+                ))}
+              </div>
+            </div>
+          </div>
+          <div
+            class="settings-group"
+            role="group"
+            aria-labelledby="setting-logo"
+          >
+            <p class="settings-label" id="setting-logo">
+              Логотип
+            </p>
+            <div
+              class="settings-options"
+              role="group"
+              aria-label="Форма логотипа"
+            >
+              {logoShapes.map(({ id, name, preview }, index) => (
+                <Button
+                  className="palette-button"
+                  variant="ghost"
+                  size="icon"
+                  aria-label={name}
+                  aria-pressed={index === 0}
+                  data-tooltip={name}
+                  data-logo-shape={id}
+                >
+                  <span class="palette-preview logo-shape-preview">
+                    <img src={preview} alt="" />
+                  </span>
+                </Button>
+              ))}
+              <Button
+                className="action-button logo-caption-toggle"
+                variant="ghost"
+                size="icon"
+                aria-label="Подпись логотипа"
+                aria-pressed="false"
+                data-tooltip="Подпись логотипа"
+              >
+                <span class="action-face">
+                  <Text aria-hidden="true" />
+                </span>
+              </Button>
+            </div>
+            <div
+              class="settings-options"
+              role="group"
+              aria-label="Цвет логотипа"
+            >
+              {logoColors.map(({ color, name, mark, wordmark }, index) => (
+                <Button
+                  className="palette-button"
+                  variant="ghost"
+                  size="icon"
+                  aria-label={name}
+                  aria-pressed={index === 0}
+                  data-tooltip={name}
+                  data-logo-mark={mark}
+                  data-logo-wordmark={wordmark}
+                  data-logo-color={color}
+                >
+                  <span
+                    class="palette-preview"
+                    style={{ backgroundColor: color }}
+                  />
+                </Button>
+              ))}
+            </div>
+          </div>
+        </aside>
+        <div
+          class="story"
+          data-design="in-stock"
+          data-model-side="right"
+          role="group"
+          aria-label="Холст сторис 1080 на 1920 пикселей"
+          style={{
+            '--story-padding-inline': `${(storyLayout.padding / storyLayout.width) * 100}%`,
+            '--story-padding-block': `${(storyLayout.padding / storyLayout.height) * 100}%`,
+            '--story-logo-height': `${(storyLayout.logoHeight / contentHeight) * 100}%`,
+            '--story-wordmark-width': `${(wordmarkWidth / contentWidth) * 100}%`,
+            '--story-model-top': `calc(${((modelTop(photoHeight) - storyLayout.padding) / contentHeight) * 100}% - var(--story-content-shift, 0cqw))`,
+            '--story-caption-width': `${(360 / contentWidth) * 100}%`,
+          }}
+        >
+          <div
+            class="story-backgrounds"
+            style={{ background: palette[0].color }}
+            aria-hidden="true"
+          ></div>
+          <div
+            class="story-photo"
+            style={{ aspectRatio: `${storyLayout.width} / ${photoHeight}` }}
+            role="group"
+            aria-label="Область фото"
+            aria-description="Перетащите фото внутри рамки или сдвиньте стрелками."
+            tabindex="-1"
+          >
+            <canvas
+              width={storyLayout.width}
+              height={photoHeight}
+              aria-hidden="true"
+            ></canvas>
+            <input
+              class="story-photo-input"
+              type="file"
+              accept="image/*"
+              hidden
+            />
+            <Button
+              className="story-photo-upload"
+              variant="ghost"
+              aria-label="Загрузить фото"
+            >
+              <svg class="story-photo-outline" aria-hidden="true">
+                <defs>
+                  <mask id="photo-outline-mask" maskUnits="userSpaceOnUse">
+                    <rect class="photo-mask-base" fill="white" />
+                    <rect class="photo-mask-purpose" fill="black" />
+                    <rect class="photo-mask-name" fill="black" />
+                  </mask>
+                </defs>
+                <rect
+                  x="1"
+                  y="1"
+                  rx="23"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-dasharray="16 9"
+                  mask="url(#photo-outline-mask)"
+                />
+              </svg>
+              <PhotoIcon className="story-photo-icon" aria-hidden="true" />
+            </Button>
+            <span class="story-photo-drag-hint" aria-hidden="true">
+              <Hand size={18} />
+            </span>
+            <p class="story-photo-status" role="status"></p>
+          </div>
+          <div class="story-manager-background" aria-hidden="true"></div>
+          <div class="story-content">
+            <canvas
+              class="story-purpose-canvas"
+              width="400"
+              height="84"
+              aria-hidden="true"
+            ></canvas>
+            <div
+              class="story-purpose-panel"
+              tabindex="0"
+              role="group"
+              aria-label="Назначение и характеристики. Слева. Используйте стрелки для перемещения"
+            >
+              <img
+                class="story-stock-badge"
+                src={stockBadge}
+                data-stock-src={stockBadge}
+                data-production-src={productionBadge}
+                data-stock-svg={stockBadgeSvg}
+                data-production-svg={productionBadgeSvg}
+                alt="В наличии"
+                draggable="false"
+              />
+              <p class="story-purpose-edit"></p>
+            </div>
+            <canvas
+              class="story-cta"
+              width="960"
+              height="64"
+              role="slider"
+              tabindex="0"
+              aria-label="Положение призыва к действию. Перетащите или используйте стрелки"
+              aria-valuemin="0"
+              aria-valuemax="2"
+              aria-valuenow="0"
+              aria-valuetext="Слева"
+              hidden
+            ></canvas>
+            <canvas
+              class="story-manager"
+              width="432"
+              height="132"
+              aria-label="Контакты менеджера"
+              tabindex="0"
+              role="button"
+              hidden
+            ></canvas>
+            <canvas
+              class="story-specifications"
+              width="400"
+              height="92"
+              aria-label="Характеристики цистерны"
+            ></canvas>
+            <canvas
+              class="story-details"
+              width="960"
+              height="480"
+              aria-label="Цена, характеристики, отметки, призыв к действию и контакты"
+            ></canvas>
+            <canvas
+              class="story-model"
+              width="672"
+              height="360"
+              aria-hidden="true"
+            ></canvas>
+            <div
+              class="story-model-editor"
+              data-alignment="right"
+              style={{ '--model-position': '100%' }}
+              tabindex="0"
+              role="group"
+              aria-label="Плашка модели. Перетаскивайте мышью, вращайте колёсиком или перемещайте стрелками"
+              hidden
+            >
+              <div class="story-text-field">
+                <p class="story-name-edit"></p>
+              </div>
+            </div>
+            <div
+              class="story-logo-position"
+              role="slider"
+              tabindex="0"
+              aria-label="Положение логотипа"
+              aria-valuemin="0"
+              aria-valuemax={logoPositions.length - 1}
+              aria-valuenow="0"
+              aria-valuetext={logoPositions[0]}
+            >
+              <img
+                class="story-logo"
+                src={orangeMark}
+                alt=""
+                draggable="false"
+              />
+              <span class="story-logo-caption" hidden>
+                Завод-производитель спецтехники
+              </span>
+            </div>
+          </div>
+          <canvas
+            class="story-price-sticker"
+            width="320"
+            height="100"
+            tabindex="0"
+            role="group"
+            aria-label="Плашка цены. Перетаскивайте мышью, вращайте колёсиком или перемещайте стрелками"
+            hidden
+          ></canvas>
+          <span
+            class="story-sticker-hint story-price-hint"
+            aria-hidden="true"
+            hidden
+          >
+            <Hand className="story-sticker-hint-hand" />
+            <RotateCw className="story-sticker-hint-rotate" />
+          </span>
+          <span
+            class="story-sticker-hint story-model-hint"
+            aria-hidden="true"
+            hidden
+          >
+            <Hand className="story-sticker-hint-hand" />
+            <RotateCw className="story-sticker-hint-rotate" />
+          </span>
+          <div
+            class="story-viewer-guide"
+            id="story-viewer-guide"
+            aria-hidden="true"
+          >
+            <div class="story-viewer-progress">
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <div class="story-viewer-header">
+              <span class="story-viewer-avatar"></span>
+              <span class="story-viewer-author">
+                <strong>Имя автора</strong>
+                <small>Недавно</small>
+              </span>
+              <span class="story-viewer-menu">⋮</span>
+              <span class="story-viewer-close">×</span>
+            </div>
+          </div>
+        </div>
+        <div class="preview-actions">
+          <Button
+            className="action-button download-button"
+            variant="ghost"
+            size="icon"
+            aria-label="Скачать макет в PNG"
+            aria-description={downloadHint}
+            data-tooltip={downloadHint}
+          >
+            <span class="action-face">
+              <Download aria-hidden="true" />
+            </span>
+          </Button>
+          <Button
+            className="action-button viewer-guide-toggle"
+            variant="ghost"
+            size="icon"
+            aria-label="Интерфейс MAX"
+            aria-controls="story-viewer-guide"
+            aria-pressed="true"
+            data-tooltip="Интерфейс MAX"
+          >
+            <span class="action-face">
+              <Eye aria-hidden="true" />
+            </span>
+          </Button>
+        </div>
+      </div>
+      <p class="editor-hint" aria-hidden="true"></p>
+    </main>
+    <script>
+      document.querySelectorAll<HTMLTextAreaElement>('.new-settings-panel .characteristics-purpose').forEach((field) => {
+        let acceptedValue = ''
+        field.addEventListener('focus', () => { acceptedValue = field.value })
+        field.addEventListener('input', () => {
+          const measure = field.cloneNode() as HTMLTextAreaElement
+          const style = getComputedStyle(field)
+          measure.value = field.value
+          measure.style.cssText = `position:fixed;visibility:hidden;left:-9999px;top:0;width:${field.getBoundingClientRect().width}px;height:0;min-height:0;max-height:none;overflow:hidden;`
+          field.parentElement?.append(measure)
+          const padding = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom)
+          const lineHeight = parseFloat(style.lineHeight)
+          const lines = Math.ceil((measure.scrollHeight - padding) / lineHeight)
+          measure.remove()
+          if (lines > 2) field.value = acceptedValue
+          else acceptedValue = field.value
+        })
+      })
+      const normalizeColor = (color: string | null) => color === '#f1f1f1' || color === '#e0e0e0' ? '#bdbdbd' : color
+      const isLightColor = (color: string) => color === '#ffffff' || color === '#bdbdbd'
+      for (const [proxyId, originalId] of [['new-model-name', 'model-name'], ['new-model-scale', 'model-scale'], ['new-model-price', 'model-price'], ['new-price-scale', 'price-scale'], ['new-model-purpose', 'model-purpose'], ['new-story-cta', 'story-cta'], ['new-cistern-volume', 'cistern-volume'], ['new-cistern-axles', 'cistern-axles'], ['new-cistern-section', 'cistern-section'], ['new-manager-phone', 'manager-phone'], ['new-manager-email', 'manager-email'], ['new-manager-name', 'manager-name']]) {
+        const proxy = document.getElementById(proxyId) as HTMLInputElement | HTMLTextAreaElement | null
+        const original = document.getElementById(originalId) as HTMLInputElement | HTMLTextAreaElement | null
+        if (!proxy || !original) continue
+        const sync = () => {
+          if (proxy.value !== original.value) proxy.value = original.value
+          const output = document.getElementById(`${proxyId}-value`)
+          if (output) output.textContent = `${original.value}%`
+        }
+        proxy.addEventListener('input', () => {
+          original.value = proxy.value
+          original.dispatchEvent(new Event('input', { bubbles: true }))
+          sync()
+        })
+        original.addEventListener('input', sync)
+        queueMicrotask(sync)
+      }
+      for (const proxy of document.querySelectorAll<HTMLButtonElement>('[data-proxy-selector]')) {
+        const selector = proxy.dataset.proxySelector
+        const original = selector && document.querySelector<HTMLButtonElement>(selector)
+        if (!original) continue
+        const sync = () => proxy.setAttribute('aria-pressed', original.getAttribute('aria-pressed') ?? 'false')
+        proxy.addEventListener('click', () => original.click())
+        new MutationObserver(sync).observe(original, { attributes: true, attributeFilter: ['aria-pressed'] })
+        sync()
+      }
+      import {
+        logoPositions,
+        modelTop,
+        storyLayout,
+        wordmarkWidth,
+      } from '@/lib/story-layout'
+      import { initStoryPhoto } from '@/lib/story-photo'
+
+      const savedFields = document.querySelectorAll<
+        HTMLInputElement | HTMLTextAreaElement
+      >('.settings-text[id]')
+      const storageKey = 'max-status-maker-fields'
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || '{}')
+        if (saved && typeof saved === 'object' && !Array.isArray(saved)) {
+          for (const field of savedFields) {
+            if (typeof saved[field.id] === 'string')
+              field.value = saved[field.id]
+          }
+        }
+      } catch {
+        // The editor remains usable if browser storage is unavailable.
+      }
+
+      const story = document.querySelector<HTMLElement>('.story')
+      const photoCanvas = story?.querySelector<HTMLCanvasElement>(
+        '.story-photo canvas',
+      )
+      if (story) initStoryPhoto(story, () => void drawDetails())
+      const viewerGuide = document.getElementById('story-viewer-guide')
+      const viewerGuideToggle = document.querySelector('.viewer-guide-toggle')
+      if (viewerGuide && viewerGuideToggle) {
+        viewerGuideToggle.addEventListener('click', () => {
+          viewerGuide.hidden = !viewerGuide.hidden
+          viewerGuideToggle.setAttribute(
+            'aria-pressed',
+            String(!viewerGuide.hidden),
+          )
+        })
+      }
+      const badgeButtons = document.querySelectorAll<HTMLButtonElement>(
+        '[data-badge-toggle]',
+      )
+      for (const button of badgeButtons) {
+        button.addEventListener('click', () => {
+          const pressed = button.getAttribute('aria-pressed') === 'true'
+          button.setAttribute('aria-pressed', String(!pressed))
+          void drawDetails()
+        })
+      }
+      const badgeColorButtons = document.querySelectorAll<HTMLButtonElement>(
+        '[data-badge-color-for]',
+      )
+      const badgeColors: Record<string, string> = {
+        subsidy: '#212121',
+        registry: '#212121',
+      }
+      for (const id of Object.keys(badgeColors)) {
+        const options = [...badgeColorButtons].filter(
+          (button) => button.dataset.badgeColorFor === id,
+        )
+        try {
+          const saved = normalizeColor(localStorage.getItem(`max-status-maker-badge-color-${id}`))
+          if (options.some((button) => button.dataset.badgeColor === saved))
+            badgeColors[id] = saved!
+        } catch {
+          // Use the default when storage is unavailable.
+        }
+        const updateSelection = () => options.forEach((button) =>
+          button.setAttribute('aria-pressed', String(button.dataset.badgeColor === badgeColors[id])),
+        )
+        updateSelection()
+        options.forEach((button) => button.addEventListener('click', () => {
+          badgeColors[id] = button.dataset.badgeColor ?? '#212121'
+          updateSelection()
+          try {
+            localStorage.setItem(`max-status-maker-badge-color-${id}`, badgeColors[id])
+          } catch {
+            // The chosen color still applies to the current session.
+          }
+          void drawDetails()
+        }))
+      }
+      const modelCanvas =
+        document.querySelector<HTMLCanvasElement>('.story-model')
+      const detailsCanvas =
+        document.querySelector<HTMLCanvasElement>('.story-details')
+      const detailsContext = detailsCanvas?.getContext('2d')
+      const managerCanvas =
+        story?.querySelector<HTMLCanvasElement>('.story-manager')
+      const managerContext = managerCanvas?.getContext('2d')
+      const ctaCanvas = story?.querySelector<HTMLCanvasElement>('.story-cta')
+      const ctaContext = ctaCanvas?.getContext('2d')
+      let ctaAlign: CanvasTextAlign = 'left'
+      let footerSwapped = false
+      let ctaIndex = 0
+      const setCtaPosition = (index: number) => {
+        ctaIndex = Math.max(0, Math.min(2, index))
+        ctaAlign = (['left', 'center', 'right'] as const)[ctaIndex]
+        ctaCanvas?.setAttribute('aria-valuenow', String(ctaIndex))
+        ctaCanvas?.setAttribute('aria-valuetext', ['Слева', 'По центру', 'Справа'][ctaIndex])
+        void drawDetails()
+      }
+      if (ctaCanvas) {
+        let drag: { id: number; x: number; start: number } | null = null
+        ctaCanvas.addEventListener('pointerdown', (event) => {
+          if (!event.isPrimary || event.button !== 0) return
+          drag = { id: event.pointerId, x: event.clientX, start: ctaIndex }
+          ctaCanvas.setPointerCapture(event.pointerId)
+          ctaCanvas.setAttribute('data-dragging', '')
+        })
+        ctaCanvas.addEventListener('pointermove', (event) => {
+          if (!drag || drag.id !== event.pointerId) return
+          const width = ctaCanvas.getBoundingClientRect().width
+          const delta = Math.max(-drag.start * width / 2, Math.min((2 - drag.start) * width / 2, event.clientX - drag.x))
+          ctaCanvas.style.translate = `${delta}px 0`
+        })
+        ctaCanvas.addEventListener('pointerup', (event) => {
+          if (!drag || drag.id !== event.pointerId) return
+          const width = ctaCanvas.getBoundingClientRect().width
+          ctaCanvas.style.removeProperty('translate')
+          if (width) setCtaPosition(Math.round(drag.start + (event.clientX - drag.x) / (width / 2)))
+          drag = null
+          ctaCanvas.removeAttribute('data-dragging')
+          ctaCanvas.style.removeProperty('translate')
+        })
+        ctaCanvas.addEventListener('lostpointercapture', () => {
+          drag = null
+          ctaCanvas.removeAttribute('data-dragging')
+        })
+        ctaCanvas.addEventListener('keydown', (event) => {
+          if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+            event.preventDefault()
+            setCtaPosition(ctaIndex + (event.key === 'ArrowLeft' ? -1 : 1))
+          }
+        })
+      }
+      const specsCanvas = story?.querySelector<HTMLCanvasElement>(
+        '.story-specifications',
+      )
+      const specsContext = specsCanvas?.getContext('2d')
+      const priceSticker = story?.querySelector<HTMLCanvasElement>(
+        '.story-price-sticker',
+      )
+      const priceContext = priceSticker?.getContext('2d')
+      const footerColorButtons = document.querySelectorAll<HTMLButtonElement>(
+        '[data-footer-color]',
+      )
+      let footerColor = '#212121'
+      try {
+        const storedColor = localStorage.getItem(
+          'max-status-maker-footer-color',
+        )
+        const savedColor = storedColor === '#eeeeee' ? '#b85533' : normalizeColor(storedColor)
+        if (
+          [...footerColorButtons].some(
+            (button) => button.dataset.footerColor === savedColor,
+          )
+        )
+          footerColor = savedColor!
+      } catch {
+        // The default remains available without browser storage.
+      }
+      const updateFooterColor = () => {
+        const light = isLightColor(footerColor)
+        story?.style.setProperty('--footer-background', footerColor)
+        story?.style.setProperty(
+          '--footer-foreground',
+          light ? '#212121' : '#fff',
+        )
+        story?.setAttribute('data-footer-tone', light ? 'light' : 'dark')
+        story?.setAttribute('data-footer-color', footerColor)
+        footerColorButtons.forEach((button) =>
+          button.setAttribute(
+            'aria-pressed',
+            String(button.dataset.footerColor === footerColor),
+          ),
+        )
+      }
+      updateFooterColor()
+      footerColorButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          footerColor = button.dataset.footerColor ?? '#212121'
+          updateFooterColor()
+          try {
+            localStorage.setItem('max-status-maker-footer-color', footerColor)
+          } catch {
+            // The chosen color still applies to the current session.
+          }
+          void drawDetails()
+        })
+      })
+      const priceHint = story?.querySelector<HTMLElement>('.story-price-hint')
+      let priceHintDismissed = false
+      let priceRotationHint = false
+      let priceRotationLearned = false
+      const priceColorButtons =
+        document.querySelectorAll<HTMLButtonElement>('[data-price-color]')
+      let priceColor = '#212121'
+      try {
+        const savedColor = normalizeColor(localStorage.getItem('max-status-maker-price-color'))
+        if (
+          [...priceColorButtons].some(
+            (button) => button.dataset.priceColor === savedColor,
+          )
+        )
+          priceColor = savedColor!
+      } catch {
+        // The default color remains available without browser storage.
+      }
+      priceColorButtons.forEach((button) => {
+        button.setAttribute(
+          'aria-pressed',
+          String(button.dataset.priceColor === priceColor),
+        )
+        button.addEventListener('click', () => {
+          priceColor = button.dataset.priceColor ?? '#212121'
+          priceColorButtons.forEach((option) =>
+            option.setAttribute('aria-pressed', String(option === button)),
+          )
+          try {
+            localStorage.setItem('max-status-maker-price-color', priceColor)
+          } catch {
+            // The chosen color still applies to the current session.
+          }
+          void drawDetails()
+        })
+      })
+      let priceX = 0.5
+      let priceY = 0.78
+      let priceRotation = 0
+      let priceManuallyPositioned = false
+      const priceScaleInput =
+        document.querySelector<HTMLInputElement>('#price-scale')
+      const priceScaleValue =
+        document.querySelector<HTMLOutputElement>('#price-scale-value')
+      try {
+        const savedScale = Number(
+          localStorage.getItem('max-status-maker-price-scale'),
+        )
+        if (priceScaleInput && savedScale >= 50 && savedScale <= 200)
+          priceScaleInput.value = String(savedScale)
+      } catch {
+        // The default scale remains available without browser storage.
+      }
+      let priceScale = Number(priceScaleInput?.value ?? 100) / 100
+      const positionPriceSticker = () => {
+        if (!priceSticker) return
+        priceSticker.style.left = `${priceX * 100}%`
+        priceSticker.style.top = `${priceY * 100}%`
+        priceSticker.style.rotate = `${priceRotation}deg`
+        priceSticker.style.scale = String(priceScale)
+        if (priceHint) {
+          priceHint.style.left = `${priceX * 100}%`
+          priceHint.style.top = `${priceY * 100}%`
+        }
+      }
+      const updatePriceScale = () => {
+        if (!priceScaleInput) return
+        priceScale = Number(priceScaleInput.value) / 100
+        if (priceScaleValue)
+          priceScaleValue.textContent = `${priceScaleInput.value}%`
+        positionPriceSticker()
+      }
+      updatePriceScale()
+      priceScaleInput?.addEventListener('input', () => {
+        updatePriceScale()
+        if (!priceManuallyPositioned) void drawDetails()
+        try {
+          localStorage.setItem(
+            'max-status-maker-price-scale',
+            priceScaleInput.value,
+          )
+        } catch {
+          // The chosen scale still applies to the current session.
+        }
+      })
+      if (priceSticker && story) {
+        positionPriceSticker()
+        let drag: { id: number; x: number; y: number; moved: boolean } | null =
+          null
+        priceSticker.addEventListener('pointerdown', (event) => {
+          if (!event.isPrimary || event.button !== 0) return
+          priceHintDismissed = true
+          if (priceHint) priceHint.hidden = true
+          const bounds = story.getBoundingClientRect()
+          drag = {
+            id: event.pointerId,
+            x: event.clientX - (bounds.left + priceX * bounds.width),
+            y: event.clientY - (bounds.top + priceY * bounds.height),
+            moved: false,
+          }
+          priceSticker.setPointerCapture(event.pointerId)
+          priceSticker.setAttribute('data-dragging', '')
+        })
+        priceSticker.addEventListener('pointermove', (event) => {
+          if (drag?.id !== event.pointerId) return
+          drag.moved = true
+          priceManuallyPositioned = true
+          const bounds = story.getBoundingClientRect()
+          priceX = Math.max(
+            0,
+            Math.min(1, (event.clientX - bounds.left - drag.x) / bounds.width),
+          )
+          priceY = Math.max(
+            0,
+            Math.min(1, (event.clientY - bounds.top - drag.y) / bounds.height),
+          )
+          positionPriceSticker()
+        })
+        const stopDragging = (event: PointerEvent) => {
+          if (drag?.id !== event.pointerId) return
+          if (drag.moved && !priceRotationLearned) {
+            priceRotationHint = true
+            if (priceHint) {
+              priceHint.dataset.mode = 'rotate'
+              priceHint.hidden = priceSticker.hidden
+            }
+          }
+          drag = null
+          priceSticker.removeAttribute('data-dragging')
+        }
+        priceSticker.addEventListener('pointerup', stopDragging)
+        priceSticker.addEventListener('pointercancel', stopDragging)
+        priceSticker.addEventListener('lostpointercapture', stopDragging)
+        priceSticker.addEventListener(
+          'wheel',
+          (event) => {
+            event.preventDefault()
+            if (!event.deltaY) return
+            priceRotationLearned = true
+            priceRotationHint = false
+            if (priceHint) priceHint.hidden = true
+            priceRotation = (priceRotation + Math.sign(event.deltaY) * 5) % 360
+            positionPriceSticker()
+          },
+          { passive: false },
+        )
+        priceSticker.addEventListener('keydown', (event) => {
+          const stepX = 10 / storyLayout.width
+          const stepY = 10 / storyLayout.height
+          if (event.key === 'ArrowLeft') priceX = Math.max(0, priceX - stepX)
+          else if (event.key === 'ArrowRight')
+            priceX = Math.min(1, priceX + stepX)
+          else if (event.key === 'ArrowUp') priceY = Math.max(0, priceY - stepY)
+          else if (event.key === 'ArrowDown')
+            priceY = Math.min(1, priceY + stepY)
+          else return
+          event.preventDefault()
+          priceHintDismissed = true
+          if (!priceRotationLearned) {
+            priceRotationHint = true
+            if (priceHint) {
+              priceHint.dataset.mode = 'rotate'
+              priceHint.hidden = false
+            }
+          }
+          priceManuallyPositioned = true
+          positionPriceSticker()
+        })
+      }
+      const detailIds = [
+        'model-price',
+        'cistern-volume',
+        'cistern-axles',
+        'cistern-section',
+        'manager-name',
+        'manager-phone',
+        'manager-email',
+        'story-cta',
+      ]
+      const detailFields = detailIds.map(
+        (id) =>
+          document.getElementById(id) as
+            HTMLInputElement | HTMLTextAreaElement | null,
+      )
+      function formatPrice(value: string) {
+        const digits = value.replace(/\s/g, '')
+        return /^\d+$/.test(digits)
+          ? `${digits.replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} ₽`
+          : value
+      }
+
+      function getStickerFontSize(context: CanvasRenderingContext2D) {
+        const name =
+          document
+            .querySelector<HTMLInputElement>('#model-name')
+            ?.value.trim()
+            .replace(/\s+/g, ' ') ?? ''
+        const price = formatPrice(
+          detailFields[0]?.value.trim() ?? '',
+        ).replaceAll('₽', 'Р')
+        const hasGroup =
+          detailFields.slice(1, 4).some((field) => field?.value.trim()) ||
+          Boolean(
+            document
+              .querySelector<HTMLTextAreaElement>('#model-purpose')
+              ?.value.trim(),
+          )
+        const contentWidth = storyLayout.width - 2 * storyLayout.padding
+        const modelMaxWidth = hasGroup ? contentWidth - 536 - 24 : contentWidth
+        context.save()
+        context.font = '300 150px "Oswald"'
+        context.letterSpacing = '-6px'
+        const nameWidth = context.measureText(name).width
+        const priceWidth = context.measureText(price).width
+        context.restore()
+        return Math.min(
+          150,
+          name ? (150 * (modelMaxWidth - 72)) / (nameWidth || 1) : 150,
+          price ? (150 * (contentWidth - 72)) / (priceWidth || 1) : 150,
+        )
+      }
+
+      function wrapStoryText(
+        context: CanvasRenderingContext2D,
+        text: string,
+        maxWidth: number,
+      ) {
+        const lines: string[] = []
+        if (!text.trim()) return lines
+        for (const paragraph of text.trim().split('\n')) {
+          let line = ''
+          for (const word of paragraph.trim().split(/\s+/).filter(Boolean)) {
+            const candidate = line ? `${line} ${word}` : word
+            if (context.measureText(candidate).width <= maxWidth) {
+              line = candidate
+              continue
+            }
+            if (line) lines.push(line)
+            line = ''
+            for (const character of Array.from(word)) {
+              if (
+                line &&
+                context.measureText(line + character).width > maxWidth
+              ) {
+                lines.push(line)
+                line = ''
+              }
+              line += character
+            }
+          }
+          lines.push(line)
+        }
+        return lines
+      }
+      let contentShift = 0
+      async function drawDetails() {
+        if (!detailsContext || !detailsCanvas) return
+        await Promise.all([
+          document.fonts.load('400 32px "Onest"', 'АаZz012 ₽³'),
+          document.fonts.load('400 36px "Onest"', 'АаZz012 ₽³'),
+          document.fonts.load('700 36px "Onest"', 'АаZz012 ₽³'),
+          document.fonts.load('400 42px "Onest"', 'АаZz012 ₽³'),
+          document.fonts.load('700 42px "Onest"', 'АаZz012 ₽³'),
+          document.fonts.load(
+            '700 50px "Onest"',
+            detailFields[7]?.value || 'Призыв к действию',
+          ),
+          document.fonts.load(
+            '300 150px "Oswald"',
+            `${detailFields[0]?.value || 'Цена 0123456789'}${document.querySelector<HTMLInputElement>('#model-name')?.value ?? ''}Р`,
+          ),
+        ])
+        const [
+          price,
+          volume,
+          axles,
+          section,
+          name,
+          phone,
+          email,
+          callToAction,
+        ] = detailFields.map((field) => field?.value.trim() ?? '')
+        const labels = ['volume', 'axles', 'section'].map((id) =>
+          document.querySelector<HTMLInputElement>(`#spec-label-${id}`)?.value.trim() ?? '',
+        )
+        const formattedVolume = labels[0] === 'Объём' && /^\d+(?:[,.]\d+)?$/.test(volume)
+          ? `${volume} м³`
+          : volume
+        const items = [
+          { label: labels[0], value: formattedVolume },
+          { label: labels[1], value: axles },
+          { label: labels[2], value: section },
+        ].filter(({ value }) => value)
+        const badges = [...badgeButtons]
+          .filter((button) => button.getAttribute('aria-pressed') === 'true')
+          .map((button) => ({
+            label: document.querySelector<HTMLInputElement>(`#badge-text-${button.dataset.badgeToggle}`)?.value.trim() ?? '',
+            color: badgeColors[button.dataset.badgeToggle ?? ''] ?? '#212121',
+          })).filter((badge) => badge.label)
+        story?.toggleAttribute('data-badges-column', photoCanvas?.height === photoCanvas?.width)
+        const contacts = [
+          { value: phone, isPhone: true, isName: false },
+          { value: email, isPhone: false, isName: false },
+          { value: name, isPhone: false, isName: true },
+        ].filter((contact) => contact.value)
+        story?.toggleAttribute('data-has-manager', contacts.length > 0)
+        if (managerCanvas && managerContext) {
+          managerCanvas.hidden = contacts.length === 0
+          managerContext.clearRect(
+            0,
+            0,
+            managerCanvas.width,
+            managerCanvas.height,
+          )
+          if (contacts.length) {
+            managerContext.fillStyle =
+              isLightColor(footerColor) ? '#212121' : '#fff'
+            managerContext.textAlign = footerSwapped ? 'left' : 'right'
+            managerContext.textBaseline = 'middle'
+            const nameGap = contacts.length > 1 && contacts.at(-1)?.isName ? 8 : 0
+            const firstY =
+              managerCanvas.height / 2 - ((contacts.length - 1) * 40 + nameGap) / 2
+            contacts.forEach((contact, index) => {
+              managerContext.font = contact.isPhone
+                ? '700 38px "Onest"'
+                : contact.isName
+                  ? '500 35px "Onest"'
+                  : '500 32px "Onest"'
+              managerContext.fillText(
+                contact.value,
+                footerSwapped ? 0 : managerCanvas.width,
+                firstY + index * 40 + (contact.isName && index > 0 ? nameGap : 0),
+                managerCanvas.width,
+              )
+            })
+          }
+        }
+        const { width, height } = detailsCanvas
+        detailsContext.clearRect(0, 0, width, height)
+        const color =
+          story?.style.getPropertyValue('--model-color') || '#212121'
+        detailsContext.save()
+        detailsContext.fillStyle = color
+        detailsContext.textBaseline = 'top'
+        let y = 0
+        if (priceSticker && priceContext) {
+          priceContext.clearRect(0, 0, priceSticker.width, priceSticker.height)
+          priceSticker.hidden = !price
+          if (priceHint)
+            priceHint.hidden =
+              !price || (priceHintDismissed && !priceRotationHint)
+          if (price) {
+            const formattedPrice = formatPrice(price)
+            const priceText = formattedPrice.replaceAll('₽', 'Р')
+            priceContext.font = '300 150px "Oswald"'
+            priceContext.letterSpacing = '-6px'
+            const textWidth = priceContext.measureText(priceText).width
+            const maxWidth = storyLayout.width - 2 * storyLayout.padding
+            const fontSize = getStickerFontSize(priceContext)
+            const priceWidth = Math.min(
+              maxWidth,
+              Math.ceil(Math.max(80, (textWidth * fontSize) / 150 + 72)),
+            )
+            const textHeight = Math.ceil((fontSize * 162) / 150)
+            const priceHeight = textHeight + 64
+            if (priceSticker.width !== priceWidth)
+              priceSticker.width = priceWidth
+            if (priceSticker.height !== priceHeight)
+              priceSticker.height = priceHeight
+            priceSticker.style.width = `${(priceWidth / storyLayout.width) * 100}cqw`
+            priceContext.fillStyle = priceColor
+            priceContext.beginPath()
+            priceContext.roundRect(
+              0,
+              0,
+              priceSticker.width,
+              priceSticker.height,
+              14,
+            )
+            priceContext.fill()
+            priceContext.fillStyle =
+              isLightColor(priceColor) ? '#212121' : '#fff'
+            priceContext.font = `300 ${fontSize}px "Oswald"`
+            priceContext.letterSpacing = `${-0.04 * fontSize}px`
+            priceContext.textAlign = 'left'
+            priceContext.textBaseline = 'middle'
+            const textMetrics = priceContext.measureText(priceText)
+            const textX = (priceWidth - textMetrics.width) / 2
+            const textY =
+              (priceHeight +
+                textMetrics.actualBoundingBoxAscent -
+                textMetrics.actualBoundingBoxDescent) /
+              2
+            priceContext.fillText(priceText, textX, textY, priceWidth - 72)
+            const parts = formattedPrice.split('₽')
+            const rubleWidth = priceContext.measureText('Р').width
+            for (let index = 0; index < parts.length - 1; index++) {
+              const prefix = parts.slice(0, index + 1).join('Р')
+              const rubleX = textX + priceContext.measureText(prefix).width
+              priceContext.fillRect(
+                rubleX + fontSize * 0.03,
+                textY + fontSize * 0.12,
+                rubleWidth * 0.78,
+                Math.max(1, fontSize * 0.025),
+              )
+            }
+          }
+        }
+        if (specsCanvas && specsContext) {
+          const columns = items.map(({ label, value }) => {
+            specsContext.font = '400 28px "Onest"'
+            const labelWidth = specsContext.measureText(label).width
+            specsContext.font = '700 36px "Onest"'
+            return (
+              Math.max(labelWidth, specsContext.measureText(value).width) + 4
+            )
+          })
+          const gap = 38
+          const availableWidth = 400 - gap * Math.max(0, items.length - 1)
+          const totalWidth = columns.reduce((total, width) => total + width, 0)
+          const scale =
+            totalWidth > availableWidth ? availableWidth / totalWidth : 1
+          const specsWidth = Math.max(
+            1,
+            Math.ceil(totalWidth * scale + gap * Math.max(0, items.length - 1)),
+          )
+          if (specsCanvas.width !== specsWidth) specsCanvas.width = specsWidth
+          specsCanvas.style.width = `${(specsWidth / 960) * 100}%`
+          specsContext.clearRect(0, 0, specsCanvas.width, specsCanvas.height)
+          specsCanvas.hidden = items.length === 0
+          specsContext.textBaseline = 'top'
+          specsContext.textAlign = modelPosition === 0 ? 'right' : 'left'
+          let columnX = 0
+          items.forEach(({ label, value }, index) => {
+            const columnWidth = columns[index] * scale
+            const textX = modelPosition === 0 ? columnX + columnWidth : columnX
+            specsContext.globalAlpha = 1
+            specsContext.fillStyle = color
+            if (index > 0) {
+              specsContext.fillStyle = '#c9c9c9'
+              specsContext.fillRect(columnX - gap / 2, 12, 1, 68)
+              specsContext.fillStyle = color
+            }
+            specsContext.globalAlpha = 0.7
+            specsContext.font = '400 28px "Onest"'
+            specsContext.fillText(label, textX, 12, columnWidth)
+            specsContext.globalAlpha = 1
+            specsContext.font = '700 36px "Onest"'
+            specsContext.fillText(value, textX, 44, columnWidth)
+            columnX += columnWidth + gap
+          })
+          specsContext.globalAlpha = 1
+          if (items.length && badges.length)
+            y = Math.max(
+              y,
+              purposeGroupOffset + specsOffset + 92 + 24 - detailsOffset,
+            )
+        }
+        let badgeBottom = 0
+        if (badges.length) {
+          detailsContext.globalAlpha = 1
+          detailsContext.font = '400 30px "Onest"'
+          detailsContext.textAlign = 'center'
+          detailsContext.textBaseline = 'middle'
+          const gap = 16
+          const column = photoCanvas?.height === photoCanvas?.width
+          const cellWidth = column
+            ? (width - gap) / 2
+            : (width - gap * (badges.length - 1)) / badges.length
+          const badgeLines = badges.map(({ label }) =>
+            label === 'Субсидия Минпромторга РФ до 500 000 ₽'
+              ? ['Субсидия Минпромторга РФ', 'до 500 000 ₽']
+              : wrapStoryText(detailsContext, label, cellWidth - 32),
+          )
+          const lineHeight = 36
+          const badgeHeight = Math.max(112, Math.max(...badgeLines.map((lines) => lines.length)) * lineHeight + 40)
+          badgeBottom = y + (column ? badges.length * badgeHeight + (badges.length - 1) * gap : badgeHeight)
+          badges.forEach(({ color }, index) => {
+            const x = column ? 0 : index * (cellWidth + gap)
+            const badgeY = y + (column ? index * (badgeHeight + gap) : 0)
+            detailsContext.fillStyle = color
+            detailsContext.beginPath()
+            detailsContext.roundRect(x, badgeY, cellWidth, badgeHeight, 12)
+            detailsContext.fill()
+            detailsContext.fillStyle = isLightColor(color) ? '#212121' : '#fff'
+            const lines = badgeLines[index]
+            const firstLineY = badgeY + badgeHeight / 2 - ((lines.length - 1) * lineHeight) / 2
+            lines.forEach((line, lineIndex) =>
+              detailsContext.fillText(line, x + cellWidth / 2, firstLineY + lineIndex * lineHeight, cellWidth - 32),
+            )
+          })
+        }
+        if (ctaCanvas && ctaContext) {
+          ctaCanvas.hidden = !callToAction
+          if (callToAction) {
+            ctaContext.font = '700 50px "Onest"'
+            const lines = wrapStoryText(
+              ctaContext,
+              callToAction,
+              ctaCanvas.width,
+            )
+            const lineHeight = 62
+            const padding = 24
+            const height = lines.length * lineHeight + padding * 2
+            if (ctaCanvas.height !== height) ctaCanvas.height = height
+            ctaContext.clearRect(0, 0, ctaCanvas.width, ctaCanvas.height)
+            ctaContext.fillStyle = color
+            ctaContext.font = '700 50px "Onest"'
+            ctaContext.textBaseline = 'middle'
+            ctaContext.textAlign = ctaAlign
+            const textX = ctaAlign === 'center' ? ctaCanvas.width / 2 : ctaAlign === 'right' ? ctaCanvas.width : 0
+            lines.forEach((line, index) =>
+              ctaContext.fillText(line, textX, padding + index * lineHeight + lineHeight / 2),
+            )
+          } else ctaContext.clearRect(0, 0, ctaCanvas.width, ctaCanvas.height)
+        }
+        story?.style.setProperty('--story-content-shift', '0cqw')
+        contentShift = 0
+        if (badgeBottom && ctaCanvas && !ctaCanvas.hidden && story) {
+          const scale = story.getBoundingClientRect().width / storyLayout.width
+          if (scale > 0) {
+            const badgeBottomOnScreen = detailsCanvas.getBoundingClientRect().top + badgeBottom * scale
+            const ctaTopOnScreen = ctaCanvas.getBoundingClientRect().top
+            contentShift = Math.max(0, (badgeBottomOnScreen - ctaTopOnScreen) / scale)
+            story.style.setProperty('--story-content-shift', `${(contentShift / storyLayout.width) * 100}cqw`)
+          }
+        }
+        if (!priceManuallyPositioned && priceSticker && photoCanvas) {
+          const halfWidth = (priceSticker.width * priceScale) / 2
+          priceX =
+            (modelPosition === 0
+              ? storyLayout.width - storyLayout.padding - halfWidth
+              : storyLayout.padding + halfWidth) / storyLayout.width
+          const photoTop = modelTop(
+            photoCanvas.height,
+            story?.dataset.photoFade !== 'false',
+          )
+          const fadeEnabled = story?.dataset.photoFade !== 'false'
+          const stockSpace =
+            stockBadgeElement && !stockBadgeElement.hidden
+              ? (fadeEnabled ? 80 : 89) + (256 * 67) / 292 + 16
+              : 16
+          priceY =
+            (photoTop +
+              purposeGroupOffset -
+              stockSpace -
+              48 -
+              (priceSticker.height * priceScale) / 2) /
+            storyLayout.height
+          positionPriceSticker()
+        }
+        if (!modelManuallyPositioned && modelEditor) {
+          if (!price || modelEditor.hidden) {
+            modelAutoPositioned = false
+            modelEditor.removeAttribute('data-price-position')
+            scheduleModelHint()
+          } else if (
+            priceSticker &&
+            modelCanvas &&
+            (!priceManuallyPositioned || !modelAutoPositioned)
+          ) {
+            const priceAngle = (priceRotation * Math.PI) / 180
+            const priceHalfHeight =
+              ((Math.abs(Math.sin(priceAngle)) * priceSticker.width +
+                Math.abs(Math.cos(priceAngle)) * priceSticker.height) *
+                priceScale) /
+              2
+            const priceHalfWidth =
+              ((Math.abs(Math.cos(priceAngle)) * priceSticker.width +
+                Math.abs(Math.sin(priceAngle)) * priceSticker.height) *
+                priceScale) /
+              2
+            const modelAngle = (modelRotation * Math.PI) / 180
+            const modelHalfHeight =
+              ((Math.abs(Math.sin(modelAngle)) * modelCanvas.width +
+                Math.abs(Math.cos(modelAngle)) * modelCanvas.height) *
+                modelScale) /
+              2
+            const modelHalfWidth =
+              ((Math.abs(Math.cos(modelAngle)) * modelCanvas.width +
+                Math.abs(Math.sin(modelAngle)) * modelCanvas.height) *
+                modelScale) /
+              2
+            modelCenterX =
+              (priceX * storyLayout.width -
+                priceHalfWidth +
+                modelHalfWidth -
+                storyLayout.padding) /
+              (storyLayout.width - 2 * storyLayout.padding)
+            modelCenterY =
+              (priceY * storyLayout.height -
+                priceHalfHeight -
+                16 -
+                modelHalfHeight -
+                storyLayout.padding) /
+              (storyLayout.height - 2 * storyLayout.padding)
+            modelAutoPositioned = true
+            updateModelSticker()
+          }
+        }
+        detailsContext.restore()
+      }
+      const purposeEdit = document.querySelector<HTMLElement>(
+        '.story-purpose-edit',
+      )
+      const nameEdit = document.querySelector<HTMLElement>('.story-name-edit')
+      const modelName = document.querySelector<HTMLInputElement>('#model-name')
+      const modelPurpose =
+        document.querySelector<HTMLTextAreaElement>('#model-purpose')
+      const managerPhone =
+        document.querySelector<HTMLInputElement>('#manager-phone')
+
+      const formatManagerPhone = () => {
+        if (!managerPhone) return
+
+        const rawValue = managerPhone.value
+        let digits = rawValue.replace(/\D/g, '')
+
+        if (rawValue.trim().startsWith('+7') && digits.startsWith('7')) {
+          digits = digits.slice(1)
+        } else if (digits.length === 11 && /^[78]/.test(digits)) {
+          digits = digits.slice(1)
+        }
+
+        digits = digits.slice(0, 10)
+
+        if (digits.length === 0) {
+          managerPhone.value = ''
+          return
+        }
+
+        let formatted = '+7'
+        if (digits.length > 0) formatted += ` (${digits.slice(0, 3)}`
+        if (digits.length >= 3) formatted += ')'
+        if (digits.length > 3) formatted += ` ${digits.slice(3, 6)}`
+        if (digits.length > 6) formatted += `-${digits.slice(6, 8)}`
+        if (digits.length > 8) formatted += `-${digits.slice(8, 10)}`
+
+        managerPhone.value = formatted
+        managerPhone.setSelectionRange(formatted.length, formatted.length)
+      }
+
+      managerPhone?.addEventListener('input', formatManagerPhone)
+      detailFields.forEach((field) =>
+        field?.addEventListener('input', () => void drawDetails()),
+      )
+      document.querySelectorAll<HTMLInputElement>('[id^="spec-label-"]').forEach((field) =>
+        field.addEventListener('input', () => void drawDetails()),
+      )
+      document.querySelectorAll<HTMLInputElement>('[id^="badge-text-"]').forEach((field) =>
+        field.addEventListener('input', () => {
+          const button = document.querySelector<HTMLButtonElement>(`[data-badge-toggle="${field.id.replace('badge-text-', '')}"]`)
+          if (field.value.trim() && button?.getAttribute('aria-pressed') === 'false') button.click()
+          void drawDetails()
+        }),
+      )
+      detailFields[0]?.addEventListener('input', () => void drawModel())
+      managerPhone?.addEventListener('keydown', (event) => {
+        if (/^\d$/.test(event.key) && !managerPhone.value) {
+          managerPhone.value = '+7 '
+          managerPhone.setSelectionRange(
+            managerPhone.value.length,
+            managerPhone.value.length,
+          )
+          return
+        }
+
+        if (event.key === 'Backspace' || event.key === 'Delete') {
+          event.preventDefault()
+          const digits = managerPhone.value
+            .replace(/\D/g, '')
+            .replace(/^7/, '')
+            .slice(0, 10)
+
+          if (digits.length === 0) {
+            managerPhone.value = ''
+            void drawDetails()
+            return
+          }
+
+          const remainingDigits = digits.slice(0, -1)
+          if (remainingDigits.length === 0) {
+            managerPhone.value = ''
+            void drawDetails()
+            return
+          }
+
+          let formatted = '+7'
+          if (remainingDigits.length > 0)
+            formatted += ` (${remainingDigits.slice(0, 3)}`
+          if (remainingDigits.length >= 3) formatted += ')'
+          if (remainingDigits.length > 3)
+            formatted += ` ${remainingDigits.slice(3, 6)}`
+          if (remainingDigits.length > 6)
+            formatted += `-${remainingDigits.slice(6, 8)}`
+          if (remainingDigits.length > 8)
+            formatted += `-${remainingDigits.slice(8, 10)}`
+
+          managerPhone.value = formatted
+          managerPhone.setSelectionRange(formatted.length, formatted.length)
+          void drawDetails()
+        }
+      })
+      for (const field of document.querySelectorAll<HTMLElement>(
+        '.settings-text',
+      )) {
+        field.addEventListener('pointerdown', () => {
+          if (window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+            return
+          for (const animation of field.getAnimations()) animation.cancel()
+          field.animate(
+            [
+              { transform: 'scale(1)' },
+              { transform: 'scale(1.025, 0.985)', offset: 0.2 },
+              { transform: 'scale(0.985, 1.02)', offset: 0.42 },
+              { transform: 'scale(1.01, 0.995)', offset: 0.64 },
+              { transform: 'scale(0.997, 1.005)', offset: 0.82 },
+              { transform: 'scale(1)' },
+            ],
+            { duration: 440, easing: 'ease-out' },
+          )
+        })
+      }
+      const modelContext = modelCanvas?.getContext('2d')
+      detailFields
+        .slice(1, 4)
+        .forEach((field) =>
+          field?.addEventListener('input', () => void drawModel()),
+        )
+      const modelEditor = story?.querySelector<HTMLElement>(
+        '.story-model-editor',
+      )
+      const modelHandle = story?.querySelector<HTMLElement>(
+        '.story-purpose-panel',
+      )
+      const modelContainer = story?.querySelector<HTMLElement>('.story-content')
+      const modelHint = story?.querySelector<HTMLElement>('.story-model-hint')
+      let modelHintDismissed = false
+      let modelRotationHint = false
+      let modelRotationLearned = false
+      let modelHintFrame = 0
+      const scheduleModelHint = () => {
+        cancelAnimationFrame(modelHintFrame)
+        modelHintFrame = requestAnimationFrame(() => {
+          if (!modelHint || !modelEditor || !story) return
+          modelHint.hidden =
+            modelEditor.hidden || (modelHintDismissed && !modelRotationHint)
+          if (modelHint.hidden) return
+          const sticker = modelEditor.getBoundingClientRect()
+          const bounds = story.getBoundingClientRect()
+          if (!bounds.width || !bounds.height) return
+          modelHint.style.left = `${((sticker.left + sticker.width / 2 - bounds.left) / bounds.width) * 100}%`
+          modelHint.style.top = `${((sticker.top + sticker.height / 2 - bounds.top) / bounds.height) * 100}%`
+        })
+      }
+      if (modelEditor && story) {
+        const observer = new ResizeObserver(scheduleModelHint)
+        observer.observe(modelEditor)
+        observer.observe(story)
+        modelEditor.addEventListener('transitionrun', () => {
+          const start = performance.now()
+          const follow = (time: number) => {
+            scheduleModelHint()
+            if (time - start < 240) requestAnimationFrame(follow)
+          }
+          requestAnimationFrame(follow)
+        })
+      }
+      const modelStickerColorButtons =
+        document.querySelectorAll<HTMLButtonElement>(
+          '[data-model-sticker-color]',
+        )
+      let modelStickerColor = '#212121'
+      try {
+        const savedColor = normalizeColor(localStorage.getItem(
+          'max-status-maker-model-sticker-color',
+        ))
+        if (
+          [...modelStickerColorButtons].some(
+            (button) => button.dataset.modelStickerColor === savedColor,
+          )
+        )
+          modelStickerColor = savedColor!
+      } catch {
+        // The default color remains available without browser storage.
+      }
+      const updateModelStickerColor = () => {
+        story?.style.setProperty(
+          '--model-sticker-background',
+          modelStickerColor,
+        )
+        story?.style.setProperty(
+          '--model-sticker-foreground',
+          isLightColor(modelStickerColor) ? '#212121' : '#fff',
+        )
+        modelStickerColorButtons.forEach((button) =>
+          button.setAttribute(
+            'aria-pressed',
+            String(button.dataset.modelStickerColor === modelStickerColor),
+          ),
+        )
+      }
+      updateModelStickerColor()
+      modelStickerColorButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          modelStickerColor = button.dataset.modelStickerColor ?? '#212121'
+          updateModelStickerColor()
+          try {
+            localStorage.setItem(
+              'max-status-maker-model-sticker-color',
+              modelStickerColor,
+            )
+          } catch {
+            // The chosen color still applies to the current session.
+          }
+          void drawModel()
+        })
+      })
+      const modelScaleInput =
+        document.querySelector<HTMLInputElement>('#model-scale')
+      const modelScaleValue =
+        document.querySelector<HTMLOutputElement>('#model-scale-value')
+      try {
+        const savedScale = Number(
+          localStorage.getItem('max-status-maker-model-scale'),
+        )
+        if (modelScaleInput && savedScale >= 50 && savedScale <= 200)
+          modelScaleInput.value = String(savedScale)
+      } catch {
+        // The default scale remains available without browser storage.
+      }
+      let modelScale = Number(modelScaleInput?.value ?? 100) / 100
+      let modelRotation = 0
+      let modelManuallyPositioned = false
+      let modelAutoPositioned = false
+      let modelCenterX = 0.5
+      let modelCenterY = 0.5
+      const updateModelSticker = () => {
+        if (!modelEditor) return
+        modelEditor.style.scale = String(modelScale)
+        modelEditor.style.rotate = `${modelRotation}deg`
+        if (modelManuallyPositioned || modelAutoPositioned) {
+          modelEditor.style.setProperty('--title-x', `${modelCenterX * 100}%`)
+          modelEditor.style.setProperty('--title-y', `${modelCenterY * 100}%`)
+          modelEditor.toggleAttribute(
+            'data-free-position',
+            modelManuallyPositioned,
+          )
+          modelEditor.toggleAttribute(
+            'data-price-position',
+            modelAutoPositioned && !modelManuallyPositioned,
+          )
+        }
+        if (modelScaleValue)
+          modelScaleValue.textContent = `${Math.round(modelScale * 100)}%`
+        scheduleModelHint()
+      }
+      updateModelSticker()
+      modelScaleInput?.addEventListener('input', () => {
+        modelScale = Number(modelScaleInput.value) / 100
+        updateModelSticker()
+        if (!modelManuallyPositioned && !priceManuallyPositioned)
+          void drawDetails()
+        try {
+          localStorage.setItem(
+            'max-status-maker-model-scale',
+            modelScaleInput.value,
+          )
+        } catch {
+          // The chosen scale still applies to the current session.
+        }
+      })
+      if (modelEditor && modelContainer) {
+        let drag: {
+          id: number
+          x: number
+          y: number
+          startX: number
+          startY: number
+          moved: boolean
+        } | null = null
+        const rememberCenter = () => {
+          const bounds = modelContainer.getBoundingClientRect()
+          const sticker = modelEditor.getBoundingClientRect()
+          modelCenterX =
+            (sticker.left + sticker.width / 2 - bounds.left) / bounds.width
+          modelCenterY =
+            (sticker.top + sticker.height / 2 - bounds.top) / bounds.height
+        }
+        modelEditor.addEventListener('pointerdown', (event) => {
+          if (!event.isPrimary || event.button !== 0 || drag) return
+          modelHintDismissed = true
+          if (modelHint) modelHint.hidden = true
+          rememberCenter()
+          const bounds = modelContainer.getBoundingClientRect()
+          drag = {
+            id: event.pointerId,
+            x: event.clientX - (bounds.left + modelCenterX * bounds.width),
+            y: event.clientY - (bounds.top + modelCenterY * bounds.height),
+            startX: event.clientX,
+            startY: event.clientY,
+            moved: false,
+          }
+          modelEditor.setPointerCapture(event.pointerId)
+          modelEditor.setAttribute('data-title-dragging', '')
+        })
+        modelEditor.addEventListener('pointermove', (event) => {
+          if (drag?.id !== event.pointerId) return
+          if (
+            !drag.moved &&
+            Math.hypot(
+              event.clientX - drag.startX,
+              event.clientY - drag.startY,
+            ) < 5
+          )
+            return
+          drag.moved = true
+          const bounds = modelContainer.getBoundingClientRect()
+          modelCenterX = Math.max(
+            0,
+            Math.min(1, (event.clientX - bounds.left - drag.x) / bounds.width),
+          )
+          modelCenterY = Math.max(
+            0,
+            Math.min(1, (event.clientY - bounds.top - drag.y) / bounds.height),
+          )
+          modelManuallyPositioned = true
+          modelAutoPositioned = false
+          updateModelSticker()
+        })
+        const stopDragging = (event: PointerEvent) => {
+          if (drag?.id !== event.pointerId) return
+          if (drag.moved && !modelRotationLearned) {
+            modelRotationHint = true
+            if (modelHint) modelHint.dataset.mode = 'rotate'
+            scheduleModelHint()
+          }
+          drag = null
+          modelEditor.removeAttribute('data-title-dragging')
+        }
+        modelEditor.addEventListener('pointerup', stopDragging)
+        modelEditor.addEventListener('pointercancel', stopDragging)
+        modelEditor.addEventListener('lostpointercapture', stopDragging)
+        modelEditor.addEventListener(
+          'wheel',
+          (event) => {
+            if (!event.deltaY) return
+            event.preventDefault()
+            modelRotationLearned = true
+            modelRotationHint = false
+            if (modelHint) modelHint.hidden = true
+            modelRotation = (modelRotation + Math.sign(event.deltaY) * 5) % 360
+            updateModelSticker()
+          },
+          { passive: false },
+        )
+        modelEditor.addEventListener('keydown', (event) => {
+          if (
+            !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(
+              event.key,
+            )
+          )
+            return
+          if (!modelManuallyPositioned) rememberCenter()
+          if (event.key === 'ArrowLeft')
+            modelCenterX -= 10 / (storyLayout.width - 2 * storyLayout.padding)
+          if (event.key === 'ArrowRight')
+            modelCenterX += 10 / (storyLayout.width - 2 * storyLayout.padding)
+          if (event.key === 'ArrowUp')
+            modelCenterY -= 10 / (storyLayout.height - 2 * storyLayout.padding)
+          if (event.key === 'ArrowDown')
+            modelCenterY += 10 / (storyLayout.height - 2 * storyLayout.padding)
+          modelCenterX = Math.max(0, Math.min(1, modelCenterX))
+          modelCenterY = Math.max(0, Math.min(1, modelCenterY))
+          modelManuallyPositioned = true
+          modelAutoPositioned = false
+          event.preventDefault()
+          modelHintDismissed = true
+          if (!modelRotationLearned) {
+            modelRotationHint = true
+            if (modelHint) modelHint.dataset.mode = 'rotate'
+          }
+          updateModelSticker()
+        })
+      }
+      const photoOutline = story?.querySelector<SVGSVGElement>(
+        '.story-photo-outline',
+      )
+      const maskBase =
+        photoOutline?.querySelector<SVGRectElement>('.photo-mask-base')
+      const masks = [
+        {
+          field: purposeEdit,
+          mask: photoOutline?.querySelector<SVGRectElement>(
+            '.photo-mask-purpose',
+          ),
+        },
+        {
+          field: nameEdit,
+          mask: photoOutline?.querySelector<SVGRectElement>('.photo-mask-name'),
+        },
+      ]
+      let maskFrame = 0
+      function updatePhotoOutlineMask() {
+        if (!photoOutline || !maskBase) return
+        const outline = photoOutline.getBoundingClientRect()
+        maskBase.setAttribute('width', String(outline.width))
+        maskBase.setAttribute('height', String(outline.height))
+        for (const { field, mask } of masks) {
+          if (!field || !mask) continue
+          const bounds = field.getBoundingClientRect()
+          const horizontalSpacing = 16
+          const verticalSpacing = 5
+          mask.setAttribute(
+            'x',
+            String(bounds.left - outline.left - horizontalSpacing),
+          )
+          mask.setAttribute(
+            'y',
+            String(bounds.top - outline.top - verticalSpacing),
+          )
+          mask.setAttribute(
+            'width',
+            String(bounds.width + horizontalSpacing * 2),
+          )
+          mask.setAttribute(
+            'height',
+            String(bounds.height + verticalSpacing * 2),
+          )
+        }
+      }
+      function schedulePhotoOutlineMask() {
+        cancelAnimationFrame(maskFrame)
+        maskFrame = requestAnimationFrame(updatePhotoOutlineMask)
+      }
+      if (photoOutline && modelEditor && modelHandle) {
+        const observer = new ResizeObserver(schedulePhotoOutlineMask)
+        observer.observe(photoOutline)
+        observer.observe(modelEditor)
+        if (purposeEdit) observer.observe(purposeEdit)
+        if (nameEdit) observer.observe(nameEdit)
+        modelHandle.addEventListener('pointermove', schedulePhotoOutlineMask)
+        modelHandle.addEventListener('transitionrun', () => {
+          const start = performance.now()
+          const follow = (time: number) => {
+            updatePhotoOutlineMask()
+            if (time - start < 240) requestAnimationFrame(follow)
+          }
+          requestAnimationFrame(follow)
+        })
+        schedulePhotoOutlineMask()
+      }
+      let modelPosition = 2
+      if (modelEditor && modelHandle && modelContainer) {
+        let drag: {
+          id: number
+          offset: number
+          startX: number
+          moving: boolean
+        } | null = null
+        const setProgress = (progress: number) => {
+          modelEditor.style.setProperty(
+            '--model-position',
+            `${progress * 100}%`,
+          )
+          story?.style.setProperty(
+            '--group-position',
+            `${(1 - progress) * 100}%`,
+          )
+          scheduleModelHint()
+        }
+        const snap = (index: number) => {
+          modelPosition = index <= 0 ? 0 : 2
+          setProgress(modelPosition / 2)
+          modelEditor.dataset.alignment = ['left', 'center', 'right'][
+            modelPosition
+          ]
+          story?.setAttribute(
+            'data-model-side',
+            modelPosition === 0 ? 'left' : 'right',
+          )
+          void drawModel()
+          modelHandle.setAttribute(
+            'aria-label',
+            `Назначение и характеристики. ${modelPosition === 0 ? 'Справа' : 'Слева'}. Используйте стрелки для перемещения`,
+          )
+        }
+        const progressAt = (x: number, offset: number) => {
+          const bounds = modelContainer.getBoundingClientRect()
+          const travel =
+            bounds.width - modelHandle.getBoundingClientRect().width
+          return travel > 0
+            ? 1 - Math.max(0, Math.min(1, (x - bounds.left - offset) / travel))
+            : modelPosition / 2
+        }
+        modelHandle.addEventListener('pointerdown', (event) => {
+          if (!event.isPrimary || event.button !== 0 || drag) return
+          drag = {
+            id: event.pointerId,
+            offset: event.clientX - modelHandle.getBoundingClientRect().left,
+            startX: event.clientX,
+            moving: false,
+          }
+          modelHandle.setPointerCapture(event.pointerId)
+        })
+        modelHandle.addEventListener('pointermove', (event) => {
+          if (drag?.id !== event.pointerId) return
+          if (!drag.moving && Math.abs(event.clientX - drag.startX) >= 5) {
+            drag.moving = true
+            modelEditor.setAttribute('data-dragging', '')
+            story?.setAttribute('data-model-dragging', '')
+          }
+          if (drag.moving) {
+            event.preventDefault()
+            setProgress(progressAt(event.clientX, drag.offset))
+          }
+        })
+        modelHandle.addEventListener('pointerleave', (event) => {
+          if (drag?.id === event.pointerId && !drag.moving) drag = null
+        })
+        modelHandle.addEventListener('pointerup', (event) => {
+          if (drag?.id !== event.pointerId) return
+          const index = drag.moving
+            ? progressAt(event.clientX, drag.offset) < 0.5
+              ? 0
+              : 2
+            : modelPosition
+          drag = null
+          modelEditor.removeAttribute('data-dragging')
+          story?.removeAttribute('data-model-dragging')
+          snap(index)
+        })
+        modelHandle.addEventListener('pointercancel', (event) => {
+          if (drag?.id !== event.pointerId) return
+          drag = null
+          modelEditor.removeAttribute('data-dragging')
+          story?.removeAttribute('data-model-dragging')
+          snap(modelPosition)
+        })
+        modelHandle.addEventListener('lostpointercapture', (event) => {
+          if (drag?.id !== event.pointerId) return
+          drag = null
+          modelEditor.removeAttribute('data-dragging')
+          story?.removeAttribute('data-model-dragging')
+          snap(modelPosition)
+        })
+        modelHandle.addEventListener('keydown', (event) => {
+          if (event.target !== modelHandle) return
+          if (event.key === 'ArrowLeft') snap(2)
+          else if (event.key === 'ArrowRight') snap(0)
+          else if (event.key === 'Home') snap(2)
+          else if (event.key === 'End') snap(0)
+          else return
+          event.preventDefault()
+        })
+      }
+      const stockBadgeElement =
+        story?.querySelector<HTMLImageElement>('.story-stock-badge')
+      const purposeCanvas = story?.querySelector<HTMLCanvasElement>(
+        '.story-purpose-canvas',
+      )
+      const purposeContext = purposeCanvas?.getContext('2d')
+      let detailsOffset = 0
+      let specsOffset = 0
+      let modelTitleOffset = 0
+      let purposeGroupOffset = 0
+
+      async function drawModel() {
+        if (!modelCanvas || !modelContext || !modelName || !modelPurpose) return
+        await Promise.all([
+          document.fonts.load('400 32px "Onest"', modelPurpose.value),
+          document.fonts.load(
+            '300 150px "Oswald"',
+            `${modelName.value}${detailFields[0]?.value ?? ''}Р`,
+          ),
+        ])
+        const name = modelName.value.trim().replace(/\s+/g, ' ')
+        const contentWidth = storyLayout.width - 2 * storyLayout.padding
+        const hasSpecs = detailFields
+          .slice(1, 4)
+          .some((field) => field?.value.trim())
+        const hasPurpose = Boolean(modelPurpose.value.trim())
+        const purposeMaxWidth = 536
+        const maxWidth =
+          hasSpecs || hasPurpose
+            ? contentWidth - purposeMaxWidth - 24
+            : contentWidth
+        modelContext.font = '300 150px "Oswald"'
+        modelContext.letterSpacing = '-6px'
+        const nameWidth = modelContext.measureText(name).width
+        const nameSize = getStickerFontSize(modelContext)
+        const width = Math.min(
+          maxWidth,
+          Math.ceil(Math.max(80, (nameWidth * nameSize) / 150 + 72)),
+        )
+        story?.style.setProperty(
+          '--story-purpose-width',
+          `${(purposeMaxWidth / contentWidth) * 100}%`,
+        )
+        if (purposeCanvas && purposeCanvas.width !== purposeMaxWidth)
+          purposeCanvas.width = purposeMaxWidth
+        modelContext.letterSpacing = '0px'
+        const purposeSize = 32
+        modelContext.font = `400 ${purposeSize}px "Onest"`
+        const visibleLines = wrapStoryText(
+          modelContext,
+          modelPurpose.value,
+          purposeMaxWidth,
+        )
+        if (visibleLines.length > 2) {
+          visibleLines.splice(2)
+          const lastLine = Array.from(visibleLines[1])
+          while (
+            lastLine.length &&
+            modelContext.measureText(`${lastLine.join('')}…`).width >
+              purposeMaxWidth
+          )
+            lastLine.pop()
+          visibleLines[1] = `${lastLine.join('').trimEnd()}…`
+        }
+        const purposeLineHeight = Math.ceil((purposeSize * 42) / 34)
+        const purposeHeight = visibleLines.length * purposeLineHeight
+        if (
+          purposeCanvas &&
+          purposeCanvas.height !== Math.max(1, purposeHeight)
+        ) {
+          purposeCanvas.height = Math.max(1, purposeHeight)
+        }
+        if (purposeEdit) {
+          purposeEdit.textContent = visibleLines.join('\n')
+          purposeEdit.style.height = `${(purposeHeight / storyLayout.width) * 100}cqw`
+          purposeEdit.style.fontSize = `${(purposeSize / storyLayout.width) * 100}cqw`
+          purposeEdit.style.lineHeight = `${(purposeLineHeight / storyLayout.width) * 100}cqw`
+        }
+        specsOffset = purposeHeight && hasSpecs ? purposeHeight + 16 : 0
+        story?.style.setProperty(
+          '--story-specifications-offset',
+          `${(specsOffset / storyLayout.width) * 100}cqw`,
+        )
+        const nameHeight = name ? Math.ceil((nameSize * 162) / 150) : 0
+        const stickerHeight = name ? nameHeight + 64 : 0
+        const groupHeight = hasSpecs ? specsOffset + 92 : purposeHeight
+        story?.style.setProperty(
+          '--story-purpose-group-height',
+          `${(groupHeight / storyLayout.width) * 100}cqw`,
+        )
+        modelTitleOffset =
+          name && groupHeight
+            ? Math.max(0, (groupHeight - stickerHeight) / 2)
+            : 0
+        purposeGroupOffset =
+          name && groupHeight
+            ? Math.max(0, (stickerHeight - groupHeight) / 2)
+            : 0
+        story?.style.setProperty(
+          '--story-model-title-offset',
+          `${(modelTitleOffset / storyLayout.width) * 100}cqw`,
+        )
+        story?.style.setProperty(
+          '--story-purpose-group-offset',
+          `${(purposeGroupOffset / storyLayout.width) * 100}cqw`,
+        )
+        const headingHeight = Math.max(
+          modelTitleOffset + stickerHeight,
+          purposeGroupOffset + groupHeight,
+        )
+        detailsOffset = headingHeight ? headingHeight + 16 : 0
+        story?.style.setProperty(
+          '--story-details-offset',
+          `${(detailsOffset / storyLayout.width) * 100}cqw`,
+        )
+        if (nameEdit) {
+          nameEdit.textContent = name
+          nameEdit.style.fontSize = `${(nameSize / storyLayout.width) * 100}cqw`
+          nameEdit.style.lineHeight = `${(nameHeight / storyLayout.width) * 100}cqw`
+        }
+        if (modelCanvas.width !== width) modelCanvas.width = width
+        if (modelCanvas.height !== Math.max(1, stickerHeight))
+          modelCanvas.height = Math.max(1, stickerHeight)
+        if (modelEditor) modelEditor.hidden = !name
+        modelEditor?.style.setProperty(
+          '--model-width',
+          `${(width / contentWidth) * 100}%`,
+        )
+        scheduleModelHint()
+        modelContext.clearRect(0, 0, modelCanvas.width, modelCanvas.height)
+        const selectedBackground = document.querySelector<HTMLButtonElement>(
+          '[data-story-color][aria-pressed="true"]',
+        )
+        const textColor =
+          selectedBackground?.dataset.storyColor === '#212121' ||
+          selectedBackground?.dataset.storyColor === '#b85533'
+            ? '#fff'
+            : '#212121'
+        story?.style.setProperty('--model-color', textColor)
+        if (purposeCanvas && purposeContext) {
+          purposeContext.clearRect(
+            0,
+            0,
+            purposeCanvas.width,
+            purposeCanvas.height,
+          )
+          purposeContext.fillStyle = textColor
+          purposeContext.font = `400 ${purposeSize}px "Onest"`
+          purposeContext.textBaseline = 'middle'
+          purposeContext.textAlign = modelPosition === 0 ? 'right' : 'left'
+          const purposeX = modelPosition === 0 ? purposeCanvas.width : 0
+          visibleLines.forEach((line, index) =>
+            purposeContext.fillText(
+              line,
+              purposeX,
+              index * purposeLineHeight + purposeLineHeight / 2,
+              purposeCanvas.width,
+            ),
+          )
+        }
+        void drawDetails()
+        if (!name) return
+        modelContext.fillStyle = modelStickerColor
+        modelContext.beginPath()
+        modelContext.roundRect(0, 0, modelCanvas.width, modelCanvas.height, 14)
+        modelContext.fill()
+        modelContext.fillStyle =
+          isLightColor(modelStickerColor) ? '#212121' : '#fff'
+        modelContext.textAlign = 'center'
+        const textX = modelCanvas.width / 2
+        modelContext.font = `300 ${nameSize}px "Oswald"`
+        modelContext.letterSpacing = `${-0.04 * nameSize}px`
+        const metrics = modelContext.measureText(name)
+        const ascent = metrics.fontBoundingBoxAscent || nameSize * 0.8
+        const descent = metrics.fontBoundingBoxDescent || nameSize * 0.2
+        modelContext.textBaseline = 'alphabetic'
+        modelContext.fillText(
+          name,
+          textX,
+          24 + (nameHeight - ascent - descent) / 2 + ascent,
+          modelCanvas.width - 72,
+        )
+      }
+
+      modelName?.addEventListener('input', drawModel)
+      modelPurpose?.addEventListener('input', drawModel)
+      void drawModel()
+
+      const hint = document.querySelector<HTMLElement>('.editor-hint')
+      const hintButtons =
+        document.querySelectorAll<HTMLButtonElement>('[data-tooltip]')
+      let hoveredButton: HTMLButtonElement | null = null
+      let focusedButton: HTMLButtonElement | null = null
+      const updateHint = () => {
+        if (hint)
+          hint.textContent =
+            (hoveredButton ?? focusedButton)?.dataset.tooltip ?? ''
+      }
+
+      for (const button of hintButtons) {
+        button.addEventListener('pointerenter', (event) => {
+          if (event.pointerType === 'touch') return
+          hoveredButton = button
+          updateHint()
+        })
+        button.addEventListener('pointerleave', () => {
+          if (hoveredButton === button) hoveredButton = null
+          updateHint()
+        })
+        button.addEventListener('focus', () => {
+          if (button.matches(':focus-visible')) focusedButton = button
+          updateHint()
+        })
+        button.addEventListener('blur', () => {
+          if (focusedButton === button) focusedButton = null
+          updateHint()
+        })
+      }
+      const logo = story?.querySelector<HTMLImageElement>('.story-logo')
+      const caption = story?.querySelector<HTMLElement>('.story-logo-caption')
+      const captionToggle = document.querySelector<HTMLButtonElement>(
+        '.logo-caption-toggle',
+      )
+      captionToggle?.addEventListener('click', () => {
+        if (!caption || !logoPosition || captionToggle.disabled) return
+        caption.hidden = !caption.hidden
+        logoPosition.toggleAttribute('data-caption', !caption.hidden)
+        captionToggle.setAttribute('aria-pressed', String(!caption.hidden))
+      })
+      const logoPosition = story?.querySelector<HTMLElement>(
+        '.story-logo-position',
+      )
+      const storyContent = story?.querySelector<HTMLElement>('.story-content')
+      if (logoPosition && story) {
+        const updateManagerPosition = () => {
+          const storyWidth = story.getBoundingClientRect().width
+          if (!storyWidth) return
+          const logoHeight = logoPosition.getBoundingClientRect().height
+          story.style.setProperty(
+            '--manager-logo-height',
+            `${(logoHeight / storyWidth) * 100}cqw`,
+          )
+        }
+        new ResizeObserver(updateManagerPosition).observe(logoPosition)
+        updateManagerPosition()
+      }
+      const lastLogoPosition = logoPositions.length - 1
+      let logoPositionIndex = 0
+      const setFooterSwapped = (swapped: boolean) => {
+        footerSwapped = swapped
+        story?.toggleAttribute('data-footer-swapped', swapped)
+        void drawDetails()
+      }
+      for (const [element, isLogo] of [[logoPosition, true], [managerCanvas, false]] as const) {
+        if (!element) continue
+        let dragId: number | null = null
+        let startX = 0
+        let startProgress = 0
+        const clearDragStyles = () => {
+          for (const item of [logoPosition, managerCanvas]) {
+            item?.style.removeProperty('left')
+            item?.style.removeProperty('right')
+            item?.style.removeProperty('translate')
+          }
+        }
+        element.addEventListener('pointerdown', (event: PointerEvent) => {
+          if (!story?.hasAttribute('data-has-manager') || !event.isPrimary || event.button !== 0) return
+          dragId = event.pointerId
+          startX = event.clientX
+          startProgress = Number(footerSwapped)
+          element.setPointerCapture(event.pointerId)
+          element.setAttribute('data-footer-dragging', '')
+        })
+        element.addEventListener('pointermove', (event: PointerEvent) => {
+          if (dragId !== event.pointerId || !storyContent || !logoPosition || !managerCanvas) return
+          const width = storyContent.getBoundingClientRect().width
+          if (!width) return
+          const delta = (event.clientX - startX) / (width / 2)
+          const progress = Math.max(0, Math.min(1, startProgress + (isLogo ? delta : -delta)))
+          for (const [item, position] of [[logoPosition, progress], [managerCanvas, 1 - progress]] as const) {
+            const travel = width - item.getBoundingClientRect().width
+            item.style.left = `${Math.max(0, travel) * position}px`
+            item.style.right = 'auto'
+            item.style.translate = '0 0'
+          }
+        })
+        element.addEventListener('pointerup', (event: PointerEvent) => {
+          if (dragId !== event.pointerId || !storyContent) return
+          if (Math.abs(event.clientX - startX) > 8) {
+            const bounds = storyContent.getBoundingClientRect()
+            const onRight = event.clientX > bounds.left + bounds.width / 2
+            setFooterSwapped(isLogo ? onRight : !onRight)
+          }
+          dragId = null
+          clearDragStyles()
+          element.removeAttribute('data-footer-dragging')
+        })
+        element.addEventListener('lostpointercapture', () => {
+          dragId = null
+          clearDragStyles()
+          element.removeAttribute('data-footer-dragging')
+        })
+        element.addEventListener('keydown', (event: KeyboardEvent) => {
+          if (!story?.hasAttribute('data-has-manager') || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return
+          event.preventDefault()
+          setFooterSwapped(isLogo ? event.key === 'ArrowRight' : event.key === 'ArrowLeft')
+        })
+      }
+
+      if (logoPosition && storyContent) {
+        let drag: { pointerId: number; offset: number } | null = null
+
+        const setPosition = (progress: number) => {
+          logoPosition.style.setProperty(
+            '--logo-position',
+            `${progress * 100}%`,
+          )
+        }
+
+        const snapTo = (index: number) => {
+          logoPositionIndex = Math.max(0, Math.min(lastLogoPosition, index))
+          setPosition(logoPositionIndex / lastLogoPosition)
+          logoPosition.dataset.alignment = ['left', 'center', 'right'][
+            logoPositionIndex
+          ]
+          logoPosition.setAttribute('aria-valuenow', String(logoPositionIndex))
+          logoPosition.setAttribute(
+            'aria-valuetext',
+            logoPositions[logoPositionIndex],
+          )
+        }
+
+        const progressAt = (clientX: number, offset: number) => {
+          const { left, width } = storyContent.getBoundingClientRect()
+          const travel = width - logoPosition.getBoundingClientRect().width
+          if (travel <= 0) return 0
+
+          return Math.max(0, Math.min(1, (clientX - left - offset) / travel))
+        }
+
+        logoPosition.addEventListener('pointerdown', (event) => {
+          if (story?.hasAttribute('data-has-manager')) return
+          if (event.button !== 0 || !event.isPrimary || drag) return
+
+          const offset =
+            event.clientX - logoPosition.getBoundingClientRect().left
+          drag = { pointerId: event.pointerId, offset }
+          logoPosition.setPointerCapture(event.pointerId)
+          logoPosition.setAttribute('data-dragging', '')
+          setPosition(progressAt(event.clientX, offset))
+        })
+
+        logoPosition.addEventListener('pointermove', (event) => {
+          if (drag?.pointerId !== event.pointerId) return
+          setPosition(progressAt(event.clientX, drag.offset))
+        })
+
+        logoPosition.addEventListener('pointerup', (event) => {
+          if (drag?.pointerId !== event.pointerId) return
+
+          const progress = progressAt(event.clientX, drag.offset)
+          drag = null
+          logoPosition.removeAttribute('data-dragging')
+          snapTo(Math.round(progress * lastLogoPosition))
+        })
+
+        logoPosition.addEventListener('lostpointercapture', (event) => {
+          if (drag?.pointerId !== event.pointerId) return
+
+          drag = null
+          logoPosition.removeAttribute('data-dragging')
+          snapTo(logoPositionIndex)
+        })
+
+        logoPosition.addEventListener('keydown', (event) => {
+          if (story?.hasAttribute('data-has-manager')) return
+          switch (event.key) {
+            case 'ArrowLeft':
+              snapTo(logoPositionIndex - 1)
+              break
+            case 'ArrowRight':
+              snapTo(logoPositionIndex + 1)
+              break
+            case 'Home':
+              snapTo(0)
+              break
+            case 'End':
+              snapTo(lastLogoPosition)
+              break
+            default:
+              return
+          }
+          event.preventDefault()
+        })
+      }
+
+      const logoShapes =
+        document.querySelectorAll<HTMLButtonElement>('[data-logo-shape]')
+      const logoColors =
+        document.querySelectorAll<HTMLButtonElement>('[data-logo-mark]')
+      let selectedLogoShape = logoShapes[0]
+      let selectedLogoColor = logoColors[0]
+
+      function updateLogo() {
+        const isWordmark = selectedLogoShape.dataset.logoShape === 'wordmark'
+        if (captionToggle) captionToggle.disabled = !isWordmark
+        if (!isWordmark && caption) {
+          caption.hidden = true
+          captionToggle?.setAttribute('aria-pressed', 'false')
+          logoPosition?.removeAttribute('data-caption')
+        }
+        story?.setAttribute(
+          'data-logo-color',
+          selectedLogoColor.dataset.logoColor ?? '',
+        )
+        const source = isWordmark
+          ? selectedLogoColor.dataset.logoWordmark
+          : selectedLogoColor.dataset.logoMark
+        if (logo && source) logo.src = source
+        logoPosition?.toggleAttribute('data-wordmark', isWordmark)
+        logoPosition?.style.setProperty(
+          '--logo-color',
+          selectedLogoColor.dataset.logoColor === '#b85533'
+            ? '#212121'
+            : (selectedLogoColor.dataset.logoColor ?? '#212121'),
+        )
+
+        for (const shape of logoShapes) {
+          shape.setAttribute(
+            'aria-pressed',
+            String(shape === selectedLogoShape),
+          )
+        }
+        for (const color of logoColors) {
+          color.setAttribute(
+            'aria-pressed',
+            String(color === selectedLogoColor),
+          )
+        }
+      }
+
+      updateLogo()
+      for (const shape of logoShapes) {
+        shape.addEventListener('click', () => {
+          selectedLogoShape = shape
+          updateLogo()
+        })
+      }
+      for (const color of logoColors) {
+        color.addEventListener('click', () => {
+          selectedLogoColor = color
+          updateLogo()
+        })
+      }
+
+      const backgrounds =
+        story?.querySelector<HTMLElement>('.story-backgrounds')
+      const swatches =
+        document.querySelectorAll<HTMLButtonElement>('[data-story-color]')
+      const reducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)',
+      )
+      let selectedIndex = [...swatches].findIndex((swatch) => swatch.getAttribute('aria-pressed') === 'true')
+
+      function selectColor(selected: HTMLButtonElement, index: number) {
+        const background =
+          selected.querySelector<HTMLElement>('.palette-preview')?.style
+            .background
+        if (!backgrounds || !background || index === selectedIndex) return
+
+        const forward = index > selectedIndex
+        selectedIndex = index
+
+        const backgroundColor = selected.dataset.storyColor
+        const logoColor = selectedLogoColor.dataset.logoColor
+        const replacement =
+          backgroundColor === '#212121' && logoColor === '#212121'
+            ? '#ffffff'
+            : backgroundColor === '#ffffff' && logoColor === '#ffffff'
+              ? '#212121'
+              : null
+        if (replacement) {
+          const nextColor = Array.from(logoColors).find(
+            (button) => button.dataset.logoColor === replacement,
+          )
+          if (nextColor) {
+            selectedLogoColor = nextColor
+            updateLogo()
+          }
+        }
+
+        for (const swatch of swatches) {
+          swatch.setAttribute('aria-pressed', String(swatch === selected))
+        }
+        void drawModel()
+
+        if (reducedMotion.matches) {
+          backgrounds.style.background = background
+          backgrounds.replaceChildren()
+          return
+        }
+
+        const layer = document.createElement('div')
+        layer.className = 'story-background-layer'
+        layer.style.background = background
+        backgrounds.append(layer)
+
+        const clips = forward
+          ? [
+              'polygon(-24% 0, 0 0, -24% 100%, -24% 100%)',
+              'polygon(-24% 0, 124% 0, 100% 100%, -24% 100%)',
+            ]
+          : [
+              'polygon(124% 0, 124% 0, 124% 100%, 100% 100%)',
+              'polygon(0 0, 124% 0, 124% 100%, -24% 100%)',
+            ]
+        const animation = layer.animate(
+          clips.map((clipPath) => ({ clipPath })),
+          {
+            duration: 520,
+            easing: 'cubic-bezier(0.55, 0, 0.25, 1)',
+            fill: 'forwards',
+          },
+        )
+        animation.onfinish = () => {
+          if (layer.parentElement !== backgrounds) return
+
+          backgrounds.style.background = background
+          while (layer.previousElementSibling)
+            layer.previousElementSibling.remove()
+          layer.remove()
+        }
+      }
+
+      swatches.forEach((swatch, index) => {
+        swatch.addEventListener('click', () => selectColor(swatch, index))
+      })
+
+      const designButtons = document.querySelectorAll<HTMLButtonElement>(
+        '[data-story-design]',
+      )
+      const leasingTrigger =
+        document.querySelector<HTMLButtonElement>('.leasing-trigger')
+      const leasingMenu = document.getElementById('leasing-companies')
+      const defaultLeasingHint = leasingTrigger?.dataset.tooltip ?? ''
+      const statusColors = document.querySelectorAll<HTMLButtonElement>('[data-status-color]')
+      let statusColor = '#212121'
+      try {
+        const saved = normalizeColor(localStorage.getItem('max-status-maker-status-color'))
+        if ([...statusColors].some((button) => button.dataset.statusColor === saved)) statusColor = saved!
+      } catch {
+        // The default remains available without browser storage.
+      }
+      const updateStatusColor = () => {
+        const foreground = isLightColor(statusColor) ? '#212121' : '#ffffff'
+        const svg = story?.dataset.design === 'in-production'
+          ? stockBadgeElement?.dataset.productionSvg
+          : stockBadgeElement?.dataset.stockSvg
+        if (stockBadgeElement && svg) {
+          const colored = svg.replaceAll('#212121', statusColor).replaceAll('white', foreground)
+          stockBadgeElement.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(colored)}`
+        }
+        story?.style.setProperty('--status-background', statusColor)
+        story?.style.setProperty('--status-foreground', foreground)
+        statusColors.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.statusColor === statusColor)))
+      }
+      statusColors.forEach((button) => button.addEventListener('click', () => {
+        statusColor = button.dataset.statusColor ?? '#212121'
+        updateStatusColor()
+        try { localStorage.setItem('max-status-maker-status-color', statusColor) } catch { /* Keep the current selection. */ }
+      }))
+      updateStatusColor()
+
+      for (const button of designButtons) {
+        button.addEventListener('click', () => {
+          const { storyDesign, leasingCompany } = button.dataset
+          if (!story || !storyDesign) return
+
+          story.dataset.design = storyDesign
+          if (stockBadgeElement) {
+            stockBadgeElement.hidden = storyDesign !== 'in-stock' && storyDesign !== 'in-production'
+            if (!stockBadgeElement.hidden) {
+              stockBadgeElement.alt = storyDesign === 'in-production' ? 'В производстве' : 'В наличии'
+            }
+          }
+          updateStatusColor()
+          void drawModel()
+          if (leasingCompany) {
+            story.dataset.leasingCompany = leasingCompany
+          } else {
+            delete story.dataset.leasingCompany
+          }
+
+          for (const option of designButtons) {
+            option.setAttribute('aria-pressed', String(option.dataset.storyDesign === storyDesign && (storyDesign !== 'leasing' || option === button)))
+          }
+
+          const leasingLabel = leasingCompany
+            ? `Лизинг — ${button.textContent?.trim()}`
+            : 'Лизинг'
+          const leasingHint = leasingCompany
+            ? `Лизинг · ${button.textContent?.trim()}`
+            : defaultLeasingHint
+          leasingTrigger?.toggleAttribute(
+            'data-selected',
+            Boolean(leasingCompany),
+          )
+          leasingTrigger?.setAttribute('aria-label', leasingLabel)
+          leasingTrigger?.setAttribute('aria-description', leasingHint)
+          leasingTrigger?.setAttribute('data-tooltip', leasingHint)
+          updateHint()
+          if (leasingCompany) leasingMenu?.hidePopover()
+        })
+      }
+
+      const saveFields = () => {
+        try {
+          const values = Object.fromEntries(
+            [...savedFields].map((field) => [field.id, field.value]),
+          )
+          localStorage.setItem(storageKey, JSON.stringify(values))
+        } catch {
+          // Storage may be disabled or full.
+        }
+      }
+      savedFields.forEach((field) => {
+        field.addEventListener('input', saveFields)
+        field.addEventListener('change', saveFields)
+      })
+      managerPhone?.addEventListener('keydown', (event) => {
+        if (event.key === 'Backspace' || event.key === 'Delete')
+          queueMicrotask(saveFields)
+      })
+
+      const download =
+        document.querySelector<HTMLButtonElement>('.download-button')
+      download?.addEventListener('click', async () => {
+        const selected = swatches[selectedIndex]
+        const color = selected?.dataset.storyColor
+        if (!photoCanvas || !color || !logo) return
+
+        await drawModel()
+        await drawDetails()
+        const hasManager = Boolean(managerCanvas && !managerCanvas.hidden)
+        const exportLogoProgress = hasManager
+          ? Number(footerSwapped)
+          : logoPositionIndex / lastLogoPosition
+        const fadeEnabled = story?.dataset.photoFade !== 'false'
+        const exportModelTop = modelTop(photoCanvas.height, fadeEnabled) - contentShift
+        const exportModelX =
+          storyLayout.padding +
+          ((storyLayout.width -
+            2 * storyLayout.padding -
+            (modelCanvas?.width ?? 672)) *
+            modelPosition) /
+            2
+        const exportStockBadge = Boolean(
+          stockBadgeElement && !stockBadgeElement.hidden,
+        )
+        const exportCaption = caption ? !caption.hidden : false
+        const selectedColor = selectedLogoColor.dataset.logoColor ?? '#b85533'
+        const exportLogoColor =
+          selectedColor === '#b85533' ? '#212121' : selectedColor
+        const exportWordmark =
+          selectedLogoShape.dataset.logoShape === 'wordmark'
+        const exportLogo = new Image()
+        exportLogo.src = logo.src
+
+        const image = document.createElement('canvas')
+        image.width = storyLayout.width
+        image.height = storyLayout.height
+        const context = image.getContext('2d')
+        if (!context) return
+
+        context.fillStyle = color
+        const bottom = selected.dataset.storyColorBottom
+        if (bottom) {
+          const gradient = context.createLinearGradient(0, 0, 0, image.height)
+          gradient.addColorStop(0, color)
+          gradient.addColorStop(1, bottom)
+          context.fillStyle = gradient
+        }
+        context.fillRect(0, 0, image.width, image.height)
+        context.drawImage(photoCanvas, 0, 0)
+        if (purposeCanvas)
+          context.drawImage(
+            purposeCanvas,
+            modelPosition === 0
+              ? storyLayout.width - storyLayout.padding - purposeCanvas.width
+              : storyLayout.padding,
+            exportModelTop + purposeGroupOffset,
+          )
+        if (specsCanvas && !specsCanvas.hidden)
+          context.drawImage(
+            specsCanvas,
+            modelPosition === 0
+              ? storyLayout.width - storyLayout.padding - specsCanvas.width
+              : storyLayout.padding,
+            exportModelTop + purposeGroupOffset + specsOffset,
+          )
+        if (detailsCanvas)
+          context.drawImage(
+            detailsCanvas,
+            storyLayout.padding +
+              (photoCanvas.height === photoCanvas.width && modelPosition === 0
+                ? (detailsCanvas.width + 16) / 2
+                : 0),
+            exportModelTop + detailsOffset,
+          )
+        if (modelCanvas && modelEditor && !modelEditor.hidden) {
+          const centerX =
+            modelManuallyPositioned || modelAutoPositioned
+              ? storyLayout.padding +
+                modelCenterX * (storyLayout.width - 2 * storyLayout.padding)
+              : exportModelX + modelCanvas.width / 2
+          const centerY =
+            modelManuallyPositioned || modelAutoPositioned
+              ? storyLayout.padding +
+                modelCenterY * (storyLayout.height - 2 * storyLayout.padding)
+              : exportModelTop + modelTitleOffset + modelCanvas.height / 2 - 176
+          context.save()
+          const angle = (modelRotation * Math.PI) / 180
+          context.shadowColor = 'rgba(0, 0, 0, 0.18)'
+          context.shadowBlur = 16 * modelScale
+          context.shadowOffsetX = -Math.sin(angle) * 6 * modelScale
+          context.shadowOffsetY = Math.cos(angle) * 6 * modelScale
+          context.translate(centerX, centerY)
+          context.rotate(angle)
+          context.scale(modelScale, modelScale)
+          context.drawImage(
+            modelCanvas,
+            -modelCanvas.width / 2,
+            -modelCanvas.height / 2,
+          )
+          context.restore()
+        }
+        if (priceSticker && !priceSticker.hidden) {
+          context.save()
+          const angle = (priceRotation * Math.PI) / 180
+          context.shadowColor = 'rgba(0, 0, 0, 0.18)'
+          context.shadowBlur = 16 * priceScale
+          context.shadowOffsetX = -Math.sin(angle) * 6 * priceScale
+          context.shadowOffsetY = Math.cos(angle) * 6 * priceScale
+          context.translate(priceX * image.width, priceY * image.height)
+          context.rotate(angle)
+          context.scale(priceScale, priceScale)
+          context.drawImage(
+            priceSticker,
+            -priceSticker.width / 2,
+            -priceSticker.height / 2,
+          )
+          context.restore()
+        }
+        if (exportStockBadge && stockBadgeElement) {
+          const badge = new Image()
+          badge.src = stockBadgeElement.src
+          await badge.decode()
+          const badgeWidth = story?.dataset.design === 'in-production' ? (256 * 402) / 292 : 256
+          const badgeHeight = (badgeWidth * badge.naturalHeight) / badge.naturalWidth
+          const badgeX = modelPosition === 0
+            ? storyLayout.width - storyLayout.padding - badgeWidth
+            : storyLayout.padding
+          const badgeY = exportModelTop + purposeGroupOffset - badgeHeight - (fadeEnabled ? 80 : 89)
+          context.drawImage(
+            badge,
+            badgeX,
+            badgeY,
+            badgeWidth,
+            badgeHeight,
+          )
+        }
+        try {
+          await exportLogo.decode()
+        } catch {
+          return
+        }
+        const logoAspect = exportLogo.naturalWidth / exportLogo.naturalHeight
+        const logoWidth = exportWordmark
+          ? hasManager
+            ? 480
+            : wordmarkWidth
+          : storyLayout.logoHeight * logoAspect
+        const logoHeight = exportWordmark
+          ? logoWidth / logoAspect
+          : storyLayout.logoHeight
+        const blockWidth = exportCaption ? Math.max(360, logoWidth) : logoWidth
+        const logoTravel =
+          storyLayout.width - 2 * storyLayout.padding - blockWidth
+        const blockX = storyLayout.padding + logoTravel * exportLogoProgress
+        const logoX = blockX + (blockWidth - logoWidth) * exportLogoProgress
+        const captionSpace = exportCaption ? 42 : 0
+        const footerContentHeight = Math.max(logoHeight + captionSpace, 132)
+        const footerPadding = 36
+        const logoY = hasManager
+          ? storyLayout.height -
+            footerPadding -
+            (footerContentHeight + logoHeight + captionSpace) / 2
+          : storyLayout.height - storyLayout.padding - captionSpace - logoHeight
+        if (ctaCanvas && !ctaCanvas.hidden) {
+          context.drawImage(
+            ctaCanvas,
+            storyLayout.padding,
+            hasManager
+              ? storyLayout.height -
+                  2 * footerPadding -
+                  footerContentHeight -
+                  16 -
+                  ctaCanvas.height
+              : storyLayout.height -
+                  storyLayout.padding -
+                  captionSpace -
+                  logoHeight -
+                  40 -
+                  ctaCanvas.height,
+          )
+        }
+        if (managerCanvas && !managerCanvas.hidden) {
+          const managerTop =
+            storyLayout.height -
+            footerPadding -
+            (footerContentHeight + managerCanvas.height) / 2
+          context.fillStyle = footerColor
+          context.fillRect(
+            0,
+            storyLayout.height - 2 * footerPadding - footerContentHeight,
+            image.width,
+            2 * footerPadding + footerContentHeight,
+          )
+          context.drawImage(
+            managerCanvas,
+            footerSwapped ? storyLayout.padding : image.width - storyLayout.padding - managerCanvas.width,
+            managerTop,
+          )
+        }
+        context.save()
+        if (
+          managerCanvas &&
+          !managerCanvas.hidden &&
+          ((selectedColor === '#212121' && footerColor === '#212121') ||
+            (selectedColor === '#ffffff' && footerColor === '#ffffff'))
+        )
+          context.filter = 'invert(1)'
+        if (
+          hasManager &&
+          footerColor === '#b85533' &&
+          selectedColor === '#b85533'
+        )
+          context.filter = 'brightness(0) invert(1)'
+        context.drawImage(exportLogo, logoX, logoY, logoWidth, logoHeight)
+        context.restore()
+        if (exportCaption) {
+          await document.fonts.load(
+            '400 28px "Onest"',
+            'Завод-производитель спецтехники',
+          )
+          context.fillStyle =
+            managerCanvas && !managerCanvas.hidden
+              ? isLightColor(footerColor)
+                ? '#212121'
+                : '#fff'
+              : exportLogoColor
+          context.font = '400 28px "Onest"'
+          context.textAlign = (['left', 'center', 'right'] as const)[
+            Math.round(exportLogoProgress * lastLogoPosition)
+          ]
+          context.textBaseline = 'middle'
+          context.fillText(
+            'Завод-производитель спецтехники',
+            blockX + blockWidth * exportLogoProgress,
+            logoY + logoHeight + 27,
+          )
+        }
+
+        image.toBlob((blob) => {
+          if (!blob) return
+
+          const url = URL.createObjectURL(blob)
+          const link = document.createElement('a')
+          link.href = url
+          link.download = `story-${image.width}x${image.height}.png`
+          link.click()
+          window.setTimeout(() => URL.revokeObjectURL(url), 1000)
+        }, 'image/png')
+      })
+    </script>
+  </body>
+</html>

@@ -1,0 +1,5 @@
+dist/
+.astro/
+.npm-cache/
+.taste-skill/
+package-lock.json
