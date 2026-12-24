@@ -181,8 +181,8 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
               ))}
             </div>
             <div class="new-scale-row">
-              <input id="new-model-scale" class="price-scale" type="range" min="50" max="200" step="5" value="100" aria-label="Размер плашки модели" />
-              <output id="new-model-scale-value" for="new-model-scale">100%</output>
+              <input id="new-model-scale" class="price-scale" type="range" min="50" max="200" step="5" value="50" aria-label="Размер плашки модели" />
+              <output id="new-model-scale-value" for="new-model-scale">50%</output>
             </div>
           </section>
           <section class="settings-group new-settings-section" aria-labelledby="new-setting-price">
@@ -200,8 +200,8 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
               ))}
             </div>
             <div class="new-scale-row">
-              <input id="new-price-scale" class="price-scale" type="range" min="50" max="200" step="5" value="100" aria-label="Размер плашки цены" />
-              <output id="new-price-scale-value" for="new-price-scale">100%</output>
+              <input id="new-price-scale" class="price-scale" type="range" min="50" max="200" step="5" value="50" aria-label="Размер плашки цены" />
+              <output id="new-price-scale-value" for="new-price-scale">50%</output>
             </div>
           </section>
           <section class="settings-group new-settings-section status-settings" aria-labelledby="new-setting-status">
@@ -329,7 +329,8 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
 
                   aria-label="Назначение"
                   placeholder="Назначение"
-                ></textarea>
+                >Полуприцеп-цистерна
+для...</textarea>
               </div>
               <div class="settings-field">
                 <input
@@ -359,6 +360,7 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
                   id="manager-phone"
                   class="settings-text"
                   type="tel"
+                  value="91234567890"
                   maxlength="18"
                   aria-label="Контактный телефон"
                   placeholder="Телефон"
@@ -369,6 +371,7 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
                   id="manager-email"
                   class="settings-text"
                   type="email"
+                  value="example@mail.ru"
                   maxlength="100"
                   aria-label="Электронная почта"
                   placeholder="Электронная почта"
@@ -379,6 +382,7 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
                   id="manager-name"
                   class="settings-text"
                   type="text"
+                  value="Имя Фамилия"
                   maxlength="100"
                   aria-label="Имя менеджера"
                   placeholder="Имя менеджера"
@@ -389,6 +393,7 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
                   id="cistern-volume"
                   class="settings-text"
                   type="text"
+                  value="-"
                   inputmode="decimal"
                   maxlength="30"
                   aria-label="Объём цистерны"
@@ -400,6 +405,7 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
                   id="cistern-axles"
                   class="settings-text"
                   type="text"
+                  value="-"
                   maxlength="50"
                   aria-label="Количество осей"
                   placeholder="Количество осей"
@@ -410,6 +416,7 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
                   id="cistern-section"
                   class="settings-text"
                   type="text"
+                  value="-"
                   maxlength="50"
                   aria-label="Тип сечения"
                   placeholder="Тип сечения"
@@ -425,7 +432,7 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
                   rows="2"
                   maxlength="160"
                   placeholder="Например, оставьте заявку"
-                ></textarea>
+                >Призыв к действию в одну или две строки</textarea>
               </div>
             </div>
           </div>
@@ -458,7 +465,7 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
             <label class="price-scale-label" for="model-scale">
               Размер плашки модели{' '}
               <output id="model-scale-value" for="model-scale">
-                100%
+                50%
               </output>
             </label>
             <input
@@ -468,7 +475,7 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
               min="50"
               max="200"
               step="5"
-              value="100"
+              value="50"
             />
           </div>
           <div
@@ -500,7 +507,7 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
             <label class="price-scale-label" for="price-scale">
               Размер плашки{' '}
               <output id="price-scale-value" for="price-scale">
-                100%
+                50%
               </output>
             </label>
             <input
@@ -510,7 +517,7 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
               min="50"
               max="200"
               step="5"
-              value="100"
+              value="50"
             />
           </div>
           <div
@@ -1334,7 +1341,7 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
       } catch {
         // The default scale remains available without browser storage.
       }
-      let priceScale = Number(priceScaleInput?.value ?? 100) / 100
+      let priceScale = Number(priceScaleInput?.value ?? 50) / 100
       const positionPriceSticker = () => {
         if (!priceSticker) return
         priceSticker.style.left = `${priceX * 100}%`
@@ -2112,7 +2119,7 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
       } catch {
         // The default scale remains available without browser storage.
       }
-      let modelScale = Number(modelScaleInput?.value ?? 100) / 100
+      let modelScale = Number(modelScaleInput?.value ?? 50) / 100
       let modelRotation = 0
       let modelManuallyPositioned = false
       let modelAutoPositioned = false
