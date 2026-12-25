@@ -377,14 +377,14 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
             </div>
             <div class="footer-option-group">
             <div class="settings-options" role="group" aria-label="Форма и подпись логотипа">
-              {logoShapes.map(({ id, name, preview }, index) => (
+              {logoShapes.map(({ id, name, preview }) => (
                 <Button className="palette-button" variant="ghost" size="icon" aria-label={name}
-                  aria-pressed={index === 0} data-tooltip={name} data-proxy-selector={`[data-logo-shape="${id}"]`}>
+                  aria-pressed={id === 'wordmark'} data-tooltip={name} data-proxy-selector={`[data-logo-shape="${id}"]`}>
                   <span class="palette-preview logo-shape-preview"><img src={preview} alt="" /></span>
                 </Button>
               ))}
               <Button className="action-button" variant="ghost" size="icon" aria-label="Подпись логотипа"
-                aria-pressed="false" data-tooltip="Подпись логотипа" data-proxy-selector=".logo-caption-toggle">
+                aria-pressed="true" data-tooltip="Подпись логотипа" data-proxy-selector=".logo-caption-toggle">
                 <span class="action-face"><Text aria-hidden="true" /></span>
               </Button>
             </div>
@@ -826,13 +826,13 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
               role="group"
               aria-label="Форма логотипа"
             >
-              {logoShapes.map(({ id, name, preview }, index) => (
+              {logoShapes.map(({ id, name, preview }) => (
                 <Button
                   className="palette-button"
                   variant="ghost"
                   size="icon"
                   aria-label={name}
-                  aria-pressed={index === 0}
+                  aria-pressed={id === 'wordmark'}
                   data-tooltip={name}
                   data-logo-shape={id}
                 >
@@ -846,7 +846,7 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
                 variant="ghost"
                 size="icon"
                 aria-label="Подпись логотипа"
-                aria-pressed="false"
+                aria-pressed="true"
                 data-tooltip="Подпись логотипа"
               >
                 <span class="action-face">
@@ -884,6 +884,7 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
           class="story"
           data-design="in-stock"
           data-model-side="right"
+          data-footer-swapped
           role="group"
           aria-label="Холст сторис 1080 на 1920 пикселей"
           style={{
@@ -1038,21 +1039,25 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
             </div>
             <div
               class="story-logo-position"
+              data-wordmark
+              data-caption
+              data-alignment="right"
+              style={{ '--logo-position': '100%' }}
               role="slider"
               tabindex="0"
               aria-label="Положение логотипа"
               aria-valuemin="0"
               aria-valuemax={logoPositions.length - 1}
-              aria-valuenow="0"
-              aria-valuetext={logoPositions[0]}
+              aria-valuenow="2"
+              aria-valuetext={logoPositions[2]}
             >
               <img
                 class="story-logo"
-                src={orangeMark}
+                src={orangeWordmark}
                 alt=""
                 draggable="false"
               />
-              <span class="story-logo-caption" hidden>
+              <span class="story-logo-caption">
                 Завод-производитель спецтехники
               </span>
             </div>
@@ -1347,11 +1352,31 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
         }
         return 64 + Math.min(lineCount, 3) * 54 + (cta && hasContacts ? 32 : 0) + (hasContacts ? 105 : 0)
       }
+      const partnerSpecLayout = () => {
+        const context = document.createElement('canvas').getContext('2d')
+        if (!context || !templateStory) return { columns: [], extra: 0 }
+        const font = getComputedStyle(templateStory).getPropertyValue('--partner-font').trim() || 'sans-serif'
+        const adjustment = ['europlan', 'element'].includes(activePartner) ? 2 : 0
+        context.letterSpacing = activePartner === 'gazprom' ? '-0.5px' : '0px'
+        const columns = [['volume', 'Объём'], ['axles', 'Оси'], ['section', 'Сечение']].flatMap(([key, fallback]) => {
+          const raw = sharedField(key)?.value.trim() || ''
+          if (!raw) return []
+          const label = sharedField(`label-${key}`)?.value ?? fallback
+          const value = key === 'volume' && label.trim() === 'Объём' && /^\d+(?:[,.]\d+)?$/.test(raw) ? `${raw} м³` : raw
+          context.font = `400 ${29 - adjustment}px ${font}, sans-serif`
+          const labelWidth = context.measureText(label).width
+          context.font = `700 ${36 - adjustment}px ${font}, sans-serif`
+          const valueWidth = context.measureText(value).width
+          return [{ labels: [label], values: [value], width: Math.max(labelWidth, valueWidth) }]
+        })
+        const totalWidth = columns.reduce((sum, column) => sum + column.width, 0) + Math.max(0, columns.length - 1) * 30
+        return { columns, extra: totalWidth > 420 ? 120 : 0, labelLines: 1 }
+      }
       const updateGazpromPhotoHeight = () => {
         if (!templateStory || activePartner === 'energomash') return
         const values = partnerData[activePartner] || {}
         const blockHeight = gazpromBlockHeight(values)
-        const photoBottom = 1920 - 220 - blockHeight - 372
+        const photoBottom = 1920 - 220 - blockHeight - 372 - partnerSpecLayout().extra
         const edgePhoto = ['vtb', 'element', 'inter'].includes(activePartner)
         const photoInset = ['europlan', 'gazprom'].includes(activePartner) ? 24 : 12
         templateStory.dataset.gazpromPhotoHeight = String(Math.round(edgePhoto ? photoBottom : (photoBottom - photoInset) * 1080 / (1080 - photoInset * 2)))
@@ -1437,26 +1462,20 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
           drawWrapped(values.purpose || '', purposeX, textTop + 152, purposeWidth, 52, 2)
           const purposeLines = (values.purpose || '').trim() ? Math.min(2, (values.purpose || '').split('\n').reduce((count, line) => count + Math.max(1, Math.ceil(context.measureText(line).width / purposeWidth)), 0)) : 0
           drawWrapped('от завода «Энергомаш»', purposeX, textTop + 152 + purposeLines * 52, purposeWidth, 52, 1)
-          const specs = [['volume', 'Объём'], ['axles', 'Оси'], ['section', 'Сечение']]
+          const specLayout = partnerSpecLayout()
           let specRight = spacious ? 1016 : 1028
-          for (const [key, fallback] of specs.filter(([key]) => values[key]).reverse()) {
-            const label = values[`label-${key}`] ?? fallback
-            const value = key === 'volume' && !/м\s*[³3]\s*$/i.test(values[key]) ? `${values[key].trim()} м³` : values[key]
-            context.font = `400 ${29 - fontAdjustment}px ${font}, sans-serif`
-            const labelWidth = context.measureText(label).width
-            context.font = `700 ${36 - fontAdjustment}px ${font}, sans-serif`
-            const valueWidth = context.measureText(value).width
-            const width = Math.min(118, Math.max(labelWidth, valueWidth))
+          const specsY = textTop + (specLayout.extra ? 290 : 160)
+          for (const column of [...specLayout.columns].reverse()) {
             context.textAlign = 'right'
             context.font = `400 ${29 - fontAdjustment}px ${font}, sans-serif`
-            context.fillText(label, specRight, textTop + 160, 118)
+            column.labels.forEach((line, index) => context.fillText(line, specRight, specsY + index * 34))
             context.font = `700 ${36 - fontAdjustment}px ${font}, sans-serif`
-            context.fillText(value, specRight, textTop + 210, 118)
-            specRight -= width + 30
+            column.values.forEach((line, index) => context.fillText(line, specRight, specsY + 50 + index * 43))
+            specRight -= column.width + 30
           }
           context.textAlign = 'left'
           if (gazpromBlockHeight(values) > 0) {
-            const blockTop = textTop + 334
+            const blockTop = textTop + 334 + specLayout.extra
             const blockHeight = gazpromBlockHeight(values)
             context.fillStyle = partnerSoft
             context.beginPath()
@@ -1542,6 +1561,7 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
             shared.value = field.value
             shared.dispatchEvent(new Event('input', { bubbles: true }))
           }
+          updateGazpromPhotoHeight()
           void drawPartnerDetails()
           return
         }
@@ -1737,7 +1757,7 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
       const managerContext = managerCanvas?.getContext('2d')
       const ctaCanvas = story?.querySelector<HTMLCanvasElement>('.story-cta')
       const ctaContext = ctaCanvas?.getContext('2d')
-      let footerSwapped = false
+      let footerSwapped = true
       let ctaIndex = 0
       let ctaProgress = 0
       let ctaAnimation = 0
@@ -2100,6 +2120,23 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
         }
         return lines
       }
+      function getEnergomashSpecs(items: { label: string; value: string }[]) {
+        if (!specsContext || !items.length) return { columns: [], width: 1, height: 92, labelLines: 1 }
+        const gap = 38
+        const columns = items.map(({ label, value }) => {
+          specsContext.font = '400 30px "Onest"'
+          const labelWidth = specsContext.measureText(label).width
+          specsContext.font = '700 38px "Onest"'
+          const valueWidth = specsContext.measureText(value).width
+          return { labelLines: [label], valueLines: [value], width: Math.max(labelWidth, valueWidth) + 4 }
+        })
+        return {
+          columns,
+          width: Math.ceil(columns.reduce((sum, column) => sum + column.width, 0) + gap * (items.length - 1)),
+          height: 92,
+          labelLines: 1,
+        }
+      }
       let contentShift = 0
       async function drawDetails() {
         if (!detailsContext || !detailsCanvas) return
@@ -2257,53 +2294,40 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
           }
         }
         if (specsCanvas && specsContext) {
-          const columns = items.map(({ label, value }) => {
-            specsContext.font = '400 30px "Onest"'
-            const labelWidth = specsContext.measureText(label).width
-            specsContext.font = '700 38px "Onest"'
-            return (
-              Math.max(labelWidth, specsContext.measureText(value).width) + 4
-            )
-          })
+          const specLayout = getEnergomashSpecs(items)
           const gap = 38
-          const availableWidth = 400 - gap * Math.max(0, items.length - 1)
-          const totalWidth = columns.reduce((total, width) => total + width, 0)
-          const scale =
-            totalWidth > availableWidth ? availableWidth / totalWidth : 1
-          const specsWidth = Math.max(
-            1,
-            Math.ceil(totalWidth * scale + gap * Math.max(0, items.length - 1)),
-          )
+          const specsWidth = specLayout.width
           if (specsCanvas.width !== specsWidth) specsCanvas.width = specsWidth
+          if (specsCanvas.height !== specLayout.height) specsCanvas.height = specLayout.height
           specsCanvas.style.width = `${(specsWidth / 960) * 100}%`
           specsContext.clearRect(0, 0, specsCanvas.width, specsCanvas.height)
           specsCanvas.hidden = items.length === 0
           specsContext.textBaseline = 'top'
           specsContext.textAlign = modelPosition === 0 ? 'right' : 'left'
           let columnX = 0
-          items.forEach(({ label, value }, index) => {
-            const columnWidth = columns[index] * scale
+          specLayout.columns.forEach((column, index) => {
+            const columnWidth = column.width
             const textX = modelPosition === 0 ? columnX + columnWidth : columnX
             specsContext.globalAlpha = 1
             specsContext.fillStyle = color
             if (index > 0) {
               specsContext.fillStyle = '#c9c9c9'
-              specsContext.fillRect(columnX - gap / 2, 12, 1, 68)
+              specsContext.fillRect(columnX - gap / 2, 12, 1, specLayout.height - 24)
               specsContext.fillStyle = color
             }
             specsContext.globalAlpha = 0.7
             specsContext.font = '400 30px "Onest"'
-            specsContext.fillText(label, textX, 12, columnWidth)
+            column.labelLines.forEach((line, lineIndex) => specsContext.fillText(line, textX, 12 + lineIndex * 32))
             specsContext.globalAlpha = 1
             specsContext.font = '700 38px "Onest"'
-            specsContext.fillText(value, textX, 44, columnWidth)
+            column.valueLines.forEach((line, lineIndex) => specsContext.fillText(line, textX, 12 + specLayout.labelLines * 32 + lineIndex * 44))
             columnX += columnWidth + gap
           })
           specsContext.globalAlpha = 1
           if (items.length && badges.length)
             y = Math.max(
               y,
-              purposeGroupOffset + specsOffset + 92 + 24 - detailsOffset,
+              purposeGroupOffset + specsOffset + specsCanvas.height + 24 - detailsOffset,
             )
         }
         let badgeBottom = 0
@@ -2507,8 +2531,9 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
         field?.addEventListener('input', () => void drawDetails()),
       )
       document.querySelectorAll<HTMLInputElement>('[id^="spec-label-"]').forEach((field) =>
-        field.addEventListener('input', () => void drawDetails()),
+        field.addEventListener('input', () => void drawModel()),
       )
+      detailFields.slice(1, 4).forEach((field) => field?.addEventListener('input', () => void drawModel()))
       document.querySelectorAll<HTMLInputElement>('[id^="badge-text-"]').forEach((field) =>
         field.addEventListener('input', () => {
           const button = document.querySelector<HTMLButtonElement>(`[data-badge-toggle="${field.id.replace('badge-text-', '')}"]`)
@@ -3095,24 +3120,32 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
           purposeEdit.style.fontSize = `${(purposeSize / storyLayout.width) * 100}cqw`
           purposeEdit.style.lineHeight = `${(purposeLineHeight / storyLayout.width) * 100}cqw`
         }
-        specsOffset = purposeHeight && hasSpecs ? purposeHeight + 16 : 0
+        const nameHeight = name ? Math.ceil((nameSize * 162) / 150) : 0
+        const stickerHeight = name ? nameHeight + 64 : 0
+        const layoutItems = ['volume', 'axles', 'section'].map((id, index) => {
+          const label = document.querySelector<HTMLInputElement>(`#spec-label-${id}`)?.value.trim() ?? ''
+          let value = detailFields[index + 1]?.value.trim() ?? ''
+          if (id === 'volume' && label === 'Объём' && /^\d+(?:[,.]\d+)?$/.test(value)) value += ' м³'
+          return { label, value }
+        }).filter(({ value }) => value)
+        const specsLayout = getEnergomashSpecs(layoutItems)
+        const wideSpecs = hasSpecs && Boolean(name) && specsLayout.width > contentWidth - width - 24
+        specsOffset = hasSpecs ? Math.max(purposeHeight ? purposeHeight + 16 : 0, wideSpecs ? stickerHeight + 16 : 0) : 0
         story?.style.setProperty(
           '--story-specifications-offset',
           `${(specsOffset / storyLayout.width) * 100}cqw`,
         )
-        const nameHeight = name ? Math.ceil((nameSize * 162) / 150) : 0
-        const stickerHeight = name ? nameHeight + 64 : 0
-        const groupHeight = hasSpecs ? specsOffset + 92 : purposeHeight
+        const groupHeight = hasSpecs ? specsOffset + specsLayout.height : purposeHeight
         story?.style.setProperty(
           '--story-purpose-group-height',
           `${(groupHeight / storyLayout.width) * 100}cqw`,
         )
         modelTitleOffset =
-          name && groupHeight
+          name && groupHeight && !wideSpecs
             ? Math.max(0, (groupHeight - stickerHeight) / 2)
             : 0
         purposeGroupOffset =
-          name && groupHeight
+          name && groupHeight && !wideSpecs
             ? Math.max(0, (stickerHeight - groupHeight) / 2)
             : 0
         story?.style.setProperty(
@@ -3264,7 +3297,7 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
         updateManagerPosition()
       }
       const lastLogoPosition = logoPositions.length - 1
-      let logoPositionIndex = 0
+      let logoPositionIndex = lastLogoPosition
       const setFooterSwapped = (swapped: boolean) => {
         footerSwapped = swapped
         story?.toggleAttribute('data-footer-swapped', swapped)
@@ -3417,7 +3450,7 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
         document.querySelectorAll<HTMLButtonElement>('[data-logo-shape]')
       const logoColors =
         document.querySelectorAll<HTMLButtonElement>('[data-logo-mark]')
-      let selectedLogoShape = logoShapes[0]
+      let selectedLogoShape = logoShapes[1]
       let selectedLogoColor = logoColors[0]
 
       function updateLogo() {
