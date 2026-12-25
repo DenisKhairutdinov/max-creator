@@ -328,7 +328,7 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
             <p class="settings-label" id="new-setting-badges">Плашки</p>
             {[
               { id: 'subsidy', value: 'Субсидия Минпромторга РФ до 500 000 ₽' },
-              { id: 'registry', value: 'В реестре ПП РФ № 719, госзакупки без ограничений' },
+              { id: 'registry', value: 'ПП РФ № 719, госзакупки без ограничений' },
             ].map(({ id, value }, index) => (
               <div class="custom-badge-row">
                 <input id={`badge-text-${id}`} class="settings-text" type="text" maxlength="160" value={value}
@@ -643,8 +643,8 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
                 variant="ghost"
                 data-badge-toggle="registry"
                 aria-pressed="true"
-                aria-label="В реестре ПП РФ № 719, госзакупки без ограничений"
-                data-tooltip="В реестре ПП РФ № 719, госзакупки без ограничений"
+                aria-label="ПП РФ № 719, госзакупки без ограничений"
+                data-tooltip="ПП РФ № 719, госзакупки без ограничений"
               >
                 <span class="action-face">Реестр по ПП РФ № 719</span>
               </Button>
@@ -1659,7 +1659,9 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
         if (saved && typeof saved === 'object' && !Array.isArray(saved)) {
           for (const field of savedFields) {
             if (typeof saved[field.id] === 'string')
-              field.value = saved[field.id]
+              field.value = field.id === 'badge-text-registry' && saved[field.id] === 'В реестре ПП РФ № 719, госзакупки без ограничений'
+                ? 'ПП РФ № 719, госзакупки без ограничений'
+                : saved[field.id]
           }
         }
       } catch {
@@ -3680,8 +3682,8 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
                 const registryStyles = getComputedStyle(templateStory)
                 context.fillStyle = registryStyles.getPropertyValue('--registry-background').trim() || '#212121'
                 context.beginPath()
-                const badgeX = elementsSwapped ? photoInset + photoWidth - 32 - 290 : photoInset + 32
-                context.roundRect(badgeX, badgeY, 290, 80, activePartner === 'inter' ? 40 : ['vtb', 'element'].includes(activePartner) ? 7 : 14)
+                const badgeX = elementsSwapped ? photoInset + photoWidth - 32 - 250 : photoInset + 32
+                context.roundRect(badgeX, badgeY, 250, 80, activePartner === 'inter' ? 40 : ['vtb', 'element'].includes(activePartner) ? 7 : 14)
                 context.fill()
                 context.fillStyle = registryStyles.getPropertyValue('--registry-foreground').trim() || '#ffffff'
                 const badgeFontSize = ['europlan', 'element'].includes(activePartner) ? 30 : 32
@@ -3690,7 +3692,7 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
                 context.textAlign = 'center'
                 context.textBaseline = 'middle'
                 await document.fonts.load('500 32px Onest').catch(() => [])
-                context.fillText('ПП РФ № 719', badgeX + 145, badgeY + 40)
+                context.fillText('ПП РФ № 719', badgeX + 125, badgeY + 40)
                 context.textAlign = 'left'
                 context.textBaseline = 'alphabetic'
               }

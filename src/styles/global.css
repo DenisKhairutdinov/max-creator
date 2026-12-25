@@ -1385,15 +1385,17 @@
 }
 
 .design-switcher-options {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
 }
 
 .design-option {
   display: grid;
+  grid-template-rows: minmax(0, 1fr);
   place-items: center;
-  width: 96px;
+  min-width: 0;
+  width: 100%;
   height: 48px;
   padding: 8px 10px;
   border: 0;
@@ -1407,8 +1409,11 @@
 }
 
 .design-option img {
+  display: block;
   width: 100%;
-  max-height: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
   object-fit: contain;
 }
 
@@ -1549,7 +1554,7 @@
   left: 2.963cqw;
   display: grid;
   place-items: center;
-  width: 26.852cqw;
+  width: 23.148cqw;
   height: 7.407cqw;
   border-radius: 1.296cqw;
   color: var(--registry-foreground, #fff);
