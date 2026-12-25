@@ -60,11 +60,14 @@ export function initStoryPhoto(story: HTMLElement, onLayoutChange: () => void) {
     context.beginPath()
     context.rect(0, 0, frameWidth, frameHeight)
     context.clip()
-    context.filter = [
-      saturated && 'saturate(1.35)',
-      filters.brightness && 'brightness(1.15)',
-      filters.contrast && 'contrast(1.2)',
-    ].filter(Boolean).join(' ') || 'none'
+    context.filter =
+      [
+        saturated && 'saturate(1.35)',
+        filters.brightness && 'brightness(1.15)',
+        filters.contrast && 'contrast(1.2)',
+      ]
+        .filter(Boolean)
+        .join(' ') || 'none'
     context.drawImage(photo.bitmap, photo.x, photo.y, photo.width, photo.height)
     context.filter = 'none'
     if (fadeEnabled) {
@@ -103,7 +106,10 @@ export function initStoryPhoto(story: HTMLElement, onLayoutChange: () => void) {
     canvas.height = height
     frame.style.aspectRatio = `${frameWidth} / ${height}`
     if (photo) {
-      const scale = Math.max(frameWidth / photo.bitmap.width, height / photo.bitmap.height)
+      const scale = Math.max(
+        frameWidth / photo.bitmap.width,
+        height / photo.bitmap.height,
+      )
       photo.width = photo.bitmap.width * scale
       photo.height = photo.bitmap.height * scale
       positionPhoto((frameWidth - photo.width) / 2, (height - photo.height) / 2)
@@ -119,15 +125,17 @@ export function initStoryPhoto(story: HTMLElement, onLayoutChange: () => void) {
     if (photo) positionPhoto(photo.x, photo.y)
   })
 
-  document.querySelectorAll<HTMLButtonElement>('[data-photo-filter]').forEach((button) => {
-    button.addEventListener('click', () => {
-      const filter = button.dataset.photoFilter as keyof typeof filters
-      if (!(filter in filters)) return
-      filters[filter] = !filters[filter]
-      button.setAttribute('aria-pressed', String(filters[filter]))
-      if (photo) positionPhoto(photo.x, photo.y)
+  document
+    .querySelectorAll<HTMLButtonElement>('[data-photo-filter]')
+    .forEach((button) => {
+      button.addEventListener('click', () => {
+        const filter = button.dataset.photoFilter as keyof typeof filters
+        if (!(filter in filters)) return
+        filters[filter] = !filters[filter]
+        button.setAttribute('aria-pressed', String(filters[filter]))
+        if (photo) positionPhoto(photo.x, photo.y)
+      })
     })
-  })
 
   const ratioButtons = document.querySelectorAll<HTMLButtonElement>(
     '[data-photo-height]',

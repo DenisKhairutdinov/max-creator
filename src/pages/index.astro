@@ -14,10 +14,10 @@ import {
   PackageCheck,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import stockBadge from '../../Frame 6.svg?url'
-import productionBadge from '../../Frame 7.svg?url'
-import stockBadgeSvg from '../../Frame 6.svg?raw'
-import productionBadgeSvg from '../../Frame 7.svg?raw'
+import stockBadge from '@/assets/badges/in-stock.svg?url'
+import productionBadge from '@/assets/badges/in-production.svg?url'
+import stockBadgeSvg from '@/assets/badges/in-stock.svg?raw'
+import productionBadgeSvg from '@/assets/badges/in-production.svg?raw'
 import {
   logoPositions,
   modelTop,
@@ -25,24 +25,29 @@ import {
   storyLayout,
   wordmarkWidth,
 } from '@/lib/story-layout'
-import orangeMark from '@/assets/Group (1).svg?url'
-import orangeWordmark from '@/assets/Group (2).svg?url'
-import lightOrangeWordmark from '../assets/energomash-photo-orange.svg?url'
-import whiteMark from '@/assets/Group (3).svg?url'
-import whiteWordmark from '@/assets/Group (4).svg?url'
-import blackMark from '@/assets/Group (5).svg?url'
-import blackWordmark from '@/assets/Group (6).svg?url'
+import orangeMark from '@/assets/energomash/mark-orange.svg?url'
+import orangeWordmark from '@/assets/energomash/wordmark-orange.svg?url'
+import lightOrangeWordmark from '@/assets/energomash/wordmark-light-orange.svg?url'
+import whiteMark from '@/assets/energomash/mark-white.svg?url'
+import whiteWordmark from '@/assets/energomash/wordmark-white.svg?url'
+import blackMark from '@/assets/energomash/mark-black.svg?url'
+import blackWordmark from '@/assets/energomash/wordmark-black.svg?url'
 import '@/styles/global.css'
-import europlanLogo from '../../logo leazing/европлан.svg?url'
-import vtbLogo from '../../logo leazing/втб-лизинг.svg?url'
-import gazpromLogo from '../../logo leazing/газпром лизинг.svg?url'
-import interLogo from '../../logo leazing/интерлизинг.svg?url'
-import elementLogo from '../../logo leazing/элемент-лизинг.svg?url'
+import europlanLogo from '@/assets/leasing/europlan.svg?url'
+import vtbLogo from '@/assets/leasing/vtb.svg?url'
+import gazpromLogo from '@/assets/leasing/gazprom.svg?url'
+import interLogo from '@/assets/leasing/interleasing.svg?url'
+import elementLogo from '@/assets/leasing/element.svg?url'
 
 const contentWidth = storyLayout.width - 2 * storyLayout.padding
 const contentHeight = storyLayout.height - 2 * storyLayout.padding
 
-const palette = [
+const palette: {
+  color: string
+  name: string
+  hint: string
+  bottom?: string
+}[] = [
   { color: '#ffffff', name: 'Белый', hint: 'Белый фон макета' },
   { color: '#212121', name: 'Чёрный', hint: 'Чёрный фон макета' },
   {
@@ -118,7 +123,10 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
       href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Oswald:wght@300;500&display=swap"
       rel="stylesheet"
     />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Roboto+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Roboto+Condensed:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
@@ -137,34 +145,101 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
   <body>
     <main class="workspace">
       <div class="editor-frame">
-        <aside class="settings-panel new-settings-panel" aria-label="Новая панель настроек">
-          <section class="design-switcher" aria-labelledby="design-switcher-label">
-            <p class="settings-label" id="design-switcher-label">Вариант дизайна</p>
-            <div class="design-switcher-options" role="group" aria-label="Вариант дизайна">
+        <aside
+          class="settings-panel new-settings-panel"
+          aria-label="Новая панель настроек"
+        >
+          <section
+            class="design-switcher"
+            aria-labelledby="design-switcher-label"
+          >
+            <p class="settings-label" id="design-switcher-label">
+              Вариант дизайна
+            </p>
+            <div
+              class="design-switcher-options"
+              role="group"
+              aria-label="Вариант дизайна"
+            >
               {partnerDesigns.map(({ id, name, logo }) => (
-                <button type="button" class="design-option" data-template={id} data-logo={logo} aria-label={name} title={name} aria-pressed={id === 'energomash'}><img src={logo || orangeWordmark} alt="" /></button>
+                <button
+                  type="button"
+                  class="design-option"
+                  data-template={id}
+                  data-logo={logo}
+                  aria-label={name}
+                  title={name}
+                  aria-pressed={id === 'energomash'}
+                >
+                  <img src={logo || orangeWordmark} alt="" />
+                </button>
               ))}
             </div>
           </section>
-          <section class="partner-fields" hidden aria-label="Характеристики и контакты">
+          <section
+            class="partner-fields"
+            hidden
+            aria-label="Характеристики и контакты"
+          >
             <div class="partner-product-fields">
               <div class="settings-group">
                 <p class="settings-label">Модель</p>
-                <input class="settings-text partner-field" data-field="model" type="text" maxlength="70" aria-label="Название модели" placeholder="Название модели" />
+                <input
+                  class="settings-text partner-field"
+                  data-field="model"
+                  type="text"
+                  maxlength="70"
+                  aria-label="Название модели"
+                  placeholder="Название модели"
+                />
               </div>
               <div class="settings-group">
                 <p class="settings-label">Цена</p>
-                <input class="settings-text partner-field" data-field="price" type="text" inputmode="decimal" maxlength="30" aria-label="Цена" placeholder="Цена" />
+                <input
+                  class="settings-text partner-field"
+                  data-field="price"
+                  type="text"
+                  inputmode="decimal"
+                  maxlength="30"
+                  aria-label="Цена"
+                  placeholder="Цена"
+                />
               </div>
             </div>
             <div class="settings-group partner-characteristics">
               <p class="settings-label">Характеристики</p>
-              <textarea class="settings-text characteristics-purpose partner-field" data-field="purpose" rows="2" maxlength="160" aria-label="Назначение" placeholder="Назначение"></textarea>
+              <textarea
+                class="settings-text characteristics-purpose partner-field"
+                data-field="purpose"
+                rows="2"
+                maxlength="160"
+                aria-label="Назначение"
+                placeholder="Назначение"
+              ></textarea>
               <div class="characteristics-fields">
-                {[{ id: 'volume', label: 'Объём' }, { id: 'axles', label: 'Оси' }, { id: 'section', label: 'Сечение' }].map(({ id, label }) => (
+                {[
+                  { id: 'volume', label: 'Объём' },
+                  { id: 'axles', label: 'Оси' },
+                  { id: 'section', label: 'Сечение' },
+                ].map(({ id, label }) => (
                   <>
-                    <input class="settings-text partner-field" data-field={`label-${id}`} data-default={label} type="text" maxlength="30" value={label} aria-label={`Название характеристики: ${label}`} />
-                    <input class="settings-text partner-field" data-field={id} type="text" maxlength="50" aria-label={`Значение: ${label}`} placeholder="Значение" />
+                    <input
+                      class="settings-text partner-field"
+                      data-field={`label-${id}`}
+                      data-default={label}
+                      type="text"
+                      maxlength="30"
+                      value={label}
+                      aria-label={`Название характеристики: ${label}`}
+                    />
+                    <input
+                      class="settings-text partner-field"
+                      data-field={id}
+                      type="text"
+                      maxlength="50"
+                      aria-label={`Значение: ${label}`}
+                      placeholder="Значение"
+                    />
                   </>
                 ))}
               </div>
@@ -172,235 +247,636 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
             <div class="settings-group partner-contacts">
               <div class="settings-group partner-cta-field" hidden>
                 <p class="settings-label">Призыв к действию</p>
-                <textarea class="settings-text characteristics-purpose partner-field" data-field="cta" rows="3" maxlength="160" aria-label="Призыв к действию" placeholder="Призыв к действию"></textarea>
+                <textarea
+                  class="settings-text characteristics-purpose partner-field"
+                  data-field="cta"
+                  rows="3"
+                  maxlength="160"
+                  aria-label="Призыв к действию"
+                  placeholder="Призыв к действию"
+                ></textarea>
               </div>
               <p class="settings-label">Контакты</p>
               <div class="footer-contact-fields">
-                <input class="settings-text partner-field" data-field="phone" type="tel" maxlength="18" aria-label="Контактный телефон" placeholder="Телефон" />
-                <input class="settings-text partner-field" data-field="email" type="email" maxlength="100" aria-label="Электронная почта" placeholder="Электронная почта" />
-                <input class="settings-text partner-field" data-field="name" type="text" maxlength="100" aria-label="Имя менеджера" placeholder="Имя менеджера" />
+                <input
+                  class="settings-text partner-field"
+                  data-field="phone"
+                  type="tel"
+                  maxlength="18"
+                  aria-label="Контактный телефон"
+                  placeholder="Телефон"
+                />
+                <input
+                  class="settings-text partner-field"
+                  data-field="email"
+                  type="email"
+                  maxlength="100"
+                  aria-label="Электронная почта"
+                  placeholder="Электронная почта"
+                />
+                <input
+                  class="settings-text partner-field"
+                  data-field="name"
+                  type="text"
+                  maxlength="100"
+                  aria-label="Имя менеджера"
+                  placeholder="Имя менеджера"
+                />
               </div>
             </div>
           </section>
-          <section class="settings-group new-settings-section" aria-labelledby="new-setting-photo">
-            <p class="settings-label" id="new-setting-photo">Фотография</p>
+          <section
+            class="settings-group new-settings-section"
+            aria-labelledby="new-setting-photo"
+          >
+            <p class="settings-label" id="new-setting-photo">
+              Фотография
+            </p>
             <div class="settings-options">
               {[
                 { label: '1:1', height: 1080 },
                 { label: '5:6', height: 1296 },
               ].map(({ label, height }) => (
-                <Button className="action-button photo-ratio" variant="ghost" size="icon"
-                  aria-label={`Пропорции фото ${label}`} aria-pressed={height === photoHeight}
-                  data-tooltip={`Фото ${label}`} data-proxy-selector={`[data-photo-height="${height}"]`}>
+                <Button
+                  className="action-button photo-ratio"
+                  variant="ghost"
+                  size="icon"
+                  aria-label={`Пропорции фото ${label}`}
+                  aria-pressed={height === photoHeight}
+                  data-tooltip={`Фото ${label}`}
+                  data-proxy-selector={`[data-photo-height="${height}"]`}
+                >
                   <span class="action-face">{label}</span>
                 </Button>
               ))}
             </div>
             <div class="settings-options">
-              <Button className="action-button" variant="ghost" size="icon"
-                aria-label="Повысить насыщенность фото" aria-pressed="false"
-                data-tooltip="Повысить насыщенность фото" data-proxy-selector=".settings-photo-saturation">
-                <span class="action-face"><Droplets aria-hidden="true" /></span>
+              <Button
+                className="action-button"
+                variant="ghost"
+                size="icon"
+                aria-label="Повысить насыщенность фото"
+                aria-pressed="false"
+                data-tooltip="Повысить насыщенность фото"
+                data-proxy-selector=".settings-photo-saturation"
+              >
+                <span class="action-face">
+                  <Droplets aria-hidden="true" />
+                </span>
               </Button>
-              <Button className="action-button" variant="ghost" size="icon"
-                aria-label="Повысить яркость фото" aria-pressed="false"
-                data-tooltip="Повысить яркость фото" data-photo-filter="brightness">
-                <span class="action-face"><Sun aria-hidden="true" /></span>
+              <Button
+                className="action-button"
+                variant="ghost"
+                size="icon"
+                aria-label="Повысить яркость фото"
+                aria-pressed="false"
+                data-tooltip="Повысить яркость фото"
+                data-photo-filter="brightness"
+              >
+                <span class="action-face">
+                  <Sun aria-hidden="true" />
+                </span>
               </Button>
-              <Button className="action-button" variant="ghost" size="icon"
-                aria-label="Повысить контраст фото" aria-pressed="false"
-                data-tooltip="Повысить контраст фото" data-photo-filter="contrast">
-                <span class="action-face"><Contrast aria-hidden="true" /></span>
+              <Button
+                className="action-button"
+                variant="ghost"
+                size="icon"
+                aria-label="Повысить контраст фото"
+                aria-pressed="false"
+                data-tooltip="Повысить контраст фото"
+                data-photo-filter="contrast"
+              >
+                <span class="action-face">
+                  <Contrast aria-hidden="true" />
+                </span>
               </Button>
             </div>
           </section>
-          <section class="settings-group gazprom-photo-logo-settings" hidden aria-label="Цвет логотипа на фото">
+          <section
+            class="settings-group gazprom-photo-logo-settings"
+            hidden
+            aria-label="Цвет логотипа на фото"
+          >
             <p class="settings-label">Цвет логотипа</p>
-            <div class="settings-options" role="group" aria-label="Цвет логотипа на фото">
-              {[{ color: '#ffffff', name: 'Белый', logo: whiteWordmark }, { color: '#212121', name: 'Чёрный', logo: blackWordmark }, { color: '#e57a4f', name: 'Оранжевый', logo: lightOrangeWordmark }].map(({ color, name, logo }, index) => (
-                <button type="button" class="palette-button photo-logo-color" data-photo-logo={logo} data-tooltip={name} aria-label={`${name} логотип на фото`} aria-pressed={index === 0}>
-                  <span class="palette-preview" style={{ background: color }}></span>
+            <div
+              class="settings-options"
+              role="group"
+              aria-label="Цвет логотипа на фото"
+            >
+              {[
+                { color: '#ffffff', name: 'Белый', logo: whiteWordmark },
+                { color: '#212121', name: 'Чёрный', logo: blackWordmark },
+                {
+                  color: '#e57a4f',
+                  name: 'Оранжевый',
+                  logo: lightOrangeWordmark,
+                },
+              ].map(({ color, name, logo }, index) => (
+                <button
+                  type="button"
+                  class="palette-button photo-logo-color"
+                  data-photo-logo={logo}
+                  data-tooltip={name}
+                  aria-label={`${name} логотип на фото`}
+                  aria-pressed={index === 0}
+                >
+                  <span
+                    class="palette-preview"
+                    style={{ background: color }}
+                  ></span>
                 </button>
               ))}
             </div>
             <p class="settings-label">Цвет плашки ПП РФ</p>
-            <div class="settings-options" role="group" aria-label="Цвет плашки ПП РФ">
-              {[{ color: '#212121', name: 'Чёрный' }, { color: '#ffffff', name: 'Белый' }].map(({ color, name }, index) => (
-                <button type="button" class="palette-button photo-registry-color" data-registry-color={color} data-tooltip={name} aria-label={`${name} цвет плашки ПП РФ`} aria-pressed={index === 0}>
-                  <span class="palette-preview" style={{ background: color }}></span>
+            <div
+              class="settings-options"
+              role="group"
+              aria-label="Цвет плашки ПП РФ"
+            >
+              {[
+                { color: '#212121', name: 'Чёрный' },
+                { color: '#ffffff', name: 'Белый' },
+              ].map(({ color, name }, index) => (
+                <button
+                  type="button"
+                  class="palette-button photo-registry-color"
+                  data-registry-color={color}
+                  data-tooltip={name}
+                  aria-label={`${name} цвет плашки ПП РФ`}
+                  aria-pressed={index === 0}
+                >
+                  <span
+                    class="palette-preview"
+                    style={{ background: color }}
+                  ></span>
                 </button>
               ))}
             </div>
           </section>
-          <section class="settings-group new-settings-section" aria-labelledby="new-setting-background">
-            <p class="settings-label" id="new-setting-background">Фон</p>
+          <section
+            class="settings-group new-settings-section"
+            aria-labelledby="new-setting-background"
+          >
+            <p class="settings-label" id="new-setting-background">
+              Фон
+            </p>
             <div class="settings-options">
               {stickerPalette.map(({ color, bottom, name, hint }) => (
-                <Button variant="ghost" size="icon" className="palette-button"
-                  aria-label={name} aria-description={hint} aria-pressed={color === '#ffffff'}
-                  data-tooltip={hint} data-proxy-selector={`[data-story-color="${color}"]`}>
-                  <span class="palette-preview" style={{ background: bottom ? `linear-gradient(to bottom, ${color}, ${bottom})` : color }} />
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="palette-button"
+                  aria-label={name}
+                  aria-description={hint}
+                  aria-pressed={color === '#ffffff'}
+                  data-tooltip={hint}
+                  data-proxy-selector={`[data-story-color="${color}"]`}
+                >
+                  <span
+                    class="palette-preview"
+                    style={{
+                      background: bottom
+                        ? `linear-gradient(to bottom, ${color}, ${bottom})`
+                        : color,
+                    }}
+                  />
                 </Button>
               ))}
             </div>
           </section>
-          <section class="settings-group new-settings-section" aria-labelledby="new-setting-model">
-            <p class="settings-label" id="new-setting-model">Модель</p>
-            <input id="new-model-name" class="settings-text" type="text" maxlength="70"
-              aria-label="Название модели" placeholder="Название модели" />
-            <div class="settings-options" role="group" aria-label="Цвет плашки модели">
+          <section
+            class="settings-group new-settings-section"
+            aria-labelledby="new-setting-model"
+          >
+            <p class="settings-label" id="new-setting-model">
+              Модель
+            </p>
+            <input
+              id="new-model-name"
+              class="settings-text"
+              type="text"
+              maxlength="70"
+              aria-label="Название модели"
+              placeholder="Название модели"
+            />
+            <div
+              class="settings-options"
+              role="group"
+              aria-label="Цвет плашки модели"
+            >
               {stickerPalette.map(({ color, bottom, name }, index) => (
-                <Button className="palette-button" variant="ghost" size="icon"
-                  aria-label={`${name} плашка модели`} aria-pressed={index === 0}
+                <Button
+                  className="palette-button"
+                  variant="ghost"
+                  size="icon"
+                  aria-label={`${name} плашка модели`}
+                  aria-pressed={index === 0}
                   data-tooltip={`${name} плашка модели`}
-                  data-proxy-selector={`[data-model-sticker-color="${color}"]`}>
-                  <span class="palette-preview" style={{ background: bottom ? `linear-gradient(to bottom, ${color}, ${bottom})` : color }} />
+                  data-proxy-selector={`[data-model-sticker-color="${color}"]`}
+                >
+                  <span
+                    class="palette-preview"
+                    style={{
+                      background: bottom
+                        ? `linear-gradient(to bottom, ${color}, ${bottom})`
+                        : color,
+                    }}
+                  />
                 </Button>
               ))}
             </div>
             <div class="new-scale-row">
-              <input id="new-model-scale" class="price-scale" type="range" min="50" max="200" step="5" value="50" aria-label="Размер плашки модели" />
-              <output id="new-model-scale-value" for="new-model-scale">50%</output>
+              <input
+                id="new-model-scale"
+                class="price-scale"
+                type="range"
+                min="50"
+                max="200"
+                step="5"
+                value="50"
+                aria-label="Размер плашки модели"
+              />
+              <output id="new-model-scale-value" for="new-model-scale">
+                50%
+              </output>
             </div>
           </section>
-          <section class="settings-group new-settings-section" aria-labelledby="new-setting-price">
-            <p class="settings-label" id="new-setting-price">Цена</p>
-            <input id="new-model-price" class="settings-text" type="text" inputmode="decimal" maxlength="30"
-              aria-label="Цена" placeholder="Цена" />
-            <div class="settings-options" role="group" aria-label="Цвет плашки цены">
+          <section
+            class="settings-group new-settings-section"
+            aria-labelledby="new-setting-price"
+          >
+            <p class="settings-label" id="new-setting-price">
+              Цена
+            </p>
+            <input
+              id="new-model-price"
+              class="settings-text"
+              type="text"
+              inputmode="decimal"
+              maxlength="30"
+              aria-label="Цена"
+              placeholder="Цена"
+            />
+            <div
+              class="settings-options"
+              role="group"
+              aria-label="Цвет плашки цены"
+            >
               {stickerPalette.map(({ color, bottom, name }, index) => (
-                <Button className="palette-button" variant="ghost" size="icon"
-                  aria-label={`${name} плашка цены`} aria-pressed={index === 0}
+                <Button
+                  className="palette-button"
+                  variant="ghost"
+                  size="icon"
+                  aria-label={`${name} плашка цены`}
+                  aria-pressed={index === 0}
                   data-tooltip={`${name} плашка цены`}
-                  data-proxy-selector={`[data-price-color="${color}"]`}>
-                  <span class="palette-preview" style={{ background: bottom ? `linear-gradient(to bottom, ${color}, ${bottom})` : color }} />
+                  data-proxy-selector={`[data-price-color="${color}"]`}
+                >
+                  <span
+                    class="palette-preview"
+                    style={{
+                      background: bottom
+                        ? `linear-gradient(to bottom, ${color}, ${bottom})`
+                        : color,
+                    }}
+                  />
                 </Button>
               ))}
             </div>
             <div class="new-scale-row">
-              <input id="new-price-scale" class="price-scale" type="range" min="50" max="200" step="5" value="50" aria-label="Размер плашки цены" />
-              <output id="new-price-scale-value" for="new-price-scale">50%</output>
+              <input
+                id="new-price-scale"
+                class="price-scale"
+                type="range"
+                min="50"
+                max="200"
+                step="5"
+                value="50"
+                aria-label="Размер плашки цены"
+              />
+              <output id="new-price-scale-value" for="new-price-scale">
+                50%
+              </output>
             </div>
           </section>
-          <section class="settings-group new-settings-section status-settings" aria-labelledby="new-setting-status">
-            <p class="settings-label" id="new-setting-status">Статус</p>
+          <section
+            class="settings-group new-settings-section status-settings"
+            aria-labelledby="new-setting-status"
+          >
+            <p class="settings-label" id="new-setting-status">
+              Статус
+            </p>
             <div class="status-settings-row">
-            <div class="settings-options" role="group" aria-label="Плашка статуса">
-              {designs.map(({ id, name, Icon }) => (
-                <Button className="action-button" variant="ghost" size="icon"
-                  aria-label={name} aria-pressed={id === 'in-stock'} data-tooltip={name} data-story-design={id}>
-                  <span class="action-face"><Icon aria-hidden="true" /></span>
+              <div
+                class="settings-options"
+                role="group"
+                aria-label="Плашка статуса"
+              >
+                {designs.map(({ id, name, Icon }) => (
+                  <Button
+                    className="action-button"
+                    variant="ghost"
+                    size="icon"
+                    aria-label={name}
+                    aria-pressed={id === 'in-stock'}
+                    data-tooltip={name}
+                    data-story-design={id}
+                  >
+                    <span class="action-face">
+                      <Icon aria-hidden="true" />
+                    </span>
+                  </Button>
+                ))}
+                <Button
+                  className="action-button"
+                  variant="ghost"
+                  size="icon"
+                  aria-label="Без плашки"
+                  aria-pressed="false"
+                  data-tooltip="Без плашки"
+                  data-story-design="none"
+                >
+                  <span class="action-face">×</span>
                 </Button>
-              ))}
-              <Button className="action-button" variant="ghost" size="icon"
-                aria-label="Без плашки" aria-pressed="false" data-tooltip="Без плашки" data-story-design="none">
-                <span class="action-face">×</span>
-              </Button>
-            </div>
-            <div class="settings-options" role="group" aria-label="Цвет плашки статуса">
-              {stickerPalette.map(({ color, bottom, name }, index) => (
-                <Button className="palette-button" variant="ghost" size="icon"
-                  aria-label={`${name} плашка статуса`} aria-pressed={index === 0}
-                  data-tooltip={`${name} плашка статуса`} data-status-color={color}>
-                  <span class="palette-preview" style={{ background: bottom ? `linear-gradient(to bottom, ${color}, ${bottom})` : color }} />
-                </Button>
-              ))}
-            </div>
+              </div>
+              <div
+                class="settings-options"
+                role="group"
+                aria-label="Цвет плашки статуса"
+              >
+                {stickerPalette.map(({ color, bottom, name }, index) => (
+                  <Button
+                    className="palette-button"
+                    variant="ghost"
+                    size="icon"
+                    aria-label={`${name} плашка статуса`}
+                    aria-pressed={index === 0}
+                    data-tooltip={`${name} плашка статуса`}
+                    data-status-color={color}
+                  >
+                    <span
+                      class="palette-preview"
+                      style={{
+                        background: bottom
+                          ? `linear-gradient(to bottom, ${color}, ${bottom})`
+                          : color,
+                      }}
+                    />
+                  </Button>
+                ))}
+              </div>
             </div>
           </section>
-          <section class="settings-group new-settings-section characteristics-settings" aria-labelledby="new-setting-characteristics">
-            <p class="settings-label" id="new-setting-characteristics">Характеристики</p>
-            <textarea id="new-model-purpose" class="settings-text characteristics-purpose" rows="3" maxlength="160" aria-label="Назначение" placeholder="Назначение"></textarea>
+          <section
+            class="settings-group new-settings-section characteristics-settings"
+            aria-labelledby="new-setting-characteristics"
+          >
+            <p class="settings-label" id="new-setting-characteristics">
+              Характеристики
+            </p>
+            <textarea
+              id="new-model-purpose"
+              class="settings-text characteristics-purpose"
+              rows="3"
+              maxlength="160"
+              aria-label="Назначение"
+              placeholder="Назначение"
+            ></textarea>
             <div class="characteristics-fields">
               {[
                 { id: 'volume', label: 'Объём', valueLabel: 'Значение объёма' },
-                { id: 'axles', label: 'Оси', valueLabel: 'Значение количества осей' },
-                { id: 'section', label: 'Сечение', valueLabel: 'Значение сечения' },
+                {
+                  id: 'axles',
+                  label: 'Оси',
+                  valueLabel: 'Значение количества осей',
+                },
+                {
+                  id: 'section',
+                  label: 'Сечение',
+                  valueLabel: 'Значение сечения',
+                },
               ].map(({ id, label, valueLabel }) => (
                 <>
-                  <input id={`spec-label-${id}`} class="settings-text" type="text" maxlength="30" value={label} aria-label={`Название характеристики: ${label}`} />
-                  <input id={`new-cistern-${id}`} class="settings-text" type="text" maxlength="50" aria-label={valueLabel} placeholder="Значение" />
+                  <input
+                    id={`spec-label-${id}`}
+                    class="settings-text"
+                    type="text"
+                    maxlength="30"
+                    value={label}
+                    aria-label={`Название характеристики: ${label}`}
+                  />
+                  <input
+                    id={`new-cistern-${id}`}
+                    class="settings-text"
+                    type="text"
+                    maxlength="50"
+                    aria-label={valueLabel}
+                    placeholder="Значение"
+                  />
                 </>
               ))}
             </div>
           </section>
-          <section class="settings-group new-settings-section custom-badges-settings" aria-labelledby="new-setting-badges">
-            <p class="settings-label" id="new-setting-badges">Плашки</p>
+          <section
+            class="settings-group new-settings-section custom-badges-settings"
+            aria-labelledby="new-setting-badges"
+          >
+            <p class="settings-label" id="new-setting-badges">
+              Плашки
+            </p>
             {[
               { id: 'subsidy', value: 'Субсидия Минпромторга РФ до 500 000 ₽' },
-              { id: 'registry', value: 'ПП РФ № 719, госзакупки без ограничений' },
+              {
+                id: 'registry',
+                value: 'ПП РФ № 719, госзакупки без ограничений',
+              },
             ].map(({ id, value }, index) => (
               <div class="custom-badge-row">
-                <input id={`badge-text-${id}`} class="settings-text" type="text" maxlength="160" value={value}
-                  aria-label={`Текст плашки ${index + 1}`} placeholder={`Текст плашки ${index + 1}`} />
-                <div class="settings-options" role="group" aria-label={`Цвет плашки ${index + 1}`}>
+                <input
+                  id={`badge-text-${id}`}
+                  class="settings-text"
+                  type="text"
+                  maxlength="160"
+                  value={value}
+                  aria-label={`Текст плашки ${index + 1}`}
+                  placeholder={`Текст плашки ${index + 1}`}
+                />
+                <div
+                  class="settings-options"
+                  role="group"
+                  aria-label={`Цвет плашки ${index + 1}`}
+                >
                   {stickerPalette.map(({ color, bottom, name }, colorIndex) => (
-                    <Button className="palette-button" variant="ghost" size="icon"
-                      aria-label={`${name}: плашка ${index + 1}`} aria-pressed={colorIndex === 0}
+                    <Button
+                      className="palette-button"
+                      variant="ghost"
+                      size="icon"
+                      aria-label={`${name}: плашка ${index + 1}`}
+                      aria-pressed={colorIndex === 0}
                       data-tooltip={`${name}: плашка ${index + 1}`}
-                      data-proxy-selector={`[data-badge-color-for="${id}"][data-badge-color="${color}"]`}>
-                      <span class="palette-preview" style={{ background: bottom ? `linear-gradient(to bottom, ${color}, ${bottom})` : color }} />
+                      data-proxy-selector={`[data-badge-color-for="${id}"][data-badge-color="${color}"]`}
+                    >
+                      <span
+                        class="palette-preview"
+                        style={{
+                          background: bottom
+                            ? `linear-gradient(to bottom, ${color}, ${bottom})`
+                            : color,
+                        }}
+                      />
                     </Button>
                   ))}
-                  <Button className="palette-button" variant="ghost" size="icon"
-                    aria-label={`Прозрачная с рамкой: плашка ${index + 1}`} aria-pressed="false"
+                  <Button
+                    className="palette-button"
+                    variant="ghost"
+                    size="icon"
+                    aria-label={`Прозрачная с рамкой: плашка ${index + 1}`}
+                    aria-pressed="false"
                     data-tooltip="Прозрачная с рамкой"
-                    data-proxy-selector={`[data-badge-color-for="${id}"][data-badge-color="transparent"]`}>
+                    data-proxy-selector={`[data-badge-color-for="${id}"][data-badge-color="transparent"]`}
+                  >
                     <span class="palette-preview outline-palette-preview" />
                   </Button>
                 </div>
               </div>
             ))}
           </section>
-          <section class="settings-group new-settings-section cta-settings" aria-labelledby="new-setting-cta">
-            <p class="settings-label" id="new-setting-cta">Призыв к действию</p>
-            <textarea id="new-story-cta" class="settings-text characteristics-purpose" rows="2" maxlength="160"
-              aria-label="Призыв к действию" placeholder="Например, оставьте заявку"></textarea>
+          <section
+            class="settings-group new-settings-section cta-settings"
+            aria-labelledby="new-setting-cta"
+          >
+            <p class="settings-label" id="new-setting-cta">
+              Призыв к действию
+            </p>
+            <textarea
+              id="new-story-cta"
+              class="settings-text characteristics-purpose"
+              rows="2"
+              maxlength="160"
+              aria-label="Призыв к действию"
+              placeholder="Например, оставьте заявку"
+            ></textarea>
           </section>
-          <section class="settings-group new-settings-section footer-settings" aria-labelledby="new-setting-footer">
-            <p class="settings-label" id="new-setting-footer">Футер</p>
+          <section
+            class="settings-group new-settings-section footer-settings"
+            aria-labelledby="new-setting-footer"
+          >
+            <p class="settings-label" id="new-setting-footer">
+              Футер
+            </p>
             <div class="footer-contact-fields">
-              <input id="new-manager-phone" class="settings-text" type="tel" maxlength="18" aria-label="Контактный телефон" placeholder="Телефон" />
-              <input id="new-manager-name" class="settings-text" type="text" maxlength="100" aria-label="Имя менеджера" placeholder="Имя менеджера" />
+              <input
+                id="new-manager-phone"
+                class="settings-text"
+                type="tel"
+                maxlength="18"
+                aria-label="Контактный телефон"
+                placeholder="Телефон"
+              />
+              <input
+                id="new-manager-name"
+                class="settings-text"
+                type="text"
+                maxlength="100"
+                aria-label="Имя менеджера"
+                placeholder="Имя менеджера"
+              />
             </div>
             <div class="footer-controls">
-            <div class="footer-option-group">
-            <div class="settings-options" role="group" aria-label="Цвет фона футера">
-              {stickerPalette.map(({ color, bottom, name }, index) => (
-                <Button className="palette-button" variant="ghost" size="icon"
-                  aria-label={`${name} фон футера`} aria-pressed={index === 0}
-                  data-tooltip={`${name} фон футера`} data-proxy-selector={`[data-footer-color="${color}"]`}>
-                  <span class="palette-preview" style={{ background: bottom ? `linear-gradient(to bottom, ${color}, ${bottom})` : color }} />
-                </Button>
-              ))}
-            </div>
-            </div>
-            <div class="footer-option-group">
-            <div class="settings-options" role="group" aria-label="Форма и подпись логотипа">
-              {logoShapes.map(({ id, name, preview }) => (
-                <Button className="palette-button" variant="ghost" size="icon" aria-label={name}
-                  aria-pressed={id === 'wordmark'} data-tooltip={name} data-proxy-selector={`[data-logo-shape="${id}"]`}>
-                  <span class="palette-preview logo-shape-preview"><img src={preview} alt="" /></span>
-                </Button>
-              ))}
-              <Button className="action-button" variant="ghost" size="icon" aria-label="Подпись логотипа"
-                aria-pressed="true" data-tooltip="Подпись логотипа" data-proxy-selector=".logo-caption-toggle">
-                <span class="action-face"><Text aria-hidden="true" /></span>
-              </Button>
-            </div>
-            <div class="settings-options" role="group" aria-label="Цвет логотипа">
-              {logoColors.map(({ color, name }, index) => (
-                <Button className="palette-button" variant="ghost" size="icon" aria-label={name}
-                  aria-pressed={index === 0} data-tooltip={name} data-proxy-selector={`[data-logo-color="${color}"]`}>
-                  <span class="palette-preview" style={{ backgroundColor: color }} />
-                </Button>
-              ))}
-            </div>
-            </div>
+              <div class="footer-option-group">
+                <div
+                  class="settings-options"
+                  role="group"
+                  aria-label="Цвет фона футера"
+                >
+                  {stickerPalette.map(({ color, bottom, name }, index) => (
+                    <Button
+                      className="palette-button"
+                      variant="ghost"
+                      size="icon"
+                      aria-label={`${name} фон футера`}
+                      aria-pressed={index === 0}
+                      data-tooltip={`${name} фон футера`}
+                      data-proxy-selector={`[data-footer-color="${color}"]`}
+                    >
+                      <span
+                        class="palette-preview"
+                        style={{
+                          background: bottom
+                            ? `linear-gradient(to bottom, ${color}, ${bottom})`
+                            : color,
+                        }}
+                      />
+                    </Button>
+                  ))}
+                </div>
+              </div>
+              <div class="footer-option-group">
+                <div
+                  class="settings-options"
+                  role="group"
+                  aria-label="Форма и подпись логотипа"
+                >
+                  {logoShapes.map(({ id, name, preview }) => (
+                    <Button
+                      className="palette-button"
+                      variant="ghost"
+                      size="icon"
+                      aria-label={name}
+                      aria-pressed={id === 'wordmark'}
+                      data-tooltip={name}
+                      data-proxy-selector={`[data-logo-shape="${id}"]`}
+                    >
+                      <span class="palette-preview logo-shape-preview">
+                        <img src={preview} alt="" />
+                      </span>
+                    </Button>
+                  ))}
+                  <Button
+                    className="action-button"
+                    variant="ghost"
+                    size="icon"
+                    aria-label="Подпись логотипа"
+                    aria-pressed="true"
+                    data-tooltip="Подпись логотипа"
+                    data-proxy-selector=".logo-caption-toggle"
+                  >
+                    <span class="action-face">
+                      <Text aria-hidden="true" />
+                    </span>
+                  </Button>
+                </div>
+                <div
+                  class="settings-options"
+                  role="group"
+                  aria-label="Цвет логотипа"
+                >
+                  {logoColors.map(({ color, name }, index) => (
+                    <Button
+                      className="palette-button"
+                      variant="ghost"
+                      size="icon"
+                      aria-label={name}
+                      aria-pressed={index === 0}
+                      data-tooltip={name}
+                      data-proxy-selector={`[data-logo-color="${color}"]`}
+                    >
+                      <span
+                        class="palette-preview"
+                        style={{ backgroundColor: color }}
+                      />
+                    </Button>
+                  ))}
+                </div>
+              </div>
             </div>
           </section>
         </aside>
-        <aside class="settings-panel legacy-settings-panel" aria-label="Настройки макета" hidden>
+        <aside
+          class="settings-panel legacy-settings-panel"
+          aria-label="Настройки макета"
+          hidden
+        >
           <div class="settings-group">
             <div class="settings-fields">
               <div class="settings-field">
@@ -529,7 +1005,11 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
                 >
                   <span
                     class="palette-preview"
-                    style={{ background: bottom ? `linear-gradient(to bottom, ${color}, ${bottom})` : color }}
+                    style={{
+                      background: bottom
+                        ? `linear-gradient(to bottom, ${color}, ${bottom})`
+                        : color,
+                    }}
                   />
                 </Button>
               ))}
@@ -571,7 +1051,11 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
                 >
                   <span
                     class="palette-preview"
-                    style={{ background: bottom ? `linear-gradient(to bottom, ${color}, ${bottom})` : color }}
+                    style={{
+                      background: bottom
+                        ? `linear-gradient(to bottom, ${color}, ${bottom})`
+                        : color,
+                    }}
                   />
                 </Button>
               ))}
@@ -613,7 +1097,11 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
                 >
                   <span
                     class="palette-preview"
-                    style={{ background: bottom ? `linear-gradient(to bottom, ${color}, ${bottom})` : color }}
+                    style={{
+                      background: bottom
+                        ? `linear-gradient(to bottom, ${color}, ${bottom})`
+                        : color,
+                    }}
                   />
                 </Button>
               ))}
@@ -668,13 +1156,26 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
                     data-badge-color-for={id}
                     data-badge-color={color}
                   >
-                    <span class="palette-preview" style={{ background: bottom ? `linear-gradient(to bottom, ${color}, ${bottom})` : color }} />
+                    <span
+                      class="palette-preview"
+                      style={{
+                        background: bottom
+                          ? `linear-gradient(to bottom, ${color}, ${bottom})`
+                          : color,
+                      }}
+                    />
                   </Button>
                 ))}
-                <Button className="palette-button" variant="ghost" size="icon"
+                <Button
+                  className="palette-button"
+                  variant="ghost"
+                  size="icon"
                   aria-label={`Прозрачная с рамкой: ${label.toLowerCase()}`}
-                  aria-pressed="false" data-tooltip="Прозрачная с рамкой"
-                  data-badge-color-for={id} data-badge-color="transparent">
+                  aria-pressed="false"
+                  data-tooltip="Прозрачная с рамкой"
+                  data-badge-color-for={id}
+                  data-badge-color="transparent"
+                >
                   <span class="palette-preview outline-palette-preview" />
                 </Button>
               </div>
@@ -897,10 +1398,37 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
           }}
         >
           <div class="partner-logo-area" hidden>
-            <img class="partner-story-logo" alt="" draggable="false" tabindex="0" role="slider" aria-label="Положение логотипа" aria-valuemin="0" aria-valuemax="2" aria-valuenow="1" aria-valuetext="Внизу по центру" />
+            <img
+              class="partner-story-logo"
+              alt=""
+              draggable="false"
+              tabindex="0"
+              role="slider"
+              aria-label="Положение логотипа"
+              aria-valuemin="0"
+              aria-valuemax="2"
+              aria-valuenow="1"
+              aria-valuetext="Внизу по центру"
+            />
           </div>
-          <canvas class="partner-details" width="960" height="400" aria-label="Характеристики и контакты" hidden></canvas>
-          <div class="gazprom-cta-handle" role="slider" tabindex="0" aria-label="Выравнивание призыва к действию. Перетащите или используйте стрелки" aria-valuemin="0" aria-valuemax="2" aria-valuenow="0" aria-valuetext="Слева" hidden></div>
+          <canvas
+            class="partner-details"
+            width="960"
+            height="400"
+            aria-label="Характеристики и контакты"
+            hidden
+          ></canvas>
+          <div
+            class="gazprom-cta-handle"
+            role="slider"
+            tabindex="0"
+            aria-label="Выравнивание призыва к действию. Перетащите или используйте стрелки"
+            aria-valuemin="0"
+            aria-valuemax="2"
+            aria-valuenow="0"
+            aria-valuetext="Слева"
+            hidden
+          ></div>
           <div
             class="story-backgrounds"
             style={{ background: palette[0].color }}
@@ -919,8 +1447,22 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
               height={photoHeight}
               aria-hidden="true"
             ></canvas>
-            <img class="gazprom-photo-mark" src={whiteWordmark} alt="Логотип Энергомаш. Перетащите, чтобы поменять местами с плашкой" draggable="false" tabindex="0" role="button" />
-            <span class="partner-photo-registry" tabindex="0" role="button" aria-label="Плашка ПП РФ. Перетащите, чтобы поменять местами с логотипом">ПП РФ № 719</span>
+            <img
+              class="gazprom-photo-mark"
+              src={whiteWordmark}
+              alt="Логотип Энергомаш. Перетащите, чтобы поменять местами с плашкой"
+              draggable="false"
+              tabindex="0"
+              role="button"
+            />
+            <span
+              class="partner-photo-registry"
+              tabindex="0"
+              role="button"
+              aria-label="Плашка ПП РФ. Перетащите, чтобы поменять местами с логотипом"
+            >
+              ПП РФ № 719
+            </span>
             <input
               class="story-photo-input"
               type="file"
@@ -1100,7 +1642,9 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
               <span></span>
             </div>
             <div class="story-viewer-header">
-              <span class="story-viewer-avatar"><img src={orangeMark} data-default-logo={orangeMark} alt="" /></span>
+              <span class="story-viewer-avatar">
+                <img src={orangeMark} data-default-logo={orangeMark} alt="" />
+              </span>
               <span class="story-viewer-author">
                 <strong>Энергомаш</strong>
                 <small>Недавно</small>
@@ -1142,70 +1686,129 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
     </main>
     <script>
       const templateStory = document.querySelector<HTMLElement>('.story')
-      const templatePanel = document.querySelector<HTMLElement>('.new-settings-panel')
-      const partnerLogo = document.querySelector<HTMLImageElement>('.partner-story-logo')
-      const partnerLogoArea = document.querySelector<HTMLElement>('.partner-logo-area')
+      const templatePanel = document.querySelector<HTMLElement>(
+        '.new-settings-panel',
+      )
+      const partnerLogo = document.querySelector<HTMLImageElement>(
+        '.partner-story-logo',
+      )
+      const partnerLogoArea =
+        document.querySelector<HTMLElement>('.partner-logo-area')
       let partnerLogoPosition = 1
       let partnerLogoDragOffset = 0
       const setPartnerLogoPosition = (position: number) => {
         partnerLogoPosition = Math.max(0, Math.min(2, position))
-        partnerLogo?.style.setProperty('--partner-logo-position', `${partnerLogoPosition * 50}%`)
+        partnerLogo?.style.setProperty(
+          '--partner-logo-position',
+          `${partnerLogoPosition * 50}%`,
+        )
         partnerLogo?.setAttribute('aria-valuenow', String(partnerLogoPosition))
-        partnerLogo?.setAttribute('aria-valuetext', logoPositions[partnerLogoPosition])
+        partnerLogo?.setAttribute(
+          'aria-valuetext',
+          logoPositions[partnerLogoPosition],
+        )
       }
       const movePartnerLogo = (event: PointerEvent) => {
         if (!partnerLogoArea || !partnerLogo) return
         const bounds = partnerLogoArea.getBoundingClientRect()
-        const available = bounds.width - partnerLogo.getBoundingClientRect().width
-        const progress = available > 0 ? Math.max(0, Math.min(1, (event.clientX - bounds.left - partnerLogoDragOffset) / available)) : 0
-        partnerLogo.style.setProperty('--partner-logo-position', `${progress * 100}%`)
+        const available =
+          bounds.width - partnerLogo.getBoundingClientRect().width
+        const progress =
+          available > 0
+            ? Math.max(
+                0,
+                Math.min(
+                  1,
+                  (event.clientX - bounds.left - partnerLogoDragOffset) /
+                    available,
+                ),
+              )
+            : 0
+        partnerLogo.style.setProperty(
+          '--partner-logo-position',
+          `${progress * 100}%`,
+        )
       }
       partnerLogo?.addEventListener('pointerdown', (event) => {
         if (event.button !== 0) return
-        partnerLogoDragOffset = event.clientX - partnerLogo.getBoundingClientRect().left
+        partnerLogoDragOffset =
+          event.clientX - partnerLogo.getBoundingClientRect().left
         partnerLogo.setPointerCapture(event.pointerId)
         partnerLogo.setAttribute('data-dragging', '')
       })
       partnerLogo?.addEventListener('pointermove', (event) => {
-        if (partnerLogo.hasPointerCapture(event.pointerId)) movePartnerLogo(event)
+        if (partnerLogo.hasPointerCapture(event.pointerId))
+          movePartnerLogo(event)
       })
       partnerLogo?.addEventListener('lostpointercapture', () => {
-        const progress = Number.parseFloat(partnerLogo.style.getPropertyValue('--partner-logo-position') || '50')
+        const progress = Number.parseFloat(
+          partnerLogo.style.getPropertyValue('--partner-logo-position') || '50',
+        )
         partnerLogo.removeAttribute('data-dragging')
         setPartnerLogoPosition(Math.round(progress / 50))
       })
       partnerLogo?.addEventListener('keydown', (event) => {
         if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
           event.preventDefault()
-          setPartnerLogoPosition(partnerLogoPosition + (event.key === 'ArrowLeft' ? -1 : 1))
+          setPartnerLogoPosition(
+            partnerLogoPosition + (event.key === 'ArrowLeft' ? -1 : 1),
+          )
         }
       })
-      const templateButtons = document.querySelectorAll<HTMLButtonElement>('[data-template]')
-      const partnerFields = document.querySelector<HTMLElement>('.partner-fields')
-      const partnerInputs = document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('.partner-field')
-      const partnerDetails = document.querySelector<HTMLCanvasElement>('.partner-details')
-      const partnerCtaField = document.querySelector<HTMLElement>('.partner-cta-field')
-      const gazpromCtaHandle = document.querySelector<HTMLElement>('.gazprom-cta-handle')
-      const photoLogoSettings = document.querySelector<HTMLElement>('.gazprom-photo-logo-settings')
-      const photoMark = document.querySelector<HTMLImageElement>('.gazprom-photo-mark')
-      const photoRegistry = document.querySelector<HTMLElement>('.partner-photo-registry')
+      const templateButtons =
+        document.querySelectorAll<HTMLButtonElement>('[data-template]')
+      const partnerFields =
+        document.querySelector<HTMLElement>('.partner-fields')
+      const partnerInputs = document.querySelectorAll<
+        HTMLInputElement | HTMLTextAreaElement
+      >('.partner-field')
+      const partnerDetails =
+        document.querySelector<HTMLCanvasElement>('.partner-details')
+      const partnerCtaField =
+        document.querySelector<HTMLElement>('.partner-cta-field')
+      const gazpromCtaHandle = document.querySelector<HTMLElement>(
+        '.gazprom-cta-handle',
+      )
+      const photoLogoSettings = document.querySelector<HTMLElement>(
+        '.gazprom-photo-logo-settings',
+      )
+      const photoMark = document.querySelector<HTMLImageElement>(
+        '.gazprom-photo-mark',
+      )
+      const photoRegistry = document.querySelector<HTMLElement>(
+        '.partner-photo-registry',
+      )
       for (const element of [photoMark, photoRegistry]) {
         if (!element) continue
-        let drag: { pointerId: number; pointerX: number; left: number } | null = null
+        let drag: { pointerId: number; pointerX: number; left: number } | null =
+          null
         element.addEventListener('pointerdown', (event) => {
-          if (!event.isPrimary || event.button !== 0 || !templateStory?.hasAttribute('data-partner-template')) return
+          if (
+            !event.isPrimary ||
+            event.button !== 0 ||
+            !templateStory?.hasAttribute('data-partner-template')
+          )
+            return
           const photoBounds = element.parentElement?.getBoundingClientRect()
           if (!photoBounds) return
           event.stopPropagation()
-          drag = { pointerId: event.pointerId, pointerX: event.clientX, left: element.getBoundingClientRect().left - photoBounds.left }
+          drag = {
+            pointerId: event.pointerId,
+            pointerX: event.clientX,
+            left: element.getBoundingClientRect().left - photoBounds.left,
+          }
           element.setPointerCapture(event.pointerId)
           element.setAttribute('data-dragging', '')
         })
         element.addEventListener('pointermove', (event) => {
           if (!drag || drag.pointerId !== event.pointerId) return
           event.stopPropagation()
-          const photoWidth = element.parentElement?.getBoundingClientRect().width ?? 0
-          const maxLeft = Math.max(0, photoWidth - element.getBoundingClientRect().width)
+          const photoWidth =
+            element.parentElement?.getBoundingClientRect().width ?? 0
+          const maxLeft = Math.max(
+            0,
+            photoWidth - element.getBoundingClientRect().width,
+          )
           element.style.left = `${Math.max(0, Math.min(maxLeft, drag.left + event.clientX - drag.pointerX))}px`
           element.style.right = 'auto'
         })
@@ -1214,8 +1817,13 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
           const photoBounds = element.parentElement?.getBoundingClientRect()
           if (photoBounds) {
             const elementBounds = element.getBoundingClientRect()
-            const onRight = elementBounds.left + elementBounds.width / 2 >= photoBounds.left + photoBounds.width / 2
-            templateStory?.toggleAttribute('data-photo-elements-swapped', element === photoMark ? !onRight : onRight)
+            const onRight =
+              elementBounds.left + elementBounds.width / 2 >=
+              photoBounds.left + photoBounds.width / 2
+            templateStory?.toggleAttribute(
+              'data-photo-elements-swapped',
+              element === photoMark ? !onRight : onRight,
+            )
           }
           drag = null
           element.removeAttribute('data-dragging')
@@ -1228,23 +1836,37 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
           if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
           event.preventDefault()
           const onRight = event.key === 'ArrowRight'
-          templateStory?.toggleAttribute('data-photo-elements-swapped', element === photoMark ? !onRight : onRight)
+          templateStory?.toggleAttribute(
+            'data-photo-elements-swapped',
+            element === photoMark ? !onRight : onRight,
+          )
         })
       }
-      document.querySelectorAll<HTMLButtonElement>('.photo-logo-color').forEach((button, _, buttons) => {
-        button.addEventListener('click', () => {
-          if (photoMark) photoMark.src = button.dataset.photoLogo ?? ''
-          buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)))
+      document
+        .querySelectorAll<HTMLButtonElement>('.photo-logo-color')
+        .forEach((button, _, buttons) => {
+          button.addEventListener('click', () => {
+            if (photoMark) photoMark.src = button.dataset.photoLogo ?? ''
+            buttons.forEach((item) =>
+              item.setAttribute('aria-pressed', String(item === button)),
+            )
+          })
         })
-      })
-      document.querySelectorAll<HTMLButtonElement>('.photo-registry-color').forEach((button, _, buttons) => {
-        button.addEventListener('click', () => {
-          const color = button.dataset.registryColor ?? '#212121'
-          templateStory?.style.setProperty('--registry-background', color)
-          templateStory?.style.setProperty('--registry-foreground', color === '#ffffff' ? '#212121' : '#ffffff')
-          buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)))
+      document
+        .querySelectorAll<HTMLButtonElement>('.photo-registry-color')
+        .forEach((button, _, buttons) => {
+          button.addEventListener('click', () => {
+            const color = button.dataset.registryColor ?? '#212121'
+            templateStory?.style.setProperty('--registry-background', color)
+            templateStory?.style.setProperty(
+              '--registry-foreground',
+              color === '#ffffff' ? '#212121' : '#ffffff',
+            )
+            buttons.forEach((item) =>
+              item.setAttribute('aria-pressed', String(item === button)),
+            )
+          })
         })
-      })
       let gazpromCtaAlignment = 0
       let gazpromCtaProgress = 0
       let gazpromCtaAnimation = 0
@@ -1252,8 +1874,14 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
       let gazpromCtaStartProgress = 0
       const setGazpromCtaAlignment = (value: number) => {
         gazpromCtaAlignment = Math.max(0, Math.min(2, value))
-        gazpromCtaHandle?.setAttribute('aria-valuenow', String(gazpromCtaAlignment))
-        gazpromCtaHandle?.setAttribute('aria-valuetext', ['Слева', 'По центру', 'Справа'][gazpromCtaAlignment])
+        gazpromCtaHandle?.setAttribute(
+          'aria-valuenow',
+          String(gazpromCtaAlignment),
+        )
+        gazpromCtaHandle?.setAttribute(
+          'aria-valuetext',
+          ['Слева', 'По центру', 'Справа'][gazpromCtaAlignment],
+        )
         cancelAnimationFrame(gazpromCtaAnimation)
         const from = gazpromCtaProgress
         const target = gazpromCtaAlignment / 2
@@ -1276,20 +1904,40 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
       gazpromCtaHandle?.addEventListener('pointermove', (event) => {
         if (!gazpromCtaHandle.hasPointerCapture(event.pointerId)) return
         const bounds = gazpromCtaHandle.getBoundingClientRect()
-        gazpromCtaProgress = Math.max(0, Math.min(1, gazpromCtaStartProgress + (event.clientX - gazpromCtaDragStart) / bounds.width))
+        gazpromCtaProgress = Math.max(
+          0,
+          Math.min(
+            1,
+            gazpromCtaStartProgress +
+              (event.clientX - gazpromCtaDragStart) / bounds.width,
+          ),
+        )
         void drawPartnerDetails()
       })
-      gazpromCtaHandle?.addEventListener('lostpointercapture', () => setGazpromCtaAlignment(Math.round(gazpromCtaProgress * 2)))
+      gazpromCtaHandle?.addEventListener('lostpointercapture', () =>
+        setGazpromCtaAlignment(Math.round(gazpromCtaProgress * 2)),
+      )
       gazpromCtaHandle?.addEventListener('keydown', (event) => {
         if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
         event.preventDefault()
-        setGazpromCtaAlignment(gazpromCtaAlignment + (event.key === 'ArrowLeft' ? -1 : 1))
+        setGazpromCtaAlignment(
+          gazpromCtaAlignment + (event.key === 'ArrowLeft' ? -1 : 1),
+        )
       })
       const sharedCharacteristics: Record<string, string> = {
-        model: 'new-model-name', price: 'new-model-price', purpose: 'new-model-purpose', volume: 'new-cistern-volume', axles: 'new-cistern-axles', section: 'new-cistern-section',
-        'label-volume': 'spec-label-volume', 'label-axles': 'spec-label-axles', 'label-section': 'spec-label-section',
+        model: 'new-model-name',
+        price: 'new-model-price',
+        purpose: 'new-model-purpose',
+        volume: 'new-cistern-volume',
+        axles: 'new-cistern-axles',
+        section: 'new-cistern-section',
+        'label-volume': 'spec-label-volume',
+        'label-axles': 'spec-label-axles',
+        'label-section': 'spec-label-section',
       }
-      const sharedField = (key: string) => document.getElementById(sharedCharacteristics[key]) as HTMLInputElement | HTMLTextAreaElement | null
+      const sharedField = (key: string) =>
+        document.getElementById(sharedCharacteristics[key]) as
+          HTMLInputElement | HTMLTextAreaElement | null
       const formatPartnerPhone = (value: string) => {
         const digits = value.replace(/\D/g, '').slice(0, 11)
         if (!digits) return ''
@@ -1304,12 +1952,19 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
         if (number.length > 8) formatted += `-${number.slice(8, 10)}`
         return formatted
       }
-      const partnerPhoneInput = document.querySelector<HTMLInputElement>('.partner-field[data-field="phone"]')
+      const partnerPhoneInput = document.querySelector<HTMLInputElement>(
+        '.partner-field[data-field="phone"]',
+      )
       partnerPhoneInput?.addEventListener('beforeinput', (event) => {
         if (event.inputType !== 'deleteContentBackward') return
         const start = partnerPhoneInput.selectionStart ?? 0
         const end = partnerPhoneInput.selectionEnd ?? start
-        if (start !== end || start === 0 || /\d/.test(partnerPhoneInput.value[start - 1])) return
+        if (
+          start !== end ||
+          start === 0 ||
+          /\d/.test(partnerPhoneInput.value[start - 1])
+        )
+          return
         let digit = start - 1
         while (digit > 0 && !/\d/.test(partnerPhoneInput.value[digit])) digit--
         event.preventDefault()
@@ -1318,13 +1973,23 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
       })
       let activePartner = 'energomash'
       const partnerData: Record<string, Record<string, string>> = {}
-      try { Object.assign(partnerData, JSON.parse(localStorage.getItem('partner-details') || '{}')) } catch { /* Storage is optional. */ }
+      try {
+        Object.assign(
+          partnerData,
+          JSON.parse(localStorage.getItem('partner-details') || '{}'),
+        )
+      } catch {
+        /* Storage is optional. */
+      }
       const defaultPartnerCta = 'Призыв к действию в одну,\nдве или три строки'
       for (const id of ['europlan', 'vtb', 'gazprom', 'inter', 'element']) {
         partnerData[id] ??= {}
-        if (!Object.hasOwn(partnerData[id], 'cta')) partnerData[id].cta = defaultPartnerCta
-        if (!Object.hasOwn(partnerData[id], 'name')) partnerData[id].name = 'Имя'
-        if (!Object.hasOwn(partnerData[id], 'phone')) partnerData[id].phone = '91234567890'
+        if (!Object.hasOwn(partnerData[id], 'cta'))
+          partnerData[id].cta = defaultPartnerCta
+        if (!Object.hasOwn(partnerData[id], 'name'))
+          partnerData[id].name = 'Имя'
+        if (!Object.hasOwn(partnerData[id], 'phone'))
+          partnerData[id].phone = '91234567890'
       }
       const gazpromBlockHeight = (values: Record<string, string>) => {
         const cta = values.cta?.trim() || ''
@@ -1342,7 +2007,12 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
             for (const word of paragraph.trim().split(/\s+/)) {
               if (!word) continue
               const next = line ? `${line} ${word}` : word
-              if (line && context && context.measureText(next).width > (['europlan', 'gazprom'].includes(activePartner) ? 940 : 964)) {
+              if (
+                line &&
+                context &&
+                context.measureText(next).width >
+                  (['europlan', 'gazprom'].includes(activePartner) ? 940 : 964)
+              ) {
                 lineCount++
                 line = word
               } else line = next
@@ -1350,43 +2020,83 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
             lineCount++
           }
         }
-        return 64 + Math.min(lineCount, 3) * 54 + (cta && hasContacts ? 32 : 0) + (hasContacts ? 105 : 0)
+        return (
+          64 +
+          Math.min(lineCount, 3) * 54 +
+          (cta && hasContacts ? 32 : 0) +
+          (hasContacts ? 105 : 0)
+        )
       }
       const partnerSpecLayout = () => {
         const context = document.createElement('canvas').getContext('2d')
         if (!context || !templateStory) return { columns: [], extra: 0 }
-        const font = getComputedStyle(templateStory).getPropertyValue('--partner-font').trim() || 'sans-serif'
-        const adjustment = ['europlan', 'element'].includes(activePartner) ? 2 : 0
+        const font =
+          getComputedStyle(templateStory)
+            .getPropertyValue('--partner-font')
+            .trim() || 'sans-serif'
+        const adjustment = ['europlan', 'element'].includes(activePartner)
+          ? 2
+          : 0
         context.letterSpacing = activePartner === 'gazprom' ? '-0.5px' : '0px'
-        const columns = [['volume', 'Объём'], ['axles', 'Оси'], ['section', 'Сечение']].flatMap(([key, fallback]) => {
+        const columns = [
+          ['volume', 'Объём'],
+          ['axles', 'Оси'],
+          ['section', 'Сечение'],
+        ].flatMap(([key, fallback]) => {
           const raw = sharedField(key)?.value.trim() || ''
           if (!raw) return []
           const label = sharedField(`label-${key}`)?.value ?? fallback
-          const value = key === 'volume' && label.trim() === 'Объём' && /^\d+(?:[,.]\d+)?$/.test(raw) ? `${raw} м³` : raw
+          const value =
+            key === 'volume' &&
+            label.trim() === 'Объём' &&
+            /^\d+(?:[,.]\d+)?$/.test(raw)
+              ? `${raw} м³`
+              : raw
           context.font = `400 ${29 - adjustment}px ${font}, sans-serif`
           const labelWidth = context.measureText(label).width
           context.font = `700 ${36 - adjustment}px ${font}, sans-serif`
           const valueWidth = context.measureText(value).width
-          return [{ labels: [label], values: [value], width: Math.max(labelWidth, valueWidth) }]
+          return [
+            {
+              labels: [label],
+              values: [value],
+              width: Math.max(labelWidth, valueWidth),
+            },
+          ]
         })
-        const totalWidth = columns.reduce((sum, column) => sum + column.width, 0) + Math.max(0, columns.length - 1) * 30
+        const totalWidth =
+          columns.reduce((sum, column) => sum + column.width, 0) +
+          Math.max(0, columns.length - 1) * 30
         return { columns, extra: totalWidth > 420 ? 120 : 0, labelLines: 1 }
       }
       const updateGazpromPhotoHeight = () => {
         if (!templateStory || activePartner === 'energomash') return
         const values = partnerData[activePartner] || {}
         const blockHeight = gazpromBlockHeight(values)
-        const photoBottom = 1920 - 220 - blockHeight - 372 - partnerSpecLayout().extra
+        const photoBottom =
+          1920 - 220 - blockHeight - 372 - partnerSpecLayout().extra
         const edgePhoto = ['vtb', 'element', 'inter'].includes(activePartner)
-        const photoInset = ['europlan', 'gazprom'].includes(activePartner) ? 24 : 12
-        templateStory.dataset.gazpromPhotoHeight = String(Math.round(edgePhoto ? photoBottom : (photoBottom - photoInset) * 1080 / (1080 - photoInset * 2)))
+        const photoInset = ['europlan', 'gazprom'].includes(activePartner)
+          ? 24
+          : 12
+        templateStory.dataset.gazpromPhotoHeight = String(
+          Math.round(
+            edgePhoto
+              ? photoBottom
+              : ((photoBottom - photoInset) * 1080) / (1080 - photoInset * 2),
+          ),
+        )
         templateStory.dispatchEvent(new Event('templatechange'))
       }
       const drawPartnerDetails = async () => {
-        if (!partnerDetails || !templateStory || activePartner === 'energomash') return
+        if (!partnerDetails || !templateStory || activePartner === 'energomash')
+          return
         const context = partnerDetails.getContext('2d')
         if (!context) return
-        const font = getComputedStyle(templateStory).getPropertyValue('--partner-font').trim() || 'sans-serif'
+        const font =
+          getComputedStyle(templateStory)
+            .getPropertyValue('--partner-font')
+            .trim() || 'sans-serif'
         await document.fonts.load(`400 32px ${font}`).catch(() => [])
         if (activePartner !== 'energomash') {
           await document.fonts.load(`700 60px ${font}`).catch(() => [])
@@ -1396,21 +2106,46 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
           partnerDetails.height = 1920
           context.letterSpacing = activePartner === 'gazprom' ? '-0.5px' : '0px'
           const values = { ...partnerData[activePartner] }
-          for (const key of Object.keys(sharedCharacteristics)) values[key] = sharedField(key)?.value ?? ''
-          const photo = templateStory.querySelector<HTMLCanvasElement>('.story-photo canvas')
+          for (const key of Object.keys(sharedCharacteristics))
+            values[key] = sharedField(key)?.value ?? ''
+          const photo = templateStory.querySelector<HTMLCanvasElement>(
+            '.story-photo canvas',
+          )
           const edgePhoto = ['vtb', 'element', 'inter'].includes(activePartner)
           const spacious = ['europlan', 'gazprom'].includes(activePartner)
           const photoInset = spacious ? 24 : 12
-          const photoBottom = edgePhoto ? (photo?.height ?? 1296) : photoInset + (photo?.height ?? 1296) * (1080 - photoInset * 2) / 1080
+          const photoBottom = edgePhoto
+            ? (photo?.height ?? 1296)
+            : photoInset +
+              ((photo?.height ?? 1296) * (1080 - photoInset * 2)) / 1080
           const textTop = photoBottom + 38
           const formatPrice = (value: string) => {
-            const raw = value.trim().replace(/\s*₽\s*$/, '').trim()
+            const raw = value
+              .trim()
+              .replace(/\s*₽\s*$/, '')
+              .trim()
             const digits = raw.replace(/[\s\u00a0\u202f]/g, '')
             return `${/^\d+$/.test(digits) ? digits.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : raw} ₽`
           }
-          const drawWrapped = (text: string, x: number, y: number, width: number, lineHeight: number, maxLines: number, alignment = 0) => {
+          const drawWrapped = (
+            text: string,
+            x: number,
+            y: number,
+            width: number,
+            lineHeight: number,
+            maxLines: number,
+            alignment = 0,
+          ) => {
             let count = 0
-            const drawLine = (line: string) => context.fillText(line, x + Math.max(0, width - context.measureText(line).width) * alignment, y + count * lineHeight, width)
+            const drawLine = (line: string) =>
+              context.fillText(
+                line,
+                x +
+                  Math.max(0, width - context.measureText(line).width) *
+                    alignment,
+                y + count * lineHeight,
+                width,
+              )
             for (const paragraph of text.split('\n')) {
               let line = ''
               for (const word of paragraph.trim().split(/\s+/)) {
@@ -1430,28 +2165,57 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
           }
           context.textBaseline = 'top'
           const partnerStyles = getComputedStyle(templateStory)
-          const partnerPrimary = partnerStyles.getPropertyValue('--partner-primary').trim()
-          const partnerAccent = partnerStyles.getPropertyValue('--partner-accent').trim()
-          const partnerSoft = partnerStyles.getPropertyValue('--partner-soft').trim()
-          const fontAdjustment = ['europlan', 'element'].includes(activePartner) ? 2 : 0
-          const smallCorners = ['vtb', 'element', 'inter'].includes(activePartner)
+          const partnerPrimary = partnerStyles
+            .getPropertyValue('--partner-primary')
+            .trim()
+          const partnerAccent = partnerStyles
+            .getPropertyValue('--partner-accent')
+            .trim()
+          const partnerSoft = partnerStyles
+            .getPropertyValue('--partner-soft')
+            .trim()
+          const fontAdjustment = ['europlan', 'element'].includes(activePartner)
+            ? 2
+            : 0
+          const smallCorners = ['vtb', 'element', 'inter'].includes(
+            activePartner,
+          )
           const pillCorners = activePartner === 'inter'
           context.fillStyle = partnerPrimary
           context.font = `600 ${96 - fontAdjustment}px ${font}, sans-serif`
-          context.fillText(values.model || '', spacious ? 52 : 40, textTop + 16, spacious ? 532 : 544)
+          context.fillText(
+            values.model || '',
+            spacious ? 52 : 40,
+            textTop + 16,
+            spacious ? 532 : 544,
+          )
           if (values.price?.trim()) {
             const priceText = formatPrice(values.price)
             context.font = `500 ${54 - fontAdjustment}px ${font}, sans-serif`
-            const priceWidth = Math.min(420, Math.max(140, context.measureText(priceText).width + 64))
+            const priceWidth = Math.min(
+              420,
+              Math.max(140, context.measureText(priceText).width + 64),
+            )
             context.fillStyle = partnerAccent
             context.beginPath()
             const priceRight = spacious ? 1028 : 1040
-            context.roundRect(priceRight - priceWidth, textTop - 2, priceWidth, 104, pillCorners ? 52 : smallCorners ? 10 : 22)
+            context.roundRect(
+              priceRight - priceWidth,
+              textTop - 2,
+              priceWidth,
+              104,
+              pillCorners ? 52 : smallCorners ? 10 : 22,
+            )
             context.fill()
             context.fillStyle = '#ffffff'
             context.textAlign = 'center'
             context.textBaseline = 'middle'
-            context.fillText(priceText, priceRight - priceWidth / 2, textTop + 56, priceWidth - 64)
+            context.fillText(
+              priceText,
+              priceRight - priceWidth / 2,
+              textTop + 56,
+              priceWidth - 64,
+            )
             context.textBaseline = 'top'
             context.textAlign = 'left'
           }
@@ -1459,18 +2223,53 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
           context.font = `400 ${35 - fontAdjustment}px ${font}, sans-serif`
           const purposeX = spacious ? 52 : 40
           const purposeWidth = spacious ? 512 : 524
-          drawWrapped(values.purpose || '', purposeX, textTop + 152, purposeWidth, 52, 2)
-          const purposeLines = (values.purpose || '').trim() ? Math.min(2, (values.purpose || '').split('\n').reduce((count, line) => count + Math.max(1, Math.ceil(context.measureText(line).width / purposeWidth)), 0)) : 0
-          drawWrapped('от завода «Энергомаш»', purposeX, textTop + 152 + purposeLines * 52, purposeWidth, 52, 1)
+          drawWrapped(
+            values.purpose || '',
+            purposeX,
+            textTop + 152,
+            purposeWidth,
+            52,
+            2,
+          )
+          const purposeLines = (values.purpose || '').trim()
+            ? Math.min(
+                2,
+                (values.purpose || '')
+                  .split('\n')
+                  .reduce(
+                    (count, line) =>
+                      count +
+                      Math.max(
+                        1,
+                        Math.ceil(
+                          context.measureText(line).width / purposeWidth,
+                        ),
+                      ),
+                    0,
+                  ),
+              )
+            : 0
+          drawWrapped(
+            'от завода «Энергомаш»',
+            purposeX,
+            textTop + 152 + purposeLines * 52,
+            purposeWidth,
+            52,
+            1,
+          )
           const specLayout = partnerSpecLayout()
           let specRight = spacious ? 1016 : 1028
           const specsY = textTop + (specLayout.extra ? 290 : 160)
           for (const column of [...specLayout.columns].reverse()) {
             context.textAlign = 'right'
             context.font = `400 ${29 - fontAdjustment}px ${font}, sans-serif`
-            column.labels.forEach((line, index) => context.fillText(line, specRight, specsY + index * 34))
+            column.labels.forEach((line, index) =>
+              context.fillText(line, specRight, specsY + index * 34),
+            )
             context.font = `700 ${36 - fontAdjustment}px ${font}, sans-serif`
-            column.values.forEach((line, index) => context.fillText(line, specRight, specsY + 50 + index * 43))
+            column.values.forEach((line, index) =>
+              context.fillText(line, specRight, specsY + 50 + index * 43),
+            )
             specRight -= column.width + 30
           }
           context.textAlign = 'left'
@@ -1479,22 +2278,44 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
             const blockHeight = gazpromBlockHeight(values)
             context.fillStyle = partnerSoft
             context.beginPath()
-            const edgeBlock = ['vtb', 'element', 'inter'].includes(activePartner)
+            const edgeBlock = ['vtb', 'element', 'inter'].includes(
+              activePartner,
+            )
             const blockInset = edgeBlock ? 0 : spacious ? 24 : 12
-            context.roundRect(blockInset, blockTop, 1080 - 2 * blockInset, blockHeight, edgeBlock ? 0 : smallCorners ? 14 : 30)
+            context.roundRect(
+              blockInset,
+              blockTop,
+              1080 - 2 * blockInset,
+              blockHeight,
+              edgeBlock ? 0 : smallCorners ? 14 : 30,
+            )
             context.fill()
             context.fillStyle = partnerPrimary
             context.font = `700 ${43 - fontAdjustment}px ${font}, sans-serif`
-            drawWrapped(values.cta || '', spacious ? 64 : 52, blockTop + 32, spacious ? 940 : 964, 54, 3, gazpromCtaProgress)
+            drawWrapped(
+              values.cta || '',
+              spacious ? 64 : 52,
+              blockTop + 32,
+              spacious ? 940 : 964,
+              54,
+              3,
+              gazpromCtaProgress,
+            )
             if (gazpromCtaHandle) {
               gazpromCtaHandle.hidden = !values.cta?.trim()
-              gazpromCtaHandle.style.top = `${(blockTop + 12) / 1920 * 100}%`
-              gazpromCtaHandle.style.height = `${Math.max(54, blockHeight - (values.name?.trim() || values.phone?.trim() ? 129 : 24)) / 1920 * 100}%`
+              gazpromCtaHandle.style.top = `${((blockTop + 12) / 1920) * 100}%`
+              gazpromCtaHandle.style.height = `${(Math.max(54, blockHeight - (values.name?.trim() || values.phone?.trim() ? 129 : 24)) / 1920) * 100}%`
             }
             if (values.name?.trim() || values.phone?.trim()) {
               context.fillStyle = '#ffffff'
               context.beginPath()
-              context.roundRect(spacious ? 40 : 28, blockTop + blockHeight - 130, spacious ? 1000 : 1024, 105, smallCorners ? 10 : 22)
+              context.roundRect(
+                spacious ? 40 : 28,
+                blockTop + blockHeight - 130,
+                spacious ? 1000 : 1024,
+                105,
+                smallCorners ? 10 : 22,
+              )
               context.fill()
               context.fillStyle = '#d4dae4'
               context.fillRect(539, blockTop + blockHeight - 110, 2, 65)
@@ -1502,27 +2323,63 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
               context.font = `600 ${38 - fontAdjustment}px ${font}, sans-serif`
               context.textBaseline = 'middle'
               context.textAlign = 'center'
-              context.fillText(values.name || '', spacious ? 290 : 284, blockTop + blockHeight - 77.5, 460)
-              context.fillText(formatPartnerPhone(values.phone || ''), spacious ? 790 : 796, blockTop + blockHeight - 77.5, 460)
+              context.fillText(
+                values.name || '',
+                spacious ? 290 : 284,
+                blockTop + blockHeight - 77.5,
+                460,
+              )
+              context.fillText(
+                formatPartnerPhone(values.phone || ''),
+                spacious ? 790 : 796,
+                blockTop + blockHeight - 77.5,
+                460,
+              )
               context.textAlign = 'left'
               context.textBaseline = 'top'
             }
           }
-          if (gazpromCtaHandle && !gazpromBlockHeight(values)) gazpromCtaHandle.hidden = true
+          if (gazpromCtaHandle && !gazpromBlockHeight(values))
+            gazpromCtaHandle.hidden = true
           partnerDetails.hidden = false
           return
         }
         partnerDetails.width = 960
         partnerDetails.height = 400
         context.clearRect(0, 0, partnerDetails.width, partnerDetails.height)
-        context.fillStyle = getComputedStyle(templateStory).getPropertyValue('--partner-primary').trim() || '#222'
+        context.fillStyle =
+          getComputedStyle(templateStory)
+            .getPropertyValue('--partner-primary')
+            .trim() || '#222'
         context.font = `400 32px ${font}, sans-serif`
         context.textBaseline = 'top'
         const values = { ...partnerData[activePartner] }
-        for (const key of Object.keys(sharedCharacteristics)) values[key] = sharedField(key)?.value ?? ''
-        const specs = [['volume', 'Объём'], ['axles', 'Оси'], ['section', 'Сечение']].map(([key, fallback]) => values[key] ? `${values[`label-${key}`] ?? fallback}: ${values[key]}` : '')
-        const price = values.price?.trim() ? `${values.price.trim().replace(/\s*₽\s*$/, '')} ₽` : ''
-        const lines = [values.model, price, values.purpose, ...specs, values.phone, values.email, values.name].flatMap((value) => (value || '').split('\n')).map((value) => value.trim()).filter(Boolean)
+        for (const key of Object.keys(sharedCharacteristics))
+          values[key] = sharedField(key)?.value ?? ''
+        const specs = [
+          ['volume', 'Объём'],
+          ['axles', 'Оси'],
+          ['section', 'Сечение'],
+        ].map(([key, fallback]) =>
+          values[key]
+            ? `${values[`label-${key}`] ?? fallback}: ${values[key]}`
+            : '',
+        )
+        const price = values.price?.trim()
+          ? `${values.price.trim().replace(/\s*₽\s*$/, '')} ₽`
+          : ''
+        const lines = [
+          values.model,
+          price,
+          values.purpose,
+          ...specs,
+          values.phone,
+          values.email,
+          values.name,
+        ]
+          .flatMap((value) => (value || '').split('\n'))
+          .map((value) => value.trim())
+          .filter(Boolean)
         let y = 0
         for (const line of lines) {
           let current = ''
@@ -1539,106 +2396,187 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
         }
         partnerDetails.hidden = lines.length === 0
       }
-      partnerInputs.forEach((field) => field.addEventListener('input', () => {
-        const key = field.dataset.field ?? ''
-        if (key === 'phone') {
-          const before = field.value.slice(0, field.selectionStart ?? field.value.length).replace(/\D/g, '').length
-          const rawDigits = field.value.replace(/\D/g, '')
-          const cursorDigits = before + (rawDigits && !/^[78]/.test(rawDigits) && rawDigits.length < 11 ? 1 : 0)
-          const formatted = formatPartnerPhone(field.value)
-          field.value = formatted
-          let cursor = 0
-          let seen = 0
-          while (cursor < formatted.length && seen < cursorDigits) {
-            if (/\d/.test(formatted[cursor])) seen++
-            cursor++
+      partnerInputs.forEach((field) =>
+        field.addEventListener('input', () => {
+          const key = field.dataset.field ?? ''
+          if (key === 'phone') {
+            const before = field.value
+              .slice(0, field.selectionStart ?? field.value.length)
+              .replace(/\D/g, '').length
+            const rawDigits = field.value.replace(/\D/g, '')
+            const cursorDigits =
+              before +
+              (rawDigits && !/^[78]/.test(rawDigits) && rawDigits.length < 11
+                ? 1
+                : 0)
+            const formatted = formatPartnerPhone(field.value)
+            field.value = formatted
+            let cursor = 0
+            let seen = 0
+            while (cursor < formatted.length && seen < cursorDigits) {
+              if (/\d/.test(formatted[cursor])) seen++
+              cursor++
+            }
+            field.setSelectionRange(cursor, cursor)
           }
-          field.setSelectionRange(cursor, cursor)
-        }
-        if (key in sharedCharacteristics) {
-          const shared = sharedField(key)
-          if (shared) {
-            shared.value = field.value
-            shared.dispatchEvent(new Event('input', { bubbles: true }))
+          if (key in sharedCharacteristics) {
+            const shared = sharedField(key)
+            if (shared) {
+              shared.value = field.value
+              shared.dispatchEvent(new Event('input', { bubbles: true }))
+            }
+            updateGazpromPhotoHeight()
+            void drawPartnerDetails()
+            return
+          }
+          partnerData[activePartner] ??= {}
+          partnerData[activePartner][key] = field.value
+          try {
+            localStorage.setItem('partner-details', JSON.stringify(partnerData))
+          } catch {
+            /* Storage is optional. */
           }
           updateGazpromPhotoHeight()
           void drawPartnerDetails()
-          return
-        }
-        partnerData[activePartner] ??= {}
-        partnerData[activePartner][key] = field.value
-        try { localStorage.setItem('partner-details', JSON.stringify(partnerData)) } catch { /* Storage is optional. */ }
-        updateGazpromPhotoHeight()
-        void drawPartnerDetails()
-      }))
-      document.querySelectorAll<HTMLButtonElement>('.photo-ratio').forEach((button) => {
-        button.addEventListener('click', () => { if (activePartner === 'gazprom') void drawPartnerDetails() })
-      })
-      const viewerAuthor = document.querySelector<HTMLElement>('.story-viewer-author strong')
-      const viewerAvatar = document.querySelector<HTMLImageElement>('.story-viewer-avatar img')
-      viewerAvatar?.setAttribute('data-energomash', '')
-      templateButtons.forEach((button) => button.addEventListener('click', () => {
-        const isPartner = button.dataset.template !== 'energomash'
-        activePartner = button.dataset.template ?? 'energomash'
-        if (photoLogoSettings) photoLogoSettings.hidden = !isPartner
-        if (gazpromCtaHandle && !isPartner) gazpromCtaHandle.hidden = true
-        if (partnerFields) partnerFields.hidden = !isPartner
-        if (partnerCtaField) partnerCtaField.hidden = !isPartner
-        const partnerEmail = document.querySelector<HTMLInputElement>('.partner-field[data-field="email"]')
-        if (partnerEmail) partnerEmail.hidden = isPartner
-        partnerInputs.forEach((field) => {
-          const key = field.dataset.field ?? ''
-          field.value = key in sharedCharacteristics ? sharedField(key)?.value ?? '' : partnerData[activePartner]?.[key] ?? field.dataset.default ?? ''
-          if (key === 'phone') field.value = formatPartnerPhone(field.value)
+        }),
+      )
+      document
+        .querySelectorAll<HTMLButtonElement>('.photo-ratio')
+        .forEach((button) => {
+          button.addEventListener('click', () => {
+            if (activePartner === 'gazprom') void drawPartnerDetails()
+          })
         })
-        const enlargedLogo = button.dataset.template === 'gazprom' || button.dataset.template === 'inter'
-        templatePanel?.toggleAttribute('data-partner-template', isPartner)
-        templateStory?.toggleAttribute('data-partner-template', isPartner)
-        if (templateStory) templateStory.dataset.template = button.dataset.template ?? 'energomash'
-        templateStory?.toggleAttribute('data-large-partner-logo', enlargedLogo)
-        templateStory?.toggleAttribute('data-europlan-template', button.dataset.template === 'europlan')
-        if (isPartner) updateGazpromPhotoHeight()
-        else templateStory?.dispatchEvent(new Event('templatechange'))
-        void drawPartnerDetails()
-        if (viewerAuthor) viewerAuthor.textContent = button.getAttribute('aria-label') ?? ''
-        if (viewerAvatar) viewerAvatar.src = button.dataset.logo || viewerAvatar.dataset.defaultLogo || ''
-        viewerAvatar?.toggleAttribute('data-energomash', !isPartner)
-        templateButtons.forEach((option) => option.setAttribute('aria-pressed', String(option === button)))
-        if (partnerLogo && partnerLogoArea) {
-          partnerLogoArea.hidden = !isPartner
-          if (isPartner) {
-            partnerLogo.src = button.dataset.logo ?? ''
-            partnerLogo.alt = button.getAttribute('aria-label') ?? ''
+      const viewerAuthor = document.querySelector<HTMLElement>(
+        '.story-viewer-author strong',
+      )
+      const viewerAvatar = document.querySelector<HTMLImageElement>(
+        '.story-viewer-avatar img',
+      )
+      viewerAvatar?.setAttribute('data-energomash', '')
+      templateButtons.forEach((button) =>
+        button.addEventListener('click', () => {
+          const isPartner = button.dataset.template !== 'energomash'
+          activePartner = button.dataset.template ?? 'energomash'
+          if (photoLogoSettings) photoLogoSettings.hidden = !isPartner
+          if (gazpromCtaHandle && !isPartner) gazpromCtaHandle.hidden = true
+          if (partnerFields) partnerFields.hidden = !isPartner
+          if (partnerCtaField) partnerCtaField.hidden = !isPartner
+          const partnerEmail = document.querySelector<HTMLInputElement>(
+            '.partner-field[data-field="email"]',
+          )
+          if (partnerEmail) partnerEmail.hidden = isPartner
+          partnerInputs.forEach((field) => {
+            const key = field.dataset.field ?? ''
+            field.value =
+              key in sharedCharacteristics
+                ? (sharedField(key)?.value ?? '')
+                : (partnerData[activePartner]?.[key] ??
+                  field.dataset.default ??
+                  '')
+            if (key === 'phone') field.value = formatPartnerPhone(field.value)
+          })
+          const enlargedLogo =
+            button.dataset.template === 'gazprom' ||
+            button.dataset.template === 'inter'
+          templatePanel?.toggleAttribute('data-partner-template', isPartner)
+          templateStory?.toggleAttribute('data-partner-template', isPartner)
+          if (templateStory)
+            templateStory.dataset.template =
+              button.dataset.template ?? 'energomash'
+          templateStory?.toggleAttribute(
+            'data-large-partner-logo',
+            enlargedLogo,
+          )
+          templateStory?.toggleAttribute(
+            'data-europlan-template',
+            button.dataset.template === 'europlan',
+          )
+          if (isPartner) updateGazpromPhotoHeight()
+          else templateStory?.dispatchEvent(new Event('templatechange'))
+          void drawPartnerDetails()
+          if (viewerAuthor)
+            viewerAuthor.textContent = button.getAttribute('aria-label') ?? ''
+          if (viewerAvatar)
+            viewerAvatar.src =
+              button.dataset.logo || viewerAvatar.dataset.defaultLogo || ''
+          viewerAvatar?.toggleAttribute('data-energomash', !isPartner)
+          templateButtons.forEach((option) =>
+            option.setAttribute('aria-pressed', String(option === button)),
+          )
+          if (partnerLogo && partnerLogoArea) {
+            partnerLogoArea.hidden = !isPartner
+            if (isPartner) {
+              partnerLogo.src = button.dataset.logo ?? ''
+              partnerLogo.alt = button.getAttribute('aria-label') ?? ''
+            }
           }
-        }
-      }))
-      document.querySelectorAll<HTMLTextAreaElement>('.new-settings-panel .characteristics-purpose').forEach((field) => {
-        let acceptedValue = ''
-        field.addEventListener('focus', () => { acceptedValue = field.value })
-        field.addEventListener('input', () => {
-          if (!field.getClientRects().length || field.value.length <= acceptedValue.length) {
+        }),
+      )
+      document
+        .querySelectorAll<HTMLTextAreaElement>(
+          '.new-settings-panel .characteristics-purpose',
+        )
+        .forEach((field) => {
+          let acceptedValue = ''
+          field.addEventListener('focus', () => {
             acceptedValue = field.value
-            return
-          }
-          const measure = field.cloneNode() as HTMLTextAreaElement
-          const style = getComputedStyle(field)
-          measure.value = field.value
-          measure.style.cssText = `position:fixed;visibility:hidden;left:-9999px;top:0;width:${field.getBoundingClientRect().width}px;height:0;min-height:0;max-height:none;overflow:hidden;`
-          field.parentElement?.append(measure)
-          const padding = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom)
-          const lineHeight = parseFloat(style.lineHeight)
-          const lines = Math.ceil((measure.scrollHeight - padding) / lineHeight)
-          measure.remove()
-          const maxLines = field.id === 'new-model-purpose' || field.dataset.field === 'cta' ? 3 : 2
-          if (lines > maxLines) field.value = acceptedValue
-          else acceptedValue = field.value
-        }, { capture: true })
-      })
-      const normalizeColor = (color: string | null) => color === '#f1f1f1' || color === '#e0e0e0' ? '#bdbdbd' : color
-      const isLightColor = (color: string) => color === '#ffffff' || color === '#bdbdbd'
-      for (const [proxyId, originalId] of [['new-model-name', 'model-name'], ['new-model-scale', 'model-scale'], ['new-model-price', 'model-price'], ['new-price-scale', 'price-scale'], ['new-model-purpose', 'model-purpose'], ['new-story-cta', 'story-cta'], ['new-cistern-volume', 'cistern-volume'], ['new-cistern-axles', 'cistern-axles'], ['new-cistern-section', 'cistern-section'], ['new-manager-phone', 'manager-phone'], ['new-manager-email', 'manager-email'], ['new-manager-name', 'manager-name']]) {
-        const proxy = document.getElementById(proxyId) as HTMLInputElement | HTMLTextAreaElement | null
-        const original = document.getElementById(originalId) as HTMLInputElement | HTMLTextAreaElement | null
+          })
+          field.addEventListener(
+            'input',
+            () => {
+              if (
+                !field.getClientRects().length ||
+                field.value.length <= acceptedValue.length
+              ) {
+                acceptedValue = field.value
+                return
+              }
+              const measure = field.cloneNode() as HTMLTextAreaElement
+              const style = getComputedStyle(field)
+              measure.value = field.value
+              measure.style.cssText = `position:fixed;visibility:hidden;left:-9999px;top:0;width:${field.getBoundingClientRect().width}px;height:0;min-height:0;max-height:none;overflow:hidden;`
+              field.parentElement?.append(measure)
+              const padding =
+                parseFloat(style.paddingTop) + parseFloat(style.paddingBottom)
+              const lineHeight = parseFloat(style.lineHeight)
+              const lines = Math.ceil(
+                (measure.scrollHeight - padding) / lineHeight,
+              )
+              measure.remove()
+              const maxLines =
+                field.id === 'new-model-purpose' ||
+                field.dataset.field === 'cta'
+                  ? 3
+                  : 2
+              if (lines > maxLines) field.value = acceptedValue
+              else acceptedValue = field.value
+            },
+            { capture: true },
+          )
+        })
+      const normalizeColor = (color: string | null) =>
+        color === '#f1f1f1' || color === '#e0e0e0' ? '#bdbdbd' : color
+      const isLightColor = (color: string) =>
+        color === '#ffffff' || color === '#bdbdbd'
+      for (const [proxyId, originalId] of [
+        ['new-model-name', 'model-name'],
+        ['new-model-scale', 'model-scale'],
+        ['new-model-price', 'model-price'],
+        ['new-price-scale', 'price-scale'],
+        ['new-model-purpose', 'model-purpose'],
+        ['new-story-cta', 'story-cta'],
+        ['new-cistern-volume', 'cistern-volume'],
+        ['new-cistern-axles', 'cistern-axles'],
+        ['new-cistern-section', 'cistern-section'],
+        ['new-manager-phone', 'manager-phone'],
+        ['new-manager-email', 'manager-email'],
+        ['new-manager-name', 'manager-name'],
+      ]) {
+        const proxy = document.getElementById(proxyId) as
+          HTMLInputElement | HTMLTextAreaElement | null
+        const original = document.getElementById(originalId) as
+          HTMLInputElement | HTMLTextAreaElement | null
         if (!proxy || !original) continue
         const sync = () => {
           if (proxy.value !== original.value) proxy.value = original.value
@@ -1653,13 +2591,23 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
         original.addEventListener('input', sync)
         queueMicrotask(sync)
       }
-      for (const proxy of document.querySelectorAll<HTMLButtonElement>('[data-proxy-selector]')) {
+      for (const proxy of document.querySelectorAll<HTMLButtonElement>(
+        '[data-proxy-selector]',
+      )) {
         const selector = proxy.dataset.proxySelector
-        const original = selector && document.querySelector<HTMLButtonElement>(selector)
+        const original =
+          selector && document.querySelector<HTMLButtonElement>(selector)
         if (!original) continue
-        const sync = () => proxy.setAttribute('aria-pressed', original.getAttribute('aria-pressed') ?? 'false')
+        const sync = () =>
+          proxy.setAttribute(
+            'aria-pressed',
+            original.getAttribute('aria-pressed') ?? 'false',
+          )
         proxy.addEventListener('click', () => original.click())
-        new MutationObserver(sync).observe(original, { attributes: true, attributeFilter: ['aria-pressed'] })
+        new MutationObserver(sync).observe(original, {
+          attributes: true,
+          attributeFilter: ['aria-pressed'],
+        })
         sync()
       }
       import {
@@ -1679,9 +2627,12 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
         if (saved && typeof saved === 'object' && !Array.isArray(saved)) {
           for (const field of savedFields) {
             if (typeof saved[field.id] === 'string')
-              field.value = field.id === 'badge-text-registry' && saved[field.id] === 'В реестре ПП РФ № 719, госзакупки без ограничений'
-                ? 'ПП РФ № 719, госзакупки без ограничений'
-                : saved[field.id]
+              field.value =
+                field.id === 'badge-text-registry' &&
+                saved[field.id] ===
+                  'В реестре ПП РФ № 719, госзакупки без ограничений'
+                  ? 'ПП РФ № 719, госзакупки без ограничений'
+                  : saved[field.id]
           }
         }
       } catch {
@@ -1726,26 +2677,37 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
           (button) => button.dataset.badgeColorFor === id,
         )
         try {
-          const saved = normalizeColor(localStorage.getItem(`max-status-maker-badge-color-${id}`))
+          const saved = normalizeColor(
+            localStorage.getItem(`max-status-maker-badge-color-${id}`),
+          )
           if (options.some((button) => button.dataset.badgeColor === saved))
             badgeColors[id] = saved!
         } catch {
           // Use the default when storage is unavailable.
         }
-        const updateSelection = () => options.forEach((button) =>
-          button.setAttribute('aria-pressed', String(button.dataset.badgeColor === badgeColors[id])),
-        )
+        const updateSelection = () =>
+          options.forEach((button) =>
+            button.setAttribute(
+              'aria-pressed',
+              String(button.dataset.badgeColor === badgeColors[id]),
+            ),
+          )
         updateSelection()
-        options.forEach((button) => button.addEventListener('click', () => {
-          badgeColors[id] = button.dataset.badgeColor ?? '#212121'
-          updateSelection()
-          try {
-            localStorage.setItem(`max-status-maker-badge-color-${id}`, badgeColors[id])
-          } catch {
-            // The chosen color still applies to the current session.
-          }
-          void drawDetails()
-        }))
+        options.forEach((button) =>
+          button.addEventListener('click', () => {
+            badgeColors[id] = button.dataset.badgeColor ?? '#212121'
+            updateSelection()
+            try {
+              localStorage.setItem(
+                `max-status-maker-badge-color-${id}`,
+                badgeColors[id],
+              )
+            } catch {
+              // The chosen color still applies to the current session.
+            }
+            void drawDetails()
+          }),
+        )
       }
       const modelCanvas =
         document.querySelector<HTMLCanvasElement>('.story-model')
@@ -1765,7 +2727,10 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
       const setCtaPosition = (index: number) => {
         ctaIndex = Math.max(0, Math.min(2, index))
         ctaCanvas?.setAttribute('aria-valuenow', String(ctaIndex))
-        ctaCanvas?.setAttribute('aria-valuetext', ['Слева', 'По центру', 'Справа'][ctaIndex])
+        ctaCanvas?.setAttribute(
+          'aria-valuetext',
+          ['Слева', 'По центру', 'Справа'][ctaIndex],
+        )
         cancelAnimationFrame(ctaAnimation)
         const from = ctaProgress
         const target = ctaIndex / 2
@@ -1790,7 +2755,11 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
         ctaCanvas.addEventListener('pointermove', (event) => {
           if (!drag || drag.id !== event.pointerId) return
           const width = ctaCanvas.getBoundingClientRect().width
-          if (width) ctaProgress = Math.max(0, Math.min(1, drag.start + (event.clientX - drag.x) / width))
+          if (width)
+            ctaProgress = Math.max(
+              0,
+              Math.min(1, drag.start + (event.clientX - drag.x) / width),
+            )
           renderCtaPosition()
         })
         ctaCanvas.addEventListener('pointerup', (event) => {
@@ -1827,7 +2796,8 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
         const storedColor = localStorage.getItem(
           'max-status-maker-footer-color',
         )
-        const savedColor = storedColor === '#eeeeee' ? '#b85533' : normalizeColor(storedColor)
+        const savedColor =
+          storedColor === '#eeeeee' ? '#b85533' : normalizeColor(storedColor)
         if (
           [...footerColorButtons].some(
             (button) => button.dataset.footerColor === savedColor,
@@ -1874,7 +2844,9 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
         document.querySelectorAll<HTMLButtonElement>('[data-price-color]')
       let priceColor = '#212121'
       try {
-        const savedColor = normalizeColor(localStorage.getItem('max-status-maker-price-color'))
+        const savedColor = normalizeColor(
+          localStorage.getItem('max-status-maker-price-color'),
+        )
         if (
           [...priceColorButtons].some(
             (button) => button.dataset.priceColor === savedColor,
@@ -2121,18 +3093,26 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
         return lines
       }
       function getEnergomashSpecs(items: { label: string; value: string }[]) {
-        if (!specsContext || !items.length) return { columns: [], width: 1, height: 92, labelLines: 1 }
+        if (!specsContext || !items.length)
+          return { columns: [], width: 1, height: 92, labelLines: 1 }
         const gap = 38
         const columns = items.map(({ label, value }) => {
           specsContext.font = '400 30px "Onest"'
           const labelWidth = specsContext.measureText(label).width
           specsContext.font = '700 38px "Onest"'
           const valueWidth = specsContext.measureText(value).width
-          return { labelLines: [label], valueLines: [value], width: Math.max(labelWidth, valueWidth) + 4 }
+          return {
+            labelLines: [label],
+            valueLines: [value],
+            width: Math.max(labelWidth, valueWidth) + 4,
+          }
         })
         return {
           columns,
-          width: Math.ceil(columns.reduce((sum, column) => sum + column.width, 0) + gap * (items.length - 1)),
+          width: Math.ceil(
+            columns.reduce((sum, column) => sum + column.width, 0) +
+              gap * (items.length - 1),
+          ),
           height: 92,
           labelLines: 1,
         }
@@ -2166,12 +3146,16 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
           email,
           callToAction,
         ] = detailFields.map((field) => field?.value.trim() ?? '')
-        const labels = ['volume', 'axles', 'section'].map((id) =>
-          document.querySelector<HTMLInputElement>(`#spec-label-${id}`)?.value.trim() ?? '',
+        const labels = ['volume', 'axles', 'section'].map(
+          (id) =>
+            document
+              .querySelector<HTMLInputElement>(`#spec-label-${id}`)
+              ?.value.trim() ?? '',
         )
-        const formattedVolume = labels[0] === 'Объём' && /^\d+(?:[,.]\d+)?$/.test(volume)
-          ? `${volume} м³`
-          : volume
+        const formattedVolume =
+          labels[0] === 'Объём' && /^\d+(?:[,.]\d+)?$/.test(volume)
+            ? `${volume} м³`
+            : volume
         const items = [
           { label: labels[0], value: formattedVolume },
           { label: labels[1], value: axles },
@@ -2180,10 +3164,19 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
         const badges = [...badgeButtons]
           .filter((button) => button.getAttribute('aria-pressed') === 'true')
           .map((button) => ({
-            label: document.querySelector<HTMLInputElement>(`#badge-text-${button.dataset.badgeToggle}`)?.value.trim() ?? '',
+            label:
+              document
+                .querySelector<HTMLInputElement>(
+                  `#badge-text-${button.dataset.badgeToggle}`,
+                )
+                ?.value.trim() ?? '',
             color: badgeColors[button.dataset.badgeToggle ?? ''] ?? '#212121',
-          })).filter((badge) => badge.label)
-        story?.toggleAttribute('data-badges-column', photoCanvas?.height === photoCanvas?.width)
+          }))
+          .filter((badge) => badge.label)
+        story?.toggleAttribute(
+          'data-badges-column',
+          photoCanvas?.height === photoCanvas?.width,
+        )
         const contacts = [
           { value: phone, isPhone: true, isName: false },
           { value: email, isPhone: false, isName: false },
@@ -2193,8 +3186,12 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
         if (managerCanvas && managerContext) {
           managerCanvas.hidden = contacts.length === 0
           const managerHeight = Math.max(132, contacts.length * 52)
-          if (managerCanvas.height !== managerHeight) managerCanvas.height = managerHeight
-          story?.style.setProperty('--manager-contact-height', `${managerHeight / storyLayout.width * 100}cqw`)
+          if (managerCanvas.height !== managerHeight)
+            managerCanvas.height = managerHeight
+          story?.style.setProperty(
+            '--manager-contact-height',
+            `${(managerHeight / storyLayout.width) * 100}cqw`,
+          )
           managerContext.clearRect(
             0,
             0,
@@ -2202,8 +3199,9 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
             managerCanvas.height,
           )
           if (contacts.length) {
-            managerContext.fillStyle =
-              isLightColor(footerColor) ? '#212121' : '#fff'
+            managerContext.fillStyle = isLightColor(footerColor)
+              ? '#212121'
+              : '#fff'
             managerContext.textAlign = footerSwapped ? 'left' : 'right'
             managerContext.textBaseline = 'bottom'
             const firstY = managerCanvas.height - (contacts.length - 1) * 52
@@ -2265,8 +3263,9 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
               14,
             )
             priceContext.fill()
-            priceContext.fillStyle =
-              isLightColor(priceColor) ? '#212121' : '#fff'
+            priceContext.fillStyle = isLightColor(priceColor)
+              ? '#212121'
+              : '#fff'
             priceContext.font = `300 ${fontSize}px "Oswald"`
             priceContext.letterSpacing = `${-0.04 * fontSize}px`
             priceContext.textAlign = 'left'
@@ -2298,7 +3297,8 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
           const gap = 38
           const specsWidth = specLayout.width
           if (specsCanvas.width !== specsWidth) specsCanvas.width = specsWidth
-          if (specsCanvas.height !== specLayout.height) specsCanvas.height = specLayout.height
+          if (specsCanvas.height !== specLayout.height)
+            specsCanvas.height = specLayout.height
           specsCanvas.style.width = `${(specsWidth / 960) * 100}%`
           specsContext.clearRect(0, 0, specsCanvas.width, specsCanvas.height)
           specsCanvas.hidden = items.length === 0
@@ -2312,22 +3312,39 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
             specsContext.fillStyle = color
             if (index > 0) {
               specsContext.fillStyle = '#c9c9c9'
-              specsContext.fillRect(columnX - gap / 2, 12, 1, specLayout.height - 24)
+              specsContext.fillRect(
+                columnX - gap / 2,
+                12,
+                1,
+                specLayout.height - 24,
+              )
               specsContext.fillStyle = color
             }
             specsContext.globalAlpha = 0.7
             specsContext.font = '400 30px "Onest"'
-            column.labelLines.forEach((line, lineIndex) => specsContext.fillText(line, textX, 12 + lineIndex * 32))
+            column.labelLines.forEach((line, lineIndex) =>
+              specsContext.fillText(line, textX, 12 + lineIndex * 32),
+            )
             specsContext.globalAlpha = 1
             specsContext.font = '700 38px "Onest"'
-            column.valueLines.forEach((line, lineIndex) => specsContext.fillText(line, textX, 12 + specLayout.labelLines * 32 + lineIndex * 44))
+            column.valueLines.forEach((line, lineIndex) =>
+              specsContext.fillText(
+                line,
+                textX,
+                12 + specLayout.labelLines * 32 + lineIndex * 44,
+              ),
+            )
             columnX += columnWidth + gap
           })
           specsContext.globalAlpha = 1
           if (items.length && badges.length)
             y = Math.max(
               y,
-              purposeGroupOffset + specsOffset + specsCanvas.height + 24 - detailsOffset,
+              purposeGroupOffset +
+                specsOffset +
+                specsCanvas.height +
+                24 -
+                detailsOffset,
             )
         }
         let badgeBottom = 0
@@ -2347,14 +3364,28 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
               : wrapStoryText(detailsContext, label, cellWidth - 32),
           )
           const lineHeight = 39
-          const badgeHeight = Math.max(112, Math.max(...badgeLines.map((lines) => lines.length)) * lineHeight + 40)
-          badgeBottom = y + (column ? badges.length * badgeHeight + (badges.length - 1) * gap : badgeHeight)
+          const badgeHeight = Math.max(
+            112,
+            Math.max(...badgeLines.map((lines) => lines.length)) * lineHeight +
+              40,
+          )
+          badgeBottom =
+            y +
+            (column
+              ? badges.length * badgeHeight + (badges.length - 1) * gap
+              : badgeHeight)
           badges.forEach(({ color: badgeColor }, index) => {
             const x = column ? 0 : index * (cellWidth + gap)
             const badgeY = y + (column ? index * (badgeHeight + gap) : 0)
             detailsContext.beginPath()
             if (badgeColor === 'transparent') {
-              detailsContext.roundRect(x + 1, badgeY + 1, cellWidth - 2, badgeHeight - 2, 12)
+              detailsContext.roundRect(
+                x + 1,
+                badgeY + 1,
+                cellWidth - 2,
+                badgeHeight - 2,
+                12,
+              )
               detailsContext.strokeStyle = color
               detailsContext.lineWidth = 2
               detailsContext.stroke()
@@ -2363,12 +3394,20 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
               detailsContext.roundRect(x, badgeY, cellWidth, badgeHeight, 12)
               detailsContext.fillStyle = badgeColor
               detailsContext.fill()
-              detailsContext.fillStyle = isLightColor(badgeColor) ? '#212121' : '#fff'
+              detailsContext.fillStyle = isLightColor(badgeColor)
+                ? '#212121'
+                : '#fff'
             }
             const lines = badgeLines[index]
-            const firstLineY = badgeY + badgeHeight / 2 - ((lines.length - 1) * lineHeight) / 2
+            const firstLineY =
+              badgeY + badgeHeight / 2 - ((lines.length - 1) * lineHeight) / 2
             lines.forEach((line, lineIndex) =>
-              detailsContext.fillText(line, x + cellWidth / 2, firstLineY + lineIndex * lineHeight, cellWidth - 32),
+              detailsContext.fillText(
+                line,
+                x + cellWidth / 2,
+                firstLineY + lineIndex * lineHeight,
+                cellWidth - 32,
+              ),
             )
           })
         }
@@ -2392,7 +3431,14 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
               ctaContext.textBaseline = 'middle'
               ctaContext.textAlign = 'left'
               lines.forEach((line, index) =>
-                ctaContext.fillText(line, Math.max(0, ctaCanvas.width - ctaContext.measureText(line).width) * ctaProgress, padding + index * lineHeight + lineHeight / 2),
+                ctaContext.fillText(
+                  line,
+                  Math.max(
+                    0,
+                    ctaCanvas.width - ctaContext.measureText(line).width,
+                  ) * ctaProgress,
+                  padding + index * lineHeight + lineHeight / 2,
+                ),
               )
             }
             renderCtaPosition()
@@ -2403,10 +3449,17 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
         if (badgeBottom && ctaCanvas && !ctaCanvas.hidden && story) {
           const scale = story.getBoundingClientRect().width / storyLayout.width
           if (scale > 0) {
-            const badgeBottomOnScreen = detailsCanvas.getBoundingClientRect().top + badgeBottom * scale
+            const badgeBottomOnScreen =
+              detailsCanvas.getBoundingClientRect().top + badgeBottom * scale
             const ctaTopOnScreen = ctaCanvas.getBoundingClientRect().top
-            contentShift = Math.max(0, (badgeBottomOnScreen - ctaTopOnScreen) / scale)
-            story.style.setProperty('--story-content-shift', `${(contentShift / storyLayout.width) * 100}cqw`)
+            contentShift = Math.max(
+              0,
+              (badgeBottomOnScreen - ctaTopOnScreen) / scale,
+            )
+            story.style.setProperty(
+              '--story-content-shift',
+              `${(contentShift / storyLayout.width) * 100}cqw`,
+            )
           }
         }
         if (!priceManuallyPositioned && priceSticker && photoCanvas) {
@@ -2530,17 +3583,31 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
       detailFields.forEach((field) =>
         field?.addEventListener('input', () => void drawDetails()),
       )
-      document.querySelectorAll<HTMLInputElement>('[id^="spec-label-"]').forEach((field) =>
-        field.addEventListener('input', () => void drawModel()),
-      )
-      detailFields.slice(1, 4).forEach((field) => field?.addEventListener('input', () => void drawModel()))
-      document.querySelectorAll<HTMLInputElement>('[id^="badge-text-"]').forEach((field) =>
-        field.addEventListener('input', () => {
-          const button = document.querySelector<HTMLButtonElement>(`[data-badge-toggle="${field.id.replace('badge-text-', '')}"]`)
-          if (field.value.trim() && button?.getAttribute('aria-pressed') === 'false') button.click()
-          void drawDetails()
-        }),
-      )
+      document
+        .querySelectorAll<HTMLInputElement>('[id^="spec-label-"]')
+        .forEach((field) =>
+          field.addEventListener('input', () => void drawModel()),
+        )
+      detailFields
+        .slice(1, 4)
+        .forEach((field) =>
+          field?.addEventListener('input', () => void drawModel()),
+        )
+      document
+        .querySelectorAll<HTMLInputElement>('[id^="badge-text-"]')
+        .forEach((field) =>
+          field.addEventListener('input', () => {
+            const button = document.querySelector<HTMLButtonElement>(
+              `[data-badge-toggle="${field.id.replace('badge-text-', '')}"]`,
+            )
+            if (
+              field.value.trim() &&
+              button?.getAttribute('aria-pressed') === 'false'
+            )
+              button.click()
+            void drawDetails()
+          }),
+        )
       detailFields[0]?.addEventListener('input', () => void drawModel())
       managerPhone?.addEventListener('keydown', (event) => {
         if (/^\d$/.test(event.key) && !managerPhone.value) {
@@ -2660,9 +3727,9 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
         )
       let modelStickerColor = '#212121'
       try {
-        const savedColor = normalizeColor(localStorage.getItem(
-          'max-status-maker-model-sticker-color',
-        ))
+        const savedColor = normalizeColor(
+          localStorage.getItem('max-status-maker-model-sticker-color'),
+        )
         if (
           [...modelStickerColorButtons].some(
             (button) => button.dataset.modelStickerColor === savedColor,
@@ -3122,20 +4189,40 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
         }
         const nameHeight = name ? Math.ceil((nameSize * 162) / 150) : 0
         const stickerHeight = name ? nameHeight + 64 : 0
-        const layoutItems = ['volume', 'axles', 'section'].map((id, index) => {
-          const label = document.querySelector<HTMLInputElement>(`#spec-label-${id}`)?.value.trim() ?? ''
-          let value = detailFields[index + 1]?.value.trim() ?? ''
-          if (id === 'volume' && label === 'Объём' && /^\d+(?:[,.]\d+)?$/.test(value)) value += ' м³'
-          return { label, value }
-        }).filter(({ value }) => value)
+        const layoutItems = ['volume', 'axles', 'section']
+          .map((id, index) => {
+            const label =
+              document
+                .querySelector<HTMLInputElement>(`#spec-label-${id}`)
+                ?.value.trim() ?? ''
+            let value = detailFields[index + 1]?.value.trim() ?? ''
+            if (
+              id === 'volume' &&
+              label === 'Объём' &&
+              /^\d+(?:[,.]\d+)?$/.test(value)
+            )
+              value += ' м³'
+            return { label, value }
+          })
+          .filter(({ value }) => value)
         const specsLayout = getEnergomashSpecs(layoutItems)
-        const wideSpecs = hasSpecs && Boolean(name) && specsLayout.width > contentWidth - width - 24
-        specsOffset = hasSpecs ? Math.max(purposeHeight ? purposeHeight + 16 : 0, wideSpecs ? stickerHeight + 16 : 0) : 0
+        const wideSpecs =
+          hasSpecs &&
+          Boolean(name) &&
+          specsLayout.width > contentWidth - width - 24
+        specsOffset = hasSpecs
+          ? Math.max(
+              purposeHeight ? purposeHeight + 16 : 0,
+              wideSpecs ? stickerHeight + 16 : 0,
+            )
+          : 0
         story?.style.setProperty(
           '--story-specifications-offset',
           `${(specsOffset / storyLayout.width) * 100}cqw`,
         )
-        const groupHeight = hasSpecs ? specsOffset + specsLayout.height : purposeHeight
+        const groupHeight = hasSpecs
+          ? specsOffset + specsLayout.height
+          : purposeHeight
         story?.style.setProperty(
           '--story-purpose-group-height',
           `${(groupHeight / storyLayout.width) * 100}cqw`,
@@ -3216,8 +4303,9 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
         modelContext.beginPath()
         modelContext.roundRect(0, 0, modelCanvas.width, modelCanvas.height, 14)
         modelContext.fill()
-        modelContext.fillStyle =
-          isLightColor(modelStickerColor) ? '#212121' : '#fff'
+        modelContext.fillStyle = isLightColor(modelStickerColor)
+          ? '#212121'
+          : '#fff'
         modelContext.textAlign = 'center'
         const textX = modelCanvas.width / 2
         modelContext.font = `300 ${nameSize}px "Oswald"`
@@ -3303,7 +4391,10 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
         story?.toggleAttribute('data-footer-swapped', swapped)
         void drawDetails()
       }
-      for (const [element, isLogo] of [[logoPosition, true], [managerCanvas, false]] as const) {
+      for (const [element, isLogo] of [
+        [logoPosition, true],
+        [managerCanvas, false],
+      ] as [HTMLElement | null | undefined, boolean][]) {
         if (!element) continue
         let dragId: number | null = null
         let startX = 0
@@ -3316,7 +4407,12 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
           }
         }
         element.addEventListener('pointerdown', (event: PointerEvent) => {
-          if (!story?.hasAttribute('data-has-manager') || !event.isPrimary || event.button !== 0) return
+          if (
+            !story?.hasAttribute('data-has-manager') ||
+            !event.isPrimary ||
+            event.button !== 0
+          )
+            return
           dragId = event.pointerId
           startX = event.clientX
           startProgress = Number(footerSwapped)
@@ -3324,12 +4420,24 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
           element.setAttribute('data-footer-dragging', '')
         })
         element.addEventListener('pointermove', (event: PointerEvent) => {
-          if (dragId !== event.pointerId || !storyContent || !logoPosition || !managerCanvas) return
+          if (
+            dragId !== event.pointerId ||
+            !storyContent ||
+            !logoPosition ||
+            !managerCanvas
+          )
+            return
           const width = storyContent.getBoundingClientRect().width
           if (!width) return
           const delta = (event.clientX - startX) / (width / 2)
-          const progress = Math.max(0, Math.min(1, startProgress + (isLogo ? delta : -delta)))
-          for (const [item, position] of [[logoPosition, progress], [managerCanvas, 1 - progress]] as const) {
+          const progress = Math.max(
+            0,
+            Math.min(1, startProgress + (isLogo ? delta : -delta)),
+          )
+          for (const [item, position] of [
+            [logoPosition, progress],
+            [managerCanvas, 1 - progress],
+          ] as const) {
             const travel = width - item.getBoundingClientRect().width
             item.style.left = `${Math.max(0, travel) * position}px`
             item.style.right = 'auto'
@@ -3353,9 +4461,15 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
           element.removeAttribute('data-footer-dragging')
         })
         element.addEventListener('keydown', (event: KeyboardEvent) => {
-          if (!story?.hasAttribute('data-has-manager') || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return
+          if (
+            !story?.hasAttribute('data-has-manager') ||
+            (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')
+          )
+            return
           event.preventDefault()
-          setFooterSwapped(isLogo ? event.key === 'ArrowRight' : event.key === 'ArrowLeft')
+          setFooterSwapped(
+            isLogo ? event.key === 'ArrowRight' : event.key === 'ArrowLeft',
+          )
         })
       }
 
@@ -3512,7 +4626,9 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
       const reducedMotion = window.matchMedia(
         '(prefers-reduced-motion: reduce)',
       )
-      let selectedIndex = [...swatches].findIndex((swatch) => swatch.getAttribute('aria-pressed') === 'true')
+      let selectedIndex = [...swatches].findIndex(
+        (swatch) => swatch.getAttribute('aria-pressed') === 'true',
+      )
 
       function selectColor(selected: HTMLButtonElement, index: number) {
         const background =
@@ -3595,32 +4711,55 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
         document.querySelector<HTMLButtonElement>('.leasing-trigger')
       const leasingMenu = document.getElementById('leasing-companies')
       const defaultLeasingHint = leasingTrigger?.dataset.tooltip ?? ''
-      const statusColors = document.querySelectorAll<HTMLButtonElement>('[data-status-color]')
+      const statusColors = document.querySelectorAll<HTMLButtonElement>(
+        '[data-status-color]',
+      )
       let statusColor = '#212121'
       try {
-        const saved = normalizeColor(localStorage.getItem('max-status-maker-status-color'))
-        if ([...statusColors].some((button) => button.dataset.statusColor === saved)) statusColor = saved!
+        const saved = normalizeColor(
+          localStorage.getItem('max-status-maker-status-color'),
+        )
+        if (
+          [...statusColors].some(
+            (button) => button.dataset.statusColor === saved,
+          )
+        )
+          statusColor = saved!
       } catch {
         // The default remains available without browser storage.
       }
       const updateStatusColor = () => {
         const foreground = isLightColor(statusColor) ? '#212121' : '#ffffff'
-        const svg = story?.dataset.design === 'in-production'
-          ? stockBadgeElement?.dataset.productionSvg
-          : stockBadgeElement?.dataset.stockSvg
+        const svg =
+          story?.dataset.design === 'in-production'
+            ? stockBadgeElement?.dataset.productionSvg
+            : stockBadgeElement?.dataset.stockSvg
         if (stockBadgeElement && svg) {
-          const colored = svg.replaceAll('#212121', statusColor).replaceAll('white', foreground)
+          const colored = svg
+            .replaceAll('#212121', statusColor)
+            .replaceAll('white', foreground)
           stockBadgeElement.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(colored)}`
         }
         story?.style.setProperty('--status-background', statusColor)
         story?.style.setProperty('--status-foreground', foreground)
-        statusColors.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.statusColor === statusColor)))
+        statusColors.forEach((button) =>
+          button.setAttribute(
+            'aria-pressed',
+            String(button.dataset.statusColor === statusColor),
+          ),
+        )
       }
-      statusColors.forEach((button) => button.addEventListener('click', () => {
-        statusColor = button.dataset.statusColor ?? '#212121'
-        updateStatusColor()
-        try { localStorage.setItem('max-status-maker-status-color', statusColor) } catch { /* Keep the current selection. */ }
-      }))
+      statusColors.forEach((button) =>
+        button.addEventListener('click', () => {
+          statusColor = button.dataset.statusColor ?? '#212121'
+          updateStatusColor()
+          try {
+            localStorage.setItem('max-status-maker-status-color', statusColor)
+          } catch {
+            /* Keep the current selection. */
+          }
+        }),
+      )
       updateStatusColor()
 
       for (const button of designButtons) {
@@ -3630,9 +4769,11 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
 
           story.dataset.design = storyDesign
           if (stockBadgeElement) {
-            stockBadgeElement.hidden = storyDesign !== 'in-stock' && storyDesign !== 'in-production'
+            stockBadgeElement.hidden =
+              storyDesign !== 'in-stock' && storyDesign !== 'in-production'
             if (!stockBadgeElement.hidden) {
-              stockBadgeElement.alt = storyDesign === 'in-production' ? 'В производстве' : 'В наличии'
+              stockBadgeElement.alt =
+                storyDesign === 'in-production' ? 'В производстве' : 'В наличии'
             }
           }
           updateStatusColor()
@@ -3644,7 +4785,13 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
           }
 
           for (const option of designButtons) {
-            option.setAttribute('aria-pressed', String(option.dataset.storyDesign === storyDesign && (storyDesign !== 'leasing' || option === button)))
+            option.setAttribute(
+              'aria-pressed',
+              String(
+                option.dataset.storyDesign === storyDesign &&
+                  (storyDesign !== 'leasing' || option === button),
+              ),
+            )
           }
 
           const leasingLabel = leasingCompany
@@ -3687,41 +4834,95 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
       const download =
         document.querySelector<HTMLButtonElement>('.download-button')
       download?.addEventListener('click', async () => {
-        const company = document.querySelector<HTMLButtonElement>('[data-template][aria-pressed="true"]')?.getAttribute('aria-label') || 'Энергомаш'
+        const company =
+          document
+            .querySelector<HTMLButtonElement>(
+              '[data-template][aria-pressed="true"]',
+            )
+            ?.getAttribute('aria-label') || 'Энергомаш'
         const fileName = `${company.replace(/[\\/:*?"<>|]/g, '').trim()}-1080x1920.png`
-        if (templateStory?.hasAttribute('data-partner-template') && partnerLogo) {
+        if (
+          templateStory?.hasAttribute('data-partner-template') &&
+          partnerLogo
+        ) {
           await partnerLogo.decode()
           const image = document.createElement('canvas')
           image.width = storyLayout.width
           image.height = storyLayout.height
           const context = image.getContext('2d')
           if (!context) return
-          context.fillStyle = getComputedStyle(templateStory).getPropertyValue('--partner-background').trim() || '#ffffff'
+          context.fillStyle =
+            getComputedStyle(templateStory)
+              .getPropertyValue('--partner-background')
+              .trim() || '#ffffff'
           context.fillRect(0, 0, image.width, image.height)
           if (photoCanvas) {
             if (activePartner !== 'energomash') {
-              const edgePhoto = ['vtb', 'element', 'inter'].includes(activePartner)
-              const photoInset = edgePhoto ? 0 : ['europlan', 'gazprom'].includes(activePartner) ? 24 : 12
+              const edgePhoto = ['vtb', 'element', 'inter'].includes(
+                activePartner,
+              )
+              const photoInset = edgePhoto
+                ? 0
+                : ['europlan', 'gazprom'].includes(activePartner)
+                  ? 24
+                  : 12
               const photoWidth = image.width - photoInset * 2
-              const photoHeight = photoCanvas.height * photoWidth / 1080
-              const elementsSwapped = templateStory.hasAttribute('data-photo-elements-swapped')
+              const photoHeight = (photoCanvas.height * photoWidth) / 1080
+              const elementsSwapped = templateStory.hasAttribute(
+                'data-photo-elements-swapped',
+              )
               context.save()
               context.beginPath()
-              context.roundRect(photoInset, photoInset, photoWidth, photoHeight, edgePhoto ? 0 : activePartner === 'inter' ? 16 : 32)
+              context.roundRect(
+                photoInset,
+                photoInset,
+                photoWidth,
+                photoHeight,
+                edgePhoto ? 0 : activePartner === 'inter' ? 16 : 32,
+              )
               context.clip()
-              context.drawImage(photoCanvas, photoInset, photoInset, photoWidth, photoHeight)
+              context.drawImage(
+                photoCanvas,
+                photoInset,
+                photoInset,
+                photoWidth,
+                photoHeight,
+              )
               if (templateStory.querySelector('.story-photo[data-loaded]')) {
                 const badgeY = photoInset + photoHeight - 112
                 const registryStyles = getComputedStyle(templateStory)
-                context.fillStyle = registryStyles.getPropertyValue('--registry-background').trim() || '#212121'
+                context.fillStyle =
+                  registryStyles
+                    .getPropertyValue('--registry-background')
+                    .trim() || '#212121'
                 context.beginPath()
-                const badgeX = elementsSwapped ? photoInset + photoWidth - 32 - 250 : photoInset + 32
-                context.roundRect(badgeX, badgeY, 250, 80, activePartner === 'inter' ? 40 : ['vtb', 'element'].includes(activePartner) ? 7 : 14)
+                const badgeX = elementsSwapped
+                  ? photoInset + photoWidth - 32 - 250
+                  : photoInset + 32
+                context.roundRect(
+                  badgeX,
+                  badgeY,
+                  250,
+                  80,
+                  activePartner === 'inter'
+                    ? 40
+                    : ['vtb', 'element'].includes(activePartner)
+                      ? 7
+                      : 14,
+                )
                 context.fill()
-                context.fillStyle = registryStyles.getPropertyValue('--registry-foreground').trim() || '#ffffff'
-                const badgeFontSize = ['europlan', 'element'].includes(activePartner) ? 30 : 32
+                context.fillStyle =
+                  registryStyles
+                    .getPropertyValue('--registry-foreground')
+                    .trim() || '#ffffff'
+                const badgeFontSize = ['europlan', 'element'].includes(
+                  activePartner,
+                )
+                  ? 30
+                  : 32
                 context.font = `500 ${badgeFontSize}px Onest, sans-serif`
-                context.letterSpacing = activePartner === 'gazprom' ? '-0.5px' : '0px'
+                context.letterSpacing =
+                  activePartner === 'gazprom' ? '-0.5px' : '0px'
                 context.textAlign = 'center'
                 context.textBaseline = 'middle'
                 await document.fonts.load('500 32px Onest').catch(() => [])
@@ -3729,36 +4930,79 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
                 context.textAlign = 'left'
                 context.textBaseline = 'alphabetic'
               }
-              const photoMark = templateStory.querySelector<HTMLImageElement>('.gazprom-photo-mark')
-              if (photoMark && templateStory.querySelector('.story-photo[data-loaded]')) {
+              const photoMark = templateStory.querySelector<HTMLImageElement>(
+                '.gazprom-photo-mark',
+              )
+              if (
+                photoMark &&
+                templateStory.querySelector('.story-photo[data-loaded]')
+              ) {
                 await photoMark.decode()
                 const markWidth = 380
-                const markHeight = markWidth * photoMark.naturalHeight / photoMark.naturalWidth
+                const markHeight =
+                  (markWidth * photoMark.naturalHeight) / photoMark.naturalWidth
                 context.shadowColor = 'rgba(0, 0, 0, 0.55)'
                 context.shadowBlur = 6
                 context.shadowOffsetY = 1
-                const markX = elementsSwapped ? photoInset + 32 : photoInset + photoWidth - 32 - markWidth
-                context.drawImage(photoMark, markX, photoInset + photoHeight - 32 - markHeight, markWidth, markHeight)
+                const markX = elementsSwapped
+                  ? photoInset + 32
+                  : photoInset + photoWidth - 32 - markWidth
+                context.drawImage(
+                  photoMark,
+                  markX,
+                  photoInset + photoHeight - 32 - markHeight,
+                  markWidth,
+                  markHeight,
+                )
               }
               context.restore()
-            }
-            else context.drawImage(photoCanvas, 0, 0)
+            } else context.drawImage(photoCanvas, 0, 0)
           }
           await drawPartnerDetails()
           if (partnerDetails && !partnerDetails.hidden) {
             const bounds = partnerDetails.getBoundingClientRect()
             const storyBounds = templateStory.getBoundingClientRect()
             const scale = image.width / storyBounds.width
-            context.drawImage(partnerDetails, (bounds.left - storyBounds.left) * scale, (bounds.top - storyBounds.top) * scale, bounds.width * scale, bounds.height * scale)
+            context.drawImage(
+              partnerDetails,
+              (bounds.left - storyBounds.left) * scale,
+              (bounds.top - storyBounds.top) * scale,
+              bounds.width * scale,
+              bounds.height * scale,
+            )
           }
-          const padding = ['europlan', 'gazprom'].includes(activePartner) ? storyLayout.padding : storyLayout.padding / 2
-          const logoScale = activePartner === 'vtb' ? 0.43 : activePartner === 'element' ? 0.35 : activePartner === 'inter' ? 0.58 : templateStory.hasAttribute('data-large-partner-logo') ? 0.65 : 0.5
+          const padding = ['europlan', 'gazprom'].includes(activePartner)
+            ? storyLayout.padding
+            : storyLayout.padding / 2
+          const logoScale =
+            activePartner === 'vtb'
+              ? 0.43
+              : activePartner === 'element'
+                ? 0.35
+                : activePartner === 'inter'
+                  ? 0.58
+                  : templateStory.hasAttribute('data-large-partner-logo')
+                    ? 0.65
+                    : 0.5
           const width = (image.width - 2 * padding) * logoScale
-          const height = width * partnerLogo.naturalHeight / partnerLogo.naturalWidth
-          const x = padding + (image.width - 2 * padding - width) * partnerLogoPosition / 2
-          const bottomWhitespace = templateStory.hasAttribute('data-europlan-template') ? width * 89 / 945 : 0
+          const height =
+            (width * partnerLogo.naturalHeight) / partnerLogo.naturalWidth
+          const x =
+            padding +
+            ((image.width - 2 * padding - width) * partnerLogoPosition) / 2
+          const bottomWhitespace = templateStory.hasAttribute(
+            'data-europlan-template',
+          )
+            ? (width * 89) / 945
+            : 0
           const bottomPadding = storyLayout.padding
-          context.drawImage(partnerLogo, x, image.height - bottomPadding - height + bottomWhitespace, width, height)
+          context.drawImage(
+            partnerLogo,
+            x,
+            image.height - bottomPadding - height + bottomWhitespace,
+            width,
+            height,
+          )
           image.toBlob((blob) => {
             if (!blob) return
             const url = URL.createObjectURL(blob)
@@ -3781,7 +5025,8 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
           ? Number(footerSwapped)
           : logoPositionIndex / lastLogoPosition
         const fadeEnabled = story?.dataset.photoFade !== 'false'
-        const exportModelTop = modelTop(photoCanvas.height, fadeEnabled) - contentShift
+        const exportModelTop =
+          modelTop(photoCanvas.height, fadeEnabled) - contentShift
         const exportModelX =
           storyLayout.padding +
           ((storyLayout.width -
@@ -3890,19 +5135,20 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
           const badge = new Image()
           badge.src = stockBadgeElement.src
           await badge.decode()
-          const badgeWidth = story?.dataset.design === 'in-production' ? (256 * 402) / 292 : 256
-          const badgeHeight = (badgeWidth * badge.naturalHeight) / badge.naturalWidth
-          const badgeX = modelPosition === 0
-            ? storyLayout.width - storyLayout.padding - badgeWidth
-            : storyLayout.padding
-          const badgeY = exportModelTop + purposeGroupOffset - badgeHeight - (fadeEnabled ? 80 : 89)
-          context.drawImage(
-            badge,
-            badgeX,
-            badgeY,
-            badgeWidth,
-            badgeHeight,
-          )
+          const badgeWidth =
+            story?.dataset.design === 'in-production' ? (256 * 402) / 292 : 256
+          const badgeHeight =
+            (badgeWidth * badge.naturalHeight) / badge.naturalWidth
+          const badgeX =
+            modelPosition === 0
+              ? storyLayout.width - storyLayout.padding - badgeWidth
+              : storyLayout.padding
+          const badgeY =
+            exportModelTop +
+            purposeGroupOffset -
+            badgeHeight -
+            (fadeEnabled ? 80 : 89)
+          context.drawImage(badge, badgeX, badgeY, badgeWidth, badgeHeight)
         }
         try {
           await exportLogo.decode()
@@ -3924,19 +5170,27 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
         const blockX = storyLayout.padding + logoTravel * exportLogoProgress
         const logoX = blockX + (blockWidth - logoWidth) * exportLogoProgress
         const captionSpace = exportCaption ? (exportWordmark ? 20 : 24) : 0
-        const footerContentHeight = Math.max(logoHeight + captionSpace, hasManager ? managerCanvas?.height ?? 132 : 132)
+        const footerContentHeight = Math.max(
+          logoHeight + captionSpace,
+          hasManager ? (managerCanvas?.height ?? 132) : 132,
+        )
         const footerPadding = 60
         const footerTopPadding = 36
         const logoY = hasManager
           ? storyLayout.height - footerPadding - logoHeight - captionSpace
-          : storyLayout.height - storyLayout.padding - 24 - captionSpace - logoHeight
+          : storyLayout.height -
+            storyLayout.padding -
+            24 -
+            captionSpace -
+            logoHeight
         if (ctaCanvas && !ctaCanvas.hidden) {
           context.drawImage(
             ctaCanvas,
             storyLayout.padding,
             hasManager
               ? storyLayout.height -
-                  footerPadding - footerTopPadding -
+                  footerPadding -
+                  footerTopPadding -
                   footerContentHeight -
                   16 -
                   ctaCanvas.height
@@ -3950,17 +5204,23 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
           )
         }
         if (managerCanvas && !managerCanvas.hidden) {
-          const managerTop = storyLayout.height - footerPadding - managerCanvas.height
+          const managerTop =
+            storyLayout.height - footerPadding - managerCanvas.height
           context.fillStyle = footerColor
           context.fillRect(
             0,
-            storyLayout.height - footerPadding - footerTopPadding - footerContentHeight,
+            storyLayout.height -
+              footerPadding -
+              footerTopPadding -
+              footerContentHeight,
             image.width,
             footerPadding + footerTopPadding + footerContentHeight,
           )
           context.drawImage(
             managerCanvas,
-            footerSwapped ? storyLayout.padding : image.width - storyLayout.padding - managerCanvas.width,
+            footerSwapped
+              ? storyLayout.padding
+              : image.width - storyLayout.padding - managerCanvas.width,
             managerTop,
           )
         }
@@ -3992,13 +5252,17 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
                 : '#fff'
               : exportLogoColor
           context.font = '400 24px "Onest"'
-          context.textAlign = exportWordmark ? 'right' : (['left', 'center', 'right'] as const)[
-            Math.round(exportLogoProgress * lastLogoPosition)
-          ]
+          context.textAlign = exportWordmark
+            ? 'right'
+            : (['left', 'center', 'right'] as const)[
+                Math.round(exportLogoProgress * lastLogoPosition)
+              ]
           context.textBaseline = 'middle'
           context.fillText(
             'Завод-производитель спецтехники',
-            exportWordmark ? logoX + logoWidth : blockX + blockWidth * exportLogoProgress,
+            exportWordmark
+              ? logoX + logoWidth
+              : blockX + blockWidth * exportLogoProgress,
             logoY + logoHeight + (exportWordmark ? 8 : 12),
           )
         }
