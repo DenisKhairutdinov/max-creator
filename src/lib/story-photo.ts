@@ -11,7 +11,8 @@ export function initStoryPhoto(story: HTMLElement, onLayoutChange: () => void) {
 
   const frameWidth = canvas.width
   let frameHeight = canvas.height
-  const fadeEnabled = true
+  let regularFrameHeight = frameHeight
+  let fadeEnabled = !story.hasAttribute('data-partner-template')
   let saturated = false
   const filters = { brightness: false, contrast: false }
   let photo: {
@@ -85,6 +86,30 @@ export function initStoryPhoto(story: HTMLElement, onLayoutChange: () => void) {
     context.restore()
   }
 
+  story.addEventListener('templatechange', () => {
+    fadeEnabled = !story.hasAttribute('data-partner-template')
+    updateFrameForTemplate()
+    updateModelPosition()
+    if (photo) positionPhoto(photo.x, photo.y)
+  })
+
+  function updateFrameForTemplate() {
+    if (!canvas || !frame) return
+    const height = story.hasAttribute('data-partner-template')
+      ? Number(story.dataset.gazpromPhotoHeight) || regularFrameHeight
+      : regularFrameHeight
+    if (frameHeight === height) return
+    frameHeight = height
+    canvas.height = height
+    frame.style.aspectRatio = `${frameWidth} / ${height}`
+    if (photo) {
+      const scale = Math.max(frameWidth / photo.bitmap.width, height / photo.bitmap.height)
+      photo.width = photo.bitmap.width * scale
+      photo.height = photo.bitmap.height * scale
+      positionPhoto((frameWidth - photo.width) / 2, (height - photo.height) / 2)
+    }
+  }
+
   const saturationButton = document.querySelector<HTMLButtonElement>(
     '.settings-photo-saturation',
   )
@@ -111,6 +136,7 @@ export function initStoryPhoto(story: HTMLElement, onLayoutChange: () => void) {
     button.addEventListener('click', () => {
       const height = Number(button.dataset.photoHeight)
       if (!height || height === frameHeight) return
+      regularFrameHeight = height
       frameHeight = height
       canvas.height = height
       frame.style.aspectRatio = `${frameWidth} / ${height}`

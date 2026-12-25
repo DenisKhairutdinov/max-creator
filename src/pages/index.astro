@@ -27,11 +27,17 @@ import {
 } from '@/lib/story-layout'
 import orangeMark from '@/assets/Group (1).svg?url'
 import orangeWordmark from '@/assets/Group (2).svg?url'
+import lightOrangeWordmark from '../assets/energomash-photo-orange.svg?url'
 import whiteMark from '@/assets/Group (3).svg?url'
 import whiteWordmark from '@/assets/Group (4).svg?url'
 import blackMark from '@/assets/Group (5).svg?url'
 import blackWordmark from '@/assets/Group (6).svg?url'
 import '@/styles/global.css'
+import europlanLogo from '../../logo leazing/европлан.svg?url'
+import vtbLogo from '../../logo leazing/втб-лизинг.svg?url'
+import gazpromLogo from '../../logo leazing/газпром лизинг.svg?url'
+import interLogo from '../../logo leazing/интерлизинг.svg?url'
+import elementLogo from '../../logo leazing/элемент-лизинг.svg?url'
 
 const contentWidth = storyLayout.width - 2 * storyLayout.padding
 const contentHeight = storyLayout.height - 2 * storyLayout.padding
@@ -90,6 +96,14 @@ const leasingCompanies = [
   { id: 'sberleasing', name: 'СберЛизинг' },
 ]
 const leasingHint = 'Выбрать лизинговую компанию'
+const partnerDesigns = [
+  { id: 'energomash', name: 'Энергомаш', logo: '' },
+  { id: 'europlan', name: 'Европлан', logo: europlanLogo },
+  { id: 'vtb', name: 'ВТБ Лизинг', logo: vtbLogo },
+  { id: 'gazprom', name: 'Газпромбанк Лизинг', logo: gazpromLogo },
+  { id: 'inter', name: 'Интерлизинг', logo: interLogo },
+  { id: 'element', name: 'Элемент Лизинг', logo: elementLogo },
+]
 const downloadHint = 'Скачать PNG · 1080 × 1920'
 ---
 
@@ -101,9 +115,10 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Onest:wght@400;700&family=Oswald:wght@300&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Oswald:wght@300;500&display=swap"
       rel="stylesheet"
     />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Roboto+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
@@ -123,6 +138,50 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
     <main class="workspace">
       <div class="editor-frame">
         <aside class="settings-panel new-settings-panel" aria-label="Новая панель настроек">
+          <section class="design-switcher" aria-labelledby="design-switcher-label">
+            <p class="settings-label" id="design-switcher-label">Вариант дизайна</p>
+            <div class="design-switcher-options" role="group" aria-label="Вариант дизайна">
+              {partnerDesigns.map(({ id, name, logo }) => (
+                <button type="button" class="design-option" data-template={id} data-logo={logo} aria-label={name} title={name} aria-pressed={id === 'energomash'}><img src={logo || orangeWordmark} alt="" /></button>
+              ))}
+            </div>
+          </section>
+          <section class="partner-fields" hidden aria-label="Характеристики и контакты">
+            <div class="partner-product-fields">
+              <div class="settings-group">
+                <p class="settings-label">Модель</p>
+                <input class="settings-text partner-field" data-field="model" type="text" maxlength="70" aria-label="Название модели" placeholder="Название модели" />
+              </div>
+              <div class="settings-group">
+                <p class="settings-label">Цена</p>
+                <input class="settings-text partner-field" data-field="price" type="text" inputmode="decimal" maxlength="30" aria-label="Цена" placeholder="Цена" />
+              </div>
+            </div>
+            <div class="settings-group partner-characteristics">
+              <p class="settings-label">Характеристики</p>
+              <textarea class="settings-text characteristics-purpose partner-field" data-field="purpose" rows="2" maxlength="160" aria-label="Назначение" placeholder="Назначение"></textarea>
+              <div class="characteristics-fields">
+                {[{ id: 'volume', label: 'Объём' }, { id: 'axles', label: 'Оси' }, { id: 'section', label: 'Сечение' }].map(({ id, label }) => (
+                  <>
+                    <input class="settings-text partner-field" data-field={`label-${id}`} data-default={label} type="text" maxlength="30" value={label} aria-label={`Название характеристики: ${label}`} />
+                    <input class="settings-text partner-field" data-field={id} type="text" maxlength="50" aria-label={`Значение: ${label}`} placeholder="Значение" />
+                  </>
+                ))}
+              </div>
+            </div>
+            <div class="settings-group partner-contacts">
+              <div class="settings-group partner-cta-field" hidden>
+                <p class="settings-label">Призыв к действию</p>
+                <textarea class="settings-text characteristics-purpose partner-field" data-field="cta" rows="3" maxlength="160" aria-label="Призыв к действию" placeholder="Призыв к действию"></textarea>
+              </div>
+              <p class="settings-label">Контакты</p>
+              <div class="footer-contact-fields">
+                <input class="settings-text partner-field" data-field="phone" type="tel" maxlength="18" aria-label="Контактный телефон" placeholder="Телефон" />
+                <input class="settings-text partner-field" data-field="email" type="email" maxlength="100" aria-label="Электронная почта" placeholder="Электронная почта" />
+                <input class="settings-text partner-field" data-field="name" type="text" maxlength="100" aria-label="Имя менеджера" placeholder="Имя менеджера" />
+              </div>
+            </div>
+          </section>
           <section class="settings-group new-settings-section" aria-labelledby="new-setting-photo">
             <p class="settings-label" id="new-setting-photo">Фотография</p>
             <div class="settings-options">
@@ -153,6 +212,24 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
                 data-tooltip="Повысить контраст фото" data-photo-filter="contrast">
                 <span class="action-face"><Contrast aria-hidden="true" /></span>
               </Button>
+            </div>
+          </section>
+          <section class="settings-group gazprom-photo-logo-settings" hidden aria-label="Цвет логотипа на фото">
+            <p class="settings-label">Цвет логотипа</p>
+            <div class="settings-options" role="group" aria-label="Цвет логотипа на фото">
+              {[{ color: '#ffffff', name: 'Белый', logo: whiteWordmark }, { color: '#212121', name: 'Чёрный', logo: blackWordmark }, { color: '#e57a4f', name: 'Оранжевый', logo: lightOrangeWordmark }].map(({ color, name, logo }, index) => (
+                <button type="button" class="palette-button photo-logo-color" data-photo-logo={logo} data-tooltip={name} aria-label={`${name} логотип на фото`} aria-pressed={index === 0}>
+                  <span class="palette-preview" style={{ background: color }}></span>
+                </button>
+              ))}
+            </div>
+            <p class="settings-label">Цвет плашки ПП РФ</p>
+            <div class="settings-options" role="group" aria-label="Цвет плашки ПП РФ">
+              {[{ color: '#212121', name: 'Чёрный' }, { color: '#ffffff', name: 'Белый' }].map(({ color, name }, index) => (
+                <button type="button" class="palette-button photo-registry-color" data-registry-color={color} data-tooltip={name} aria-label={`${name} цвет плашки ПП РФ`} aria-pressed={index === 0}>
+                  <span class="palette-preview" style={{ background: color }}></span>
+                </button>
+              ))}
             </div>
           </section>
           <section class="settings-group new-settings-section" aria-labelledby="new-setting-background">
@@ -233,7 +310,7 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
           </section>
           <section class="settings-group new-settings-section characteristics-settings" aria-labelledby="new-setting-characteristics">
             <p class="settings-label" id="new-setting-characteristics">Характеристики</p>
-            <textarea id="new-model-purpose" class="settings-text characteristics-purpose" rows="2" maxlength="160" aria-label="Назначение" placeholder="Назначение"></textarea>
+            <textarea id="new-model-purpose" class="settings-text characteristics-purpose" rows="3" maxlength="160" aria-label="Назначение" placeholder="Назначение"></textarea>
             <div class="characteristics-fields">
               {[
                 { id: 'volume', label: 'Объём', valueLabel: 'Значение объёма' },
@@ -265,6 +342,12 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
                       <span class="palette-preview" style={{ background: bottom ? `linear-gradient(to bottom, ${color}, ${bottom})` : color }} />
                     </Button>
                   ))}
+                  <Button className="palette-button" variant="ghost" size="icon"
+                    aria-label={`Прозрачная с рамкой: плашка ${index + 1}`} aria-pressed="false"
+                    data-tooltip="Прозрачная с рамкой"
+                    data-proxy-selector={`[data-badge-color-for="${id}"][data-badge-color="transparent"]`}>
+                    <span class="palette-preview outline-palette-preview" />
+                  </Button>
                 </div>
               </div>
             ))}
@@ -278,7 +361,6 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
             <p class="settings-label" id="new-setting-footer">Футер</p>
             <div class="footer-contact-fields">
               <input id="new-manager-phone" class="settings-text" type="tel" maxlength="18" aria-label="Контактный телефон" placeholder="Телефон" />
-              <input id="new-manager-email" class="settings-text" type="email" maxlength="100" aria-label="Электронная почта" placeholder="Электронная почта" />
               <input id="new-manager-name" class="settings-text" type="text" maxlength="100" aria-label="Имя менеджера" placeholder="Имя менеджера" />
             </div>
             <div class="footer-controls">
@@ -365,17 +447,6 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
                   maxlength="18"
                   aria-label="Контактный телефон"
                   placeholder="Телефон"
-                />
-              </div>
-              <div class="settings-field">
-                <input
-                  id="manager-email"
-                  class="settings-text"
-                  type="email"
-                  value="example@mail.ru"
-                  maxlength="100"
-                  aria-label="Электронная почта"
-                  placeholder="Электронная почта"
                 />
               </div>
               <div class="settings-field">
@@ -600,6 +671,12 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
                     <span class="palette-preview" style={{ background: bottom ? `linear-gradient(to bottom, ${color}, ${bottom})` : color }} />
                   </Button>
                 ))}
+                <Button className="palette-button" variant="ghost" size="icon"
+                  aria-label={`Прозрачная с рамкой: ${label.toLowerCase()}`}
+                  aria-pressed="false" data-tooltip="Прозрачная с рамкой"
+                  data-badge-color-for={id} data-badge-color="transparent">
+                  <span class="palette-preview outline-palette-preview" />
+                </Button>
               </div>
             </div>
           ))}
@@ -818,6 +895,11 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
             '--story-caption-width': `${(360 / contentWidth) * 100}%`,
           }}
         >
+          <div class="partner-logo-area" hidden>
+            <img class="partner-story-logo" alt="" draggable="false" tabindex="0" role="slider" aria-label="Положение логотипа" aria-valuemin="0" aria-valuemax="2" aria-valuenow="1" aria-valuetext="Внизу по центру" />
+          </div>
+          <canvas class="partner-details" width="960" height="400" aria-label="Характеристики и контакты" hidden></canvas>
+          <div class="gazprom-cta-handle" role="slider" tabindex="0" aria-label="Выравнивание призыва к действию. Перетащите или используйте стрелки" aria-valuemin="0" aria-valuemax="2" aria-valuenow="0" aria-valuetext="Слева" hidden></div>
           <div
             class="story-backgrounds"
             style={{ background: palette[0].color }}
@@ -836,6 +918,8 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
               height={photoHeight}
               aria-hidden="true"
             ></canvas>
+            <img class="gazprom-photo-mark" src={whiteWordmark} alt="Логотип Энергомаш. Перетащите, чтобы поменять местами с плашкой" draggable="false" tabindex="0" role="button" />
+            <span class="partner-photo-registry" tabindex="0" role="button" aria-label="Плашка ПП РФ. Перетащите, чтобы поменять местами с логотипом">ПП РФ № 719</span>
             <input
               class="story-photo-input"
               type="file"
@@ -1011,9 +1095,9 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
               <span></span>
             </div>
             <div class="story-viewer-header">
-              <span class="story-viewer-avatar"></span>
+              <span class="story-viewer-avatar"><img src={orangeMark} data-default-logo={orangeMark} alt="" /></span>
               <span class="story-viewer-author">
-                <strong>Имя автора</strong>
+                <strong>Энергомаш</strong>
                 <small>Недавно</small>
               </span>
               <span class="story-viewer-menu">⋮</span>
@@ -1052,10 +1136,470 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
       <p class="editor-hint" aria-hidden="true"></p>
     </main>
     <script>
+      const templateStory = document.querySelector<HTMLElement>('.story')
+      const templatePanel = document.querySelector<HTMLElement>('.new-settings-panel')
+      const partnerLogo = document.querySelector<HTMLImageElement>('.partner-story-logo')
+      const partnerLogoArea = document.querySelector<HTMLElement>('.partner-logo-area')
+      let partnerLogoPosition = 1
+      let partnerLogoDragOffset = 0
+      const setPartnerLogoPosition = (position: number) => {
+        partnerLogoPosition = Math.max(0, Math.min(2, position))
+        partnerLogo?.style.setProperty('--partner-logo-position', `${partnerLogoPosition * 50}%`)
+        partnerLogo?.setAttribute('aria-valuenow', String(partnerLogoPosition))
+        partnerLogo?.setAttribute('aria-valuetext', logoPositions[partnerLogoPosition])
+      }
+      const movePartnerLogo = (event: PointerEvent) => {
+        if (!partnerLogoArea || !partnerLogo) return
+        const bounds = partnerLogoArea.getBoundingClientRect()
+        const available = bounds.width - partnerLogo.getBoundingClientRect().width
+        const progress = available > 0 ? Math.max(0, Math.min(1, (event.clientX - bounds.left - partnerLogoDragOffset) / available)) : 0
+        partnerLogo.style.setProperty('--partner-logo-position', `${progress * 100}%`)
+      }
+      partnerLogo?.addEventListener('pointerdown', (event) => {
+        if (event.button !== 0) return
+        partnerLogoDragOffset = event.clientX - partnerLogo.getBoundingClientRect().left
+        partnerLogo.setPointerCapture(event.pointerId)
+        partnerLogo.setAttribute('data-dragging', '')
+      })
+      partnerLogo?.addEventListener('pointermove', (event) => {
+        if (partnerLogo.hasPointerCapture(event.pointerId)) movePartnerLogo(event)
+      })
+      partnerLogo?.addEventListener('lostpointercapture', () => {
+        const progress = Number.parseFloat(partnerLogo.style.getPropertyValue('--partner-logo-position') || '50')
+        partnerLogo.removeAttribute('data-dragging')
+        setPartnerLogoPosition(Math.round(progress / 50))
+      })
+      partnerLogo?.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+          event.preventDefault()
+          setPartnerLogoPosition(partnerLogoPosition + (event.key === 'ArrowLeft' ? -1 : 1))
+        }
+      })
+      const templateButtons = document.querySelectorAll<HTMLButtonElement>('[data-template]')
+      const partnerFields = document.querySelector<HTMLElement>('.partner-fields')
+      const partnerInputs = document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('.partner-field')
+      const partnerDetails = document.querySelector<HTMLCanvasElement>('.partner-details')
+      const partnerCtaField = document.querySelector<HTMLElement>('.partner-cta-field')
+      const gazpromCtaHandle = document.querySelector<HTMLElement>('.gazprom-cta-handle')
+      const photoLogoSettings = document.querySelector<HTMLElement>('.gazprom-photo-logo-settings')
+      const photoMark = document.querySelector<HTMLImageElement>('.gazprom-photo-mark')
+      const photoRegistry = document.querySelector<HTMLElement>('.partner-photo-registry')
+      for (const element of [photoMark, photoRegistry]) {
+        if (!element) continue
+        let drag: { pointerId: number; pointerX: number; left: number } | null = null
+        element.addEventListener('pointerdown', (event) => {
+          if (!event.isPrimary || event.button !== 0 || !templateStory?.hasAttribute('data-partner-template')) return
+          const photoBounds = element.parentElement?.getBoundingClientRect()
+          if (!photoBounds) return
+          event.stopPropagation()
+          drag = { pointerId: event.pointerId, pointerX: event.clientX, left: element.getBoundingClientRect().left - photoBounds.left }
+          element.setPointerCapture(event.pointerId)
+          element.setAttribute('data-dragging', '')
+        })
+        element.addEventListener('pointermove', (event) => {
+          if (!drag || drag.pointerId !== event.pointerId) return
+          event.stopPropagation()
+          const photoWidth = element.parentElement?.getBoundingClientRect().width ?? 0
+          const maxLeft = Math.max(0, photoWidth - element.getBoundingClientRect().width)
+          element.style.left = `${Math.max(0, Math.min(maxLeft, drag.left + event.clientX - drag.pointerX))}px`
+          element.style.right = 'auto'
+        })
+        const finishDrag = (event: PointerEvent) => {
+          if (!drag || drag.pointerId !== event.pointerId) return
+          const photoBounds = element.parentElement?.getBoundingClientRect()
+          if (photoBounds) {
+            const elementBounds = element.getBoundingClientRect()
+            const onRight = elementBounds.left + elementBounds.width / 2 >= photoBounds.left + photoBounds.width / 2
+            templateStory?.toggleAttribute('data-photo-elements-swapped', element === photoMark ? !onRight : onRight)
+          }
+          drag = null
+          element.removeAttribute('data-dragging')
+          element.style.removeProperty('left')
+          element.style.removeProperty('right')
+        }
+        element.addEventListener('pointerup', finishDrag)
+        element.addEventListener('lostpointercapture', finishDrag)
+        element.addEventListener('keydown', (event) => {
+          if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+          event.preventDefault()
+          const onRight = event.key === 'ArrowRight'
+          templateStory?.toggleAttribute('data-photo-elements-swapped', element === photoMark ? !onRight : onRight)
+        })
+      }
+      document.querySelectorAll<HTMLButtonElement>('.photo-logo-color').forEach((button, _, buttons) => {
+        button.addEventListener('click', () => {
+          if (photoMark) photoMark.src = button.dataset.photoLogo ?? ''
+          buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)))
+        })
+      })
+      document.querySelectorAll<HTMLButtonElement>('.photo-registry-color').forEach((button, _, buttons) => {
+        button.addEventListener('click', () => {
+          const color = button.dataset.registryColor ?? '#212121'
+          templateStory?.style.setProperty('--registry-background', color)
+          templateStory?.style.setProperty('--registry-foreground', color === '#ffffff' ? '#212121' : '#ffffff')
+          buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)))
+        })
+      })
+      let gazpromCtaAlignment = 0
+      let gazpromCtaProgress = 0
+      let gazpromCtaAnimation = 0
+      let gazpromCtaDragStart = 0
+      let gazpromCtaStartProgress = 0
+      const setGazpromCtaAlignment = (value: number) => {
+        gazpromCtaAlignment = Math.max(0, Math.min(2, value))
+        gazpromCtaHandle?.setAttribute('aria-valuenow', String(gazpromCtaAlignment))
+        gazpromCtaHandle?.setAttribute('aria-valuetext', ['Слева', 'По центру', 'Справа'][gazpromCtaAlignment])
+        cancelAnimationFrame(gazpromCtaAnimation)
+        const from = gazpromCtaProgress
+        const target = gazpromCtaAlignment / 2
+        const start = performance.now()
+        const animate = (now: number) => {
+          const elapsed = Math.min(1, (now - start) / 180)
+          gazpromCtaProgress = from + (target - from) * (1 - (1 - elapsed) ** 3)
+          void drawPartnerDetails()
+          if (elapsed < 1) gazpromCtaAnimation = requestAnimationFrame(animate)
+        }
+        gazpromCtaAnimation = requestAnimationFrame(animate)
+      }
+      gazpromCtaHandle?.addEventListener('pointerdown', (event) => {
+        if (event.button !== 0) return
+        cancelAnimationFrame(gazpromCtaAnimation)
+        gazpromCtaDragStart = event.clientX
+        gazpromCtaStartProgress = gazpromCtaProgress
+        gazpromCtaHandle.setPointerCapture(event.pointerId)
+      })
+      gazpromCtaHandle?.addEventListener('pointermove', (event) => {
+        if (!gazpromCtaHandle.hasPointerCapture(event.pointerId)) return
+        const bounds = gazpromCtaHandle.getBoundingClientRect()
+        gazpromCtaProgress = Math.max(0, Math.min(1, gazpromCtaStartProgress + (event.clientX - gazpromCtaDragStart) / bounds.width))
+        void drawPartnerDetails()
+      })
+      gazpromCtaHandle?.addEventListener('lostpointercapture', () => setGazpromCtaAlignment(Math.round(gazpromCtaProgress * 2)))
+      gazpromCtaHandle?.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+        event.preventDefault()
+        setGazpromCtaAlignment(gazpromCtaAlignment + (event.key === 'ArrowLeft' ? -1 : 1))
+      })
+      const sharedCharacteristics: Record<string, string> = {
+        model: 'new-model-name', price: 'new-model-price', purpose: 'new-model-purpose', volume: 'new-cistern-volume', axles: 'new-cistern-axles', section: 'new-cistern-section',
+        'label-volume': 'spec-label-volume', 'label-axles': 'spec-label-axles', 'label-section': 'spec-label-section',
+      }
+      const sharedField = (key: string) => document.getElementById(sharedCharacteristics[key]) as HTMLInputElement | HTMLTextAreaElement | null
+      const formatPartnerPhone = (value: string) => {
+        const digits = value.replace(/\D/g, '').slice(0, 11)
+        if (!digits) return ''
+        const hasPrefix = /^[78]/.test(digits) || digits.length === 11
+        const prefix = hasPrefix ? digits[0] : '8'
+        const number = hasPrefix ? digits.slice(1) : digits
+        if (!number) return prefix
+        let formatted = `${prefix} (${number.slice(0, 3)}`
+        if (number.length >= 3) formatted += ')'
+        if (number.length > 3) formatted += ` ${number.slice(3, 6)}`
+        if (number.length > 6) formatted += `-${number.slice(6, 8)}`
+        if (number.length > 8) formatted += `-${number.slice(8, 10)}`
+        return formatted
+      }
+      const partnerPhoneInput = document.querySelector<HTMLInputElement>('.partner-field[data-field="phone"]')
+      partnerPhoneInput?.addEventListener('beforeinput', (event) => {
+        if (event.inputType !== 'deleteContentBackward') return
+        const start = partnerPhoneInput.selectionStart ?? 0
+        const end = partnerPhoneInput.selectionEnd ?? start
+        if (start !== end || start === 0 || /\d/.test(partnerPhoneInput.value[start - 1])) return
+        let digit = start - 1
+        while (digit > 0 && !/\d/.test(partnerPhoneInput.value[digit])) digit--
+        event.preventDefault()
+        partnerPhoneInput.setRangeText('', digit, start, 'start')
+        partnerPhoneInput.dispatchEvent(new Event('input', { bubbles: true }))
+      })
+      let activePartner = 'energomash'
+      const partnerData: Record<string, Record<string, string>> = {}
+      try { Object.assign(partnerData, JSON.parse(localStorage.getItem('partner-details') || '{}')) } catch { /* Storage is optional. */ }
+      const defaultPartnerCta = 'Призыв к действию в одну,\nдве или три строки'
+      for (const id of ['europlan', 'vtb', 'gazprom', 'inter', 'element']) {
+        partnerData[id] ??= {}
+        if (!Object.hasOwn(partnerData[id], 'cta')) partnerData[id].cta = defaultPartnerCta
+        if (!Object.hasOwn(partnerData[id], 'name')) partnerData[id].name = 'Имя'
+        if (!Object.hasOwn(partnerData[id], 'phone')) partnerData[id].phone = '91234567890'
+      }
+      const gazpromBlockHeight = (values: Record<string, string>) => {
+        const cta = values.cta?.trim() || ''
+        const hasContacts = Boolean(values.name?.trim() || values.phone?.trim())
+        if (!cta && !hasContacts) return 0
+        const context = document.createElement('canvas').getContext('2d')
+        if (context) {
+          context.font = `700 ${['europlan', 'element'].includes(activePartner) ? 41 : 43}px ${getComputedStyle(templateStory!).getPropertyValue('--partner-font').trim() || 'sans-serif'}, sans-serif`
+          context.letterSpacing = activePartner === 'gazprom' ? '-0.5px' : '0px'
+        }
+        let lineCount = 0
+        if (cta) {
+          for (const paragraph of cta.split('\n')) {
+            let line = ''
+            for (const word of paragraph.trim().split(/\s+/)) {
+              if (!word) continue
+              const next = line ? `${line} ${word}` : word
+              if (line && context && context.measureText(next).width > (['europlan', 'gazprom'].includes(activePartner) ? 940 : 964)) {
+                lineCount++
+                line = word
+              } else line = next
+            }
+            lineCount++
+          }
+        }
+        return 64 + Math.min(lineCount, 3) * 54 + (cta && hasContacts ? 32 : 0) + (hasContacts ? 105 : 0)
+      }
+      const updateGazpromPhotoHeight = () => {
+        if (!templateStory || activePartner === 'energomash') return
+        const values = partnerData[activePartner] || {}
+        const blockHeight = gazpromBlockHeight(values)
+        const photoBottom = 1920 - 220 - blockHeight - 372
+        const edgePhoto = ['vtb', 'element', 'inter'].includes(activePartner)
+        const photoInset = ['europlan', 'gazprom'].includes(activePartner) ? 24 : 12
+        templateStory.dataset.gazpromPhotoHeight = String(Math.round(edgePhoto ? photoBottom : (photoBottom - photoInset) * 1080 / (1080 - photoInset * 2)))
+        templateStory.dispatchEvent(new Event('templatechange'))
+      }
+      const drawPartnerDetails = async () => {
+        if (!partnerDetails || !templateStory || activePartner === 'energomash') return
+        const context = partnerDetails.getContext('2d')
+        if (!context) return
+        const font = getComputedStyle(templateStory).getPropertyValue('--partner-font').trim() || 'sans-serif'
+        await document.fonts.load(`400 32px ${font}`).catch(() => [])
+        if (activePartner !== 'energomash') {
+          await document.fonts.load(`700 60px ${font}`).catch(() => [])
+          await document.fonts.load(`500 88px ${font}`).catch(() => [])
+          await document.fonts.load(`600 54px ${font}`).catch(() => [])
+          partnerDetails.width = 1080
+          partnerDetails.height = 1920
+          context.letterSpacing = activePartner === 'gazprom' ? '-0.5px' : '0px'
+          const values = { ...partnerData[activePartner] }
+          for (const key of Object.keys(sharedCharacteristics)) values[key] = sharedField(key)?.value ?? ''
+          const photo = templateStory.querySelector<HTMLCanvasElement>('.story-photo canvas')
+          const edgePhoto = ['vtb', 'element', 'inter'].includes(activePartner)
+          const spacious = ['europlan', 'gazprom'].includes(activePartner)
+          const photoInset = spacious ? 24 : 12
+          const photoBottom = edgePhoto ? (photo?.height ?? 1296) : photoInset + (photo?.height ?? 1296) * (1080 - photoInset * 2) / 1080
+          const textTop = photoBottom + 38
+          const formatPrice = (value: string) => {
+            const raw = value.trim().replace(/\s*₽\s*$/, '').trim()
+            const digits = raw.replace(/[\s\u00a0\u202f]/g, '')
+            return `${/^\d+$/.test(digits) ? digits.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : raw} ₽`
+          }
+          const drawWrapped = (text: string, x: number, y: number, width: number, lineHeight: number, maxLines: number, alignment = 0) => {
+            let count = 0
+            const drawLine = (line: string) => context.fillText(line, x + Math.max(0, width - context.measureText(line).width) * alignment, y + count * lineHeight, width)
+            for (const paragraph of text.split('\n')) {
+              let line = ''
+              for (const word of paragraph.trim().split(/\s+/)) {
+                if (!word) continue
+                const next = line ? `${line} ${word}` : word
+                if (line && context.measureText(next).width > width) {
+                  drawLine(line)
+                  count++
+                  line = word
+                  if (count >= maxLines) return
+                } else line = next
+              }
+              if (line) drawLine(line)
+              count++
+              if (count >= maxLines) return
+            }
+          }
+          context.textBaseline = 'top'
+          const partnerStyles = getComputedStyle(templateStory)
+          const partnerPrimary = partnerStyles.getPropertyValue('--partner-primary').trim()
+          const partnerAccent = partnerStyles.getPropertyValue('--partner-accent').trim()
+          const partnerSoft = partnerStyles.getPropertyValue('--partner-soft').trim()
+          const fontAdjustment = ['europlan', 'element'].includes(activePartner) ? 2 : 0
+          const smallCorners = ['vtb', 'element', 'inter'].includes(activePartner)
+          const pillCorners = activePartner === 'inter'
+          context.fillStyle = partnerPrimary
+          context.font = `600 ${96 - fontAdjustment}px ${font}, sans-serif`
+          context.fillText(values.model || '', spacious ? 52 : 40, textTop + 16, spacious ? 532 : 544)
+          if (values.price?.trim()) {
+            const priceText = formatPrice(values.price)
+            context.font = `500 ${54 - fontAdjustment}px ${font}, sans-serif`
+            const priceWidth = Math.min(420, Math.max(140, context.measureText(priceText).width + 64))
+            context.fillStyle = partnerAccent
+            context.beginPath()
+            const priceRight = spacious ? 1028 : 1040
+            context.roundRect(priceRight - priceWidth, textTop - 2, priceWidth, 104, pillCorners ? 52 : smallCorners ? 10 : 22)
+            context.fill()
+            context.fillStyle = '#ffffff'
+            context.textAlign = 'center'
+            context.textBaseline = 'middle'
+            context.fillText(priceText, priceRight - priceWidth / 2, textTop + 56, priceWidth - 64)
+            context.textBaseline = 'top'
+            context.textAlign = 'left'
+          }
+          context.fillStyle = partnerPrimary
+          context.font = `400 ${35 - fontAdjustment}px ${font}, sans-serif`
+          const purposeX = spacious ? 52 : 40
+          const purposeWidth = spacious ? 512 : 524
+          drawWrapped(values.purpose || '', purposeX, textTop + 152, purposeWidth, 52, 2)
+          const purposeLines = (values.purpose || '').trim() ? Math.min(2, (values.purpose || '').split('\n').reduce((count, line) => count + Math.max(1, Math.ceil(context.measureText(line).width / purposeWidth)), 0)) : 0
+          drawWrapped('от завода «Энергомаш»', purposeX, textTop + 152 + purposeLines * 52, purposeWidth, 52, 1)
+          const specs = [['volume', 'Объём'], ['axles', 'Оси'], ['section', 'Сечение']]
+          let specRight = spacious ? 1016 : 1028
+          for (const [key, fallback] of specs.filter(([key]) => values[key]).reverse()) {
+            const label = values[`label-${key}`] ?? fallback
+            const value = key === 'volume' && !/м\s*[³3]\s*$/i.test(values[key]) ? `${values[key].trim()} м³` : values[key]
+            context.font = `400 ${29 - fontAdjustment}px ${font}, sans-serif`
+            const labelWidth = context.measureText(label).width
+            context.font = `700 ${36 - fontAdjustment}px ${font}, sans-serif`
+            const valueWidth = context.measureText(value).width
+            const width = Math.min(118, Math.max(labelWidth, valueWidth))
+            context.textAlign = 'right'
+            context.font = `400 ${29 - fontAdjustment}px ${font}, sans-serif`
+            context.fillText(label, specRight, textTop + 160, 118)
+            context.font = `700 ${36 - fontAdjustment}px ${font}, sans-serif`
+            context.fillText(value, specRight, textTop + 210, 118)
+            specRight -= width + 30
+          }
+          context.textAlign = 'left'
+          if (gazpromBlockHeight(values) > 0) {
+            const blockTop = textTop + 334
+            const blockHeight = gazpromBlockHeight(values)
+            context.fillStyle = partnerSoft
+            context.beginPath()
+            const edgeBlock = ['vtb', 'element', 'inter'].includes(activePartner)
+            const blockInset = edgeBlock ? 0 : spacious ? 24 : 12
+            context.roundRect(blockInset, blockTop, 1080 - 2 * blockInset, blockHeight, edgeBlock ? 0 : smallCorners ? 14 : 30)
+            context.fill()
+            context.fillStyle = partnerPrimary
+            context.font = `700 ${43 - fontAdjustment}px ${font}, sans-serif`
+            drawWrapped(values.cta || '', spacious ? 64 : 52, blockTop + 32, spacious ? 940 : 964, 54, 3, gazpromCtaProgress)
+            if (gazpromCtaHandle) {
+              gazpromCtaHandle.hidden = !values.cta?.trim()
+              gazpromCtaHandle.style.top = `${(blockTop + 12) / 1920 * 100}%`
+              gazpromCtaHandle.style.height = `${Math.max(54, blockHeight - (values.name?.trim() || values.phone?.trim() ? 129 : 24)) / 1920 * 100}%`
+            }
+            if (values.name?.trim() || values.phone?.trim()) {
+              context.fillStyle = '#ffffff'
+              context.beginPath()
+              context.roundRect(spacious ? 40 : 28, blockTop + blockHeight - 130, spacious ? 1000 : 1024, 105, smallCorners ? 10 : 22)
+              context.fill()
+              context.fillStyle = '#d4dae4'
+              context.fillRect(539, blockTop + blockHeight - 110, 2, 65)
+              context.fillStyle = partnerPrimary
+              context.font = `600 ${38 - fontAdjustment}px ${font}, sans-serif`
+              context.textBaseline = 'middle'
+              context.textAlign = 'center'
+              context.fillText(values.name || '', spacious ? 290 : 284, blockTop + blockHeight - 77.5, 460)
+              context.fillText(formatPartnerPhone(values.phone || ''), spacious ? 790 : 796, blockTop + blockHeight - 77.5, 460)
+              context.textAlign = 'left'
+              context.textBaseline = 'top'
+            }
+          }
+          if (gazpromCtaHandle && !gazpromBlockHeight(values)) gazpromCtaHandle.hidden = true
+          partnerDetails.hidden = false
+          return
+        }
+        partnerDetails.width = 960
+        partnerDetails.height = 400
+        context.clearRect(0, 0, partnerDetails.width, partnerDetails.height)
+        context.fillStyle = getComputedStyle(templateStory).getPropertyValue('--partner-primary').trim() || '#222'
+        context.font = `400 32px ${font}, sans-serif`
+        context.textBaseline = 'top'
+        const values = { ...partnerData[activePartner] }
+        for (const key of Object.keys(sharedCharacteristics)) values[key] = sharedField(key)?.value ?? ''
+        const specs = [['volume', 'Объём'], ['axles', 'Оси'], ['section', 'Сечение']].map(([key, fallback]) => values[key] ? `${values[`label-${key}`] ?? fallback}: ${values[key]}` : '')
+        const price = values.price?.trim() ? `${values.price.trim().replace(/\s*₽\s*$/, '')} ₽` : ''
+        const lines = [values.model, price, values.purpose, ...specs, values.phone, values.email, values.name].flatMap((value) => (value || '').split('\n')).map((value) => value.trim()).filter(Boolean)
+        let y = 0
+        for (const line of lines) {
+          let current = ''
+          for (const word of line.split(/\s+/)) {
+            const next = current ? `${current} ${word}` : word
+            if (current && context.measureText(next).width > 960) {
+              if (y < 400) context.fillText(current, 0, y, 960)
+              y += 42
+              current = word
+            } else current = next
+          }
+          if (y < 400) context.fillText(current, 0, y, 960)
+          y += 42
+        }
+        partnerDetails.hidden = lines.length === 0
+      }
+      partnerInputs.forEach((field) => field.addEventListener('input', () => {
+        const key = field.dataset.field ?? ''
+        if (key === 'phone') {
+          const before = field.value.slice(0, field.selectionStart ?? field.value.length).replace(/\D/g, '').length
+          const rawDigits = field.value.replace(/\D/g, '')
+          const cursorDigits = before + (rawDigits && !/^[78]/.test(rawDigits) && rawDigits.length < 11 ? 1 : 0)
+          const formatted = formatPartnerPhone(field.value)
+          field.value = formatted
+          let cursor = 0
+          let seen = 0
+          while (cursor < formatted.length && seen < cursorDigits) {
+            if (/\d/.test(formatted[cursor])) seen++
+            cursor++
+          }
+          field.setSelectionRange(cursor, cursor)
+        }
+        if (key in sharedCharacteristics) {
+          const shared = sharedField(key)
+          if (shared) {
+            shared.value = field.value
+            shared.dispatchEvent(new Event('input', { bubbles: true }))
+          }
+          void drawPartnerDetails()
+          return
+        }
+        partnerData[activePartner] ??= {}
+        partnerData[activePartner][key] = field.value
+        try { localStorage.setItem('partner-details', JSON.stringify(partnerData)) } catch { /* Storage is optional. */ }
+        updateGazpromPhotoHeight()
+        void drawPartnerDetails()
+      }))
+      document.querySelectorAll<HTMLButtonElement>('.photo-ratio').forEach((button) => {
+        button.addEventListener('click', () => { if (activePartner === 'gazprom') void drawPartnerDetails() })
+      })
+      const viewerAuthor = document.querySelector<HTMLElement>('.story-viewer-author strong')
+      const viewerAvatar = document.querySelector<HTMLImageElement>('.story-viewer-avatar img')
+      viewerAvatar?.setAttribute('data-energomash', '')
+      templateButtons.forEach((button) => button.addEventListener('click', () => {
+        const isPartner = button.dataset.template !== 'energomash'
+        activePartner = button.dataset.template ?? 'energomash'
+        if (photoLogoSettings) photoLogoSettings.hidden = !isPartner
+        if (gazpromCtaHandle && !isPartner) gazpromCtaHandle.hidden = true
+        if (partnerFields) partnerFields.hidden = !isPartner
+        if (partnerCtaField) partnerCtaField.hidden = !isPartner
+        const partnerEmail = document.querySelector<HTMLInputElement>('.partner-field[data-field="email"]')
+        if (partnerEmail) partnerEmail.hidden = isPartner
+        partnerInputs.forEach((field) => {
+          const key = field.dataset.field ?? ''
+          field.value = key in sharedCharacteristics ? sharedField(key)?.value ?? '' : partnerData[activePartner]?.[key] ?? field.dataset.default ?? ''
+          if (key === 'phone') field.value = formatPartnerPhone(field.value)
+        })
+        const enlargedLogo = button.dataset.template === 'gazprom' || button.dataset.template === 'inter'
+        templatePanel?.toggleAttribute('data-partner-template', isPartner)
+        templateStory?.toggleAttribute('data-partner-template', isPartner)
+        if (templateStory) templateStory.dataset.template = button.dataset.template ?? 'energomash'
+        templateStory?.toggleAttribute('data-large-partner-logo', enlargedLogo)
+        templateStory?.toggleAttribute('data-europlan-template', button.dataset.template === 'europlan')
+        if (isPartner) updateGazpromPhotoHeight()
+        else templateStory?.dispatchEvent(new Event('templatechange'))
+        void drawPartnerDetails()
+        if (viewerAuthor) viewerAuthor.textContent = button.getAttribute('aria-label') ?? ''
+        if (viewerAvatar) viewerAvatar.src = button.dataset.logo || viewerAvatar.dataset.defaultLogo || ''
+        viewerAvatar?.toggleAttribute('data-energomash', !isPartner)
+        templateButtons.forEach((option) => option.setAttribute('aria-pressed', String(option === button)))
+        if (partnerLogo && partnerLogoArea) {
+          partnerLogoArea.hidden = !isPartner
+          if (isPartner) {
+            partnerLogo.src = button.dataset.logo ?? ''
+            partnerLogo.alt = button.getAttribute('aria-label') ?? ''
+          }
+        }
+      }))
       document.querySelectorAll<HTMLTextAreaElement>('.new-settings-panel .characteristics-purpose').forEach((field) => {
         let acceptedValue = ''
         field.addEventListener('focus', () => { acceptedValue = field.value })
         field.addEventListener('input', () => {
+          if (!field.getClientRects().length || field.value.length <= acceptedValue.length) {
+            acceptedValue = field.value
+            return
+          }
           const measure = field.cloneNode() as HTMLTextAreaElement
           const style = getComputedStyle(field)
           measure.value = field.value
@@ -1065,9 +1609,10 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
           const lineHeight = parseFloat(style.lineHeight)
           const lines = Math.ceil((measure.scrollHeight - padding) / lineHeight)
           measure.remove()
-          if (lines > 2) field.value = acceptedValue
+          const maxLines = field.id === 'new-model-purpose' || field.dataset.field === 'cta' ? 3 : 2
+          if (lines > maxLines) field.value = acceptedValue
           else acceptedValue = field.value
-        })
+        }, { capture: true })
       })
       const normalizeColor = (color: string | null) => color === '#f1f1f1' || color === '#e0e0e0' ? '#bdbdbd' : color
       const isLightColor = (color: string) => color === '#ffffff' || color === '#bdbdbd'
@@ -1190,40 +1735,50 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
       const managerContext = managerCanvas?.getContext('2d')
       const ctaCanvas = story?.querySelector<HTMLCanvasElement>('.story-cta')
       const ctaContext = ctaCanvas?.getContext('2d')
-      let ctaAlign: CanvasTextAlign = 'left'
       let footerSwapped = false
       let ctaIndex = 0
+      let ctaProgress = 0
+      let ctaAnimation = 0
+      let renderCtaPosition = () => {}
       const setCtaPosition = (index: number) => {
         ctaIndex = Math.max(0, Math.min(2, index))
-        ctaAlign = (['left', 'center', 'right'] as const)[ctaIndex]
         ctaCanvas?.setAttribute('aria-valuenow', String(ctaIndex))
         ctaCanvas?.setAttribute('aria-valuetext', ['Слева', 'По центру', 'Справа'][ctaIndex])
-        void drawDetails()
+        cancelAnimationFrame(ctaAnimation)
+        const from = ctaProgress
+        const target = ctaIndex / 2
+        const start = performance.now()
+        const animate = (now: number) => {
+          const elapsed = Math.min(1, (now - start) / 180)
+          ctaProgress = from + (target - from) * (1 - (1 - elapsed) ** 3)
+          renderCtaPosition()
+          if (elapsed < 1) ctaAnimation = requestAnimationFrame(animate)
+        }
+        ctaAnimation = requestAnimationFrame(animate)
       }
       if (ctaCanvas) {
         let drag: { id: number; x: number; start: number } | null = null
         ctaCanvas.addEventListener('pointerdown', (event) => {
           if (!event.isPrimary || event.button !== 0) return
-          drag = { id: event.pointerId, x: event.clientX, start: ctaIndex }
+          cancelAnimationFrame(ctaAnimation)
+          drag = { id: event.pointerId, x: event.clientX, start: ctaProgress }
           ctaCanvas.setPointerCapture(event.pointerId)
           ctaCanvas.setAttribute('data-dragging', '')
         })
         ctaCanvas.addEventListener('pointermove', (event) => {
           if (!drag || drag.id !== event.pointerId) return
           const width = ctaCanvas.getBoundingClientRect().width
-          const delta = Math.max(-drag.start * width / 2, Math.min((2 - drag.start) * width / 2, event.clientX - drag.x))
-          ctaCanvas.style.translate = `${delta}px 0`
+          if (width) ctaProgress = Math.max(0, Math.min(1, drag.start + (event.clientX - drag.x) / width))
+          renderCtaPosition()
         })
         ctaCanvas.addEventListener('pointerup', (event) => {
           if (!drag || drag.id !== event.pointerId) return
-          const width = ctaCanvas.getBoundingClientRect().width
-          ctaCanvas.style.removeProperty('translate')
-          if (width) setCtaPosition(Math.round(drag.start + (event.clientX - drag.x) / (width / 2)))
+          setCtaPosition(Math.round(ctaProgress * 2))
           drag = null
           ctaCanvas.removeAttribute('data-dragging')
-          ctaCanvas.style.removeProperty('translate')
         })
         ctaCanvas.addEventListener('lostpointercapture', () => {
+          if (drag) setCtaPosition(Math.round(ctaProgress * 2))
           drag = null
           ctaCanvas.removeAttribute('data-dragging')
         })
@@ -1547,6 +2102,7 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
       async function drawDetails() {
         if (!detailsContext || !detailsCanvas) return
         await Promise.all([
+          document.fonts.load('500 44px "Oswald"', '0123456789+()'),
           document.fonts.load('400 32px "Onest"', 'АаZz012 ₽³'),
           document.fonts.load('400 36px "Onest"', 'АаZz012 ₽³'),
           document.fonts.load('700 36px "Onest"', 'АаZz012 ₽³'),
@@ -1597,6 +2153,9 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
         story?.toggleAttribute('data-has-manager', contacts.length > 0)
         if (managerCanvas && managerContext) {
           managerCanvas.hidden = contacts.length === 0
+          const managerHeight = Math.max(132, contacts.length * 52)
+          if (managerCanvas.height !== managerHeight) managerCanvas.height = managerHeight
+          story?.style.setProperty('--manager-contact-height', `${managerHeight / storyLayout.width * 100}cqw`)
           managerContext.clearRect(
             0,
             0,
@@ -1607,20 +2166,18 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
             managerContext.fillStyle =
               isLightColor(footerColor) ? '#212121' : '#fff'
             managerContext.textAlign = footerSwapped ? 'left' : 'right'
-            managerContext.textBaseline = 'middle'
-            const nameGap = contacts.length > 1 && contacts.at(-1)?.isName ? 8 : 0
-            const firstY =
-              managerCanvas.height / 2 - ((contacts.length - 1) * 40 + nameGap) / 2
+            managerContext.textBaseline = 'bottom'
+            const firstY = managerCanvas.height - (contacts.length - 1) * 52
             contacts.forEach((contact, index) => {
               managerContext.font = contact.isPhone
-                ? '700 38px "Onest"'
+                ? '500 44px "Oswald"'
                 : contact.isName
                   ? '500 35px "Onest"'
                   : '500 32px "Onest"'
               managerContext.fillText(
                 contact.value,
                 footerSwapped ? 0 : managerCanvas.width,
-                firstY + index * 40 + (contact.isName && index > 0 ? nameGap : 0),
+                firstY + index * 52,
                 managerCanvas.width,
               )
             })
@@ -1699,9 +2256,9 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
         }
         if (specsCanvas && specsContext) {
           const columns = items.map(({ label, value }) => {
-            specsContext.font = '400 28px "Onest"'
+            specsContext.font = '400 30px "Onest"'
             const labelWidth = specsContext.measureText(label).width
-            specsContext.font = '700 36px "Onest"'
+            specsContext.font = '700 38px "Onest"'
             return (
               Math.max(labelWidth, specsContext.measureText(value).width) + 4
             )
@@ -1733,10 +2290,10 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
               specsContext.fillStyle = color
             }
             specsContext.globalAlpha = 0.7
-            specsContext.font = '400 28px "Onest"'
+            specsContext.font = '400 30px "Onest"'
             specsContext.fillText(label, textX, 12, columnWidth)
             specsContext.globalAlpha = 1
-            specsContext.font = '700 36px "Onest"'
+            specsContext.font = '700 38px "Onest"'
             specsContext.fillText(value, textX, 44, columnWidth)
             columnX += columnWidth + gap
           })
@@ -1750,7 +2307,7 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
         let badgeBottom = 0
         if (badges.length) {
           detailsContext.globalAlpha = 1
-          detailsContext.font = '400 30px "Onest"'
+          detailsContext.font = '400 32px "Onest"'
           detailsContext.textAlign = 'center'
           detailsContext.textBaseline = 'middle'
           const gap = 16
@@ -1763,17 +2320,25 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
               ? ['Субсидия Минпромторга РФ', 'до 500 000 ₽']
               : wrapStoryText(detailsContext, label, cellWidth - 32),
           )
-          const lineHeight = 36
+          const lineHeight = 39
           const badgeHeight = Math.max(112, Math.max(...badgeLines.map((lines) => lines.length)) * lineHeight + 40)
           badgeBottom = y + (column ? badges.length * badgeHeight + (badges.length - 1) * gap : badgeHeight)
-          badges.forEach(({ color }, index) => {
+          badges.forEach(({ color: badgeColor }, index) => {
             const x = column ? 0 : index * (cellWidth + gap)
             const badgeY = y + (column ? index * (badgeHeight + gap) : 0)
-            detailsContext.fillStyle = color
             detailsContext.beginPath()
-            detailsContext.roundRect(x, badgeY, cellWidth, badgeHeight, 12)
-            detailsContext.fill()
-            detailsContext.fillStyle = isLightColor(color) ? '#212121' : '#fff'
+            if (badgeColor === 'transparent') {
+              detailsContext.roundRect(x + 1, badgeY + 1, cellWidth - 2, badgeHeight - 2, 12)
+              detailsContext.strokeStyle = color
+              detailsContext.lineWidth = 2
+              detailsContext.stroke()
+              detailsContext.fillStyle = color
+            } else {
+              detailsContext.roundRect(x, badgeY, cellWidth, badgeHeight, 12)
+              detailsContext.fillStyle = badgeColor
+              detailsContext.fill()
+              detailsContext.fillStyle = isLightColor(badgeColor) ? '#212121' : '#fff'
+            }
             const lines = badgeLines[index]
             const firstLineY = badgeY + badgeHeight / 2 - ((lines.length - 1) * lineHeight) / 2
             lines.forEach((line, lineIndex) =>
@@ -1794,15 +2359,17 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
             const padding = 24
             const height = lines.length * lineHeight + padding * 2
             if (ctaCanvas.height !== height) ctaCanvas.height = height
-            ctaContext.clearRect(0, 0, ctaCanvas.width, ctaCanvas.height)
-            ctaContext.fillStyle = color
-            ctaContext.font = '700 50px "Onest"'
-            ctaContext.textBaseline = 'middle'
-            ctaContext.textAlign = ctaAlign
-            const textX = ctaAlign === 'center' ? ctaCanvas.width / 2 : ctaAlign === 'right' ? ctaCanvas.width : 0
-            lines.forEach((line, index) =>
-              ctaContext.fillText(line, textX, padding + index * lineHeight + lineHeight / 2),
-            )
+            renderCtaPosition = () => {
+              ctaContext.clearRect(0, 0, ctaCanvas.width, ctaCanvas.height)
+              ctaContext.fillStyle = color
+              ctaContext.font = '700 50px "Onest"'
+              ctaContext.textBaseline = 'middle'
+              ctaContext.textAlign = 'left'
+              lines.forEach((line, index) =>
+                ctaContext.fillText(line, Math.max(0, ctaCanvas.width - ctaContext.measureText(line).width) * ctaProgress, padding + index * lineHeight + lineHeight / 2),
+              )
+            }
+            renderCtaPosition()
           } else ctaContext.clearRect(0, 0, ctaCanvas.width, ctaCanvas.height)
         }
         story?.style.setProperty('--story-content-shift', '0cqw')
@@ -1909,6 +2476,8 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
 
         if (rawValue.trim().startsWith('+7') && digits.startsWith('7')) {
           digits = digits.slice(1)
+        } else if (/^8[\s(]/.test(rawValue.trim())) {
+          digits = digits.slice(1)
         } else if (digits.length === 11 && /^[78]/.test(digits)) {
           digits = digits.slice(1)
         }
@@ -1920,7 +2489,7 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
           return
         }
 
-        let formatted = '+7'
+        let formatted = '8'
         if (digits.length > 0) formatted += ` (${digits.slice(0, 3)}`
         if (digits.length >= 3) formatted += ')'
         if (digits.length > 3) formatted += ` ${digits.slice(3, 6)}`
@@ -1948,7 +2517,7 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
       detailFields[0]?.addEventListener('input', () => void drawModel())
       managerPhone?.addEventListener('keydown', (event) => {
         if (/^\d$/.test(event.key) && !managerPhone.value) {
-          managerPhone.value = '+7 '
+          managerPhone.value = '8 '
           managerPhone.setSelectionRange(
             managerPhone.value.length,
             managerPhone.value.length,
@@ -1960,23 +2529,23 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
           event.preventDefault()
           const digits = managerPhone.value
             .replace(/\D/g, '')
-            .replace(/^7/, '')
+            .replace(/^[78]/, '')
             .slice(0, 10)
 
           if (digits.length === 0) {
             managerPhone.value = ''
-            void drawDetails()
+            managerPhone.dispatchEvent(new Event('input', { bubbles: true }))
             return
           }
 
           const remainingDigits = digits.slice(0, -1)
           if (remainingDigits.length === 0) {
             managerPhone.value = ''
-            void drawDetails()
+            managerPhone.dispatchEvent(new Event('input', { bubbles: true }))
             return
           }
 
-          let formatted = '+7'
+          let formatted = '8'
           if (remainingDigits.length > 0)
             formatted += ` (${remainingDigits.slice(0, 3)}`
           if (remainingDigits.length >= 3) formatted += ')'
@@ -1989,9 +2558,10 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
 
           managerPhone.value = formatted
           managerPhone.setSelectionRange(formatted.length, formatted.length)
-          void drawDetails()
+          managerPhone.dispatchEvent(new Event('input', { bubbles: true }))
         }
       })
+      managerPhone?.dispatchEvent(new Event('input', { bubbles: true }))
       for (const field of document.querySelectorAll<HTMLElement>(
         '.settings-text',
       )) {
@@ -2491,7 +3061,7 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
         if (purposeCanvas && purposeCanvas.width !== purposeMaxWidth)
           purposeCanvas.width = purposeMaxWidth
         modelContext.letterSpacing = '0px'
-        const purposeSize = 32
+        const purposeSize = 34
         modelContext.font = `400 ${purposeSize}px "Onest"`
         const visibleLines = wrapStoryText(
           modelContext,
@@ -3082,6 +3652,89 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
       const download =
         document.querySelector<HTMLButtonElement>('.download-button')
       download?.addEventListener('click', async () => {
+        const company = document.querySelector<HTMLButtonElement>('[data-template][aria-pressed="true"]')?.getAttribute('aria-label') || 'Энергомаш'
+        const fileName = `${company.replace(/[\\/:*?"<>|]/g, '').trim()}-1080x1920.png`
+        if (templateStory?.hasAttribute('data-partner-template') && partnerLogo) {
+          await partnerLogo.decode()
+          const image = document.createElement('canvas')
+          image.width = storyLayout.width
+          image.height = storyLayout.height
+          const context = image.getContext('2d')
+          if (!context) return
+          context.fillStyle = getComputedStyle(templateStory).getPropertyValue('--partner-background').trim() || '#ffffff'
+          context.fillRect(0, 0, image.width, image.height)
+          if (photoCanvas) {
+            if (activePartner !== 'energomash') {
+              const edgePhoto = ['vtb', 'element', 'inter'].includes(activePartner)
+              const photoInset = edgePhoto ? 0 : ['europlan', 'gazprom'].includes(activePartner) ? 24 : 12
+              const photoWidth = image.width - photoInset * 2
+              const photoHeight = photoCanvas.height * photoWidth / 1080
+              const elementsSwapped = templateStory.hasAttribute('data-photo-elements-swapped')
+              context.save()
+              context.beginPath()
+              context.roundRect(photoInset, photoInset, photoWidth, photoHeight, edgePhoto ? 0 : activePartner === 'inter' ? 16 : 32)
+              context.clip()
+              context.drawImage(photoCanvas, photoInset, photoInset, photoWidth, photoHeight)
+              if (templateStory.querySelector('.story-photo[data-loaded]')) {
+                const badgeY = photoInset + photoHeight - 112
+                const registryStyles = getComputedStyle(templateStory)
+                context.fillStyle = registryStyles.getPropertyValue('--registry-background').trim() || '#212121'
+                context.beginPath()
+                const badgeX = elementsSwapped ? photoInset + photoWidth - 32 - 290 : photoInset + 32
+                context.roundRect(badgeX, badgeY, 290, 80, activePartner === 'inter' ? 40 : ['vtb', 'element'].includes(activePartner) ? 7 : 14)
+                context.fill()
+                context.fillStyle = registryStyles.getPropertyValue('--registry-foreground').trim() || '#ffffff'
+                const badgeFontSize = ['europlan', 'element'].includes(activePartner) ? 30 : 32
+                context.font = `500 ${badgeFontSize}px Onest, sans-serif`
+                context.letterSpacing = activePartner === 'gazprom' ? '-0.5px' : '0px'
+                context.textAlign = 'center'
+                context.textBaseline = 'middle'
+                await document.fonts.load('500 32px Onest').catch(() => [])
+                context.fillText('ПП РФ № 719', badgeX + 145, badgeY + 40)
+                context.textAlign = 'left'
+                context.textBaseline = 'alphabetic'
+              }
+              const photoMark = templateStory.querySelector<HTMLImageElement>('.gazprom-photo-mark')
+              if (photoMark && templateStory.querySelector('.story-photo[data-loaded]')) {
+                await photoMark.decode()
+                const markWidth = 380
+                const markHeight = markWidth * photoMark.naturalHeight / photoMark.naturalWidth
+                context.shadowColor = 'rgba(0, 0, 0, 0.55)'
+                context.shadowBlur = 6
+                context.shadowOffsetY = 1
+                const markX = elementsSwapped ? photoInset + 32 : photoInset + photoWidth - 32 - markWidth
+                context.drawImage(photoMark, markX, photoInset + photoHeight - 32 - markHeight, markWidth, markHeight)
+              }
+              context.restore()
+            }
+            else context.drawImage(photoCanvas, 0, 0)
+          }
+          await drawPartnerDetails()
+          if (partnerDetails && !partnerDetails.hidden) {
+            const bounds = partnerDetails.getBoundingClientRect()
+            const storyBounds = templateStory.getBoundingClientRect()
+            const scale = image.width / storyBounds.width
+            context.drawImage(partnerDetails, (bounds.left - storyBounds.left) * scale, (bounds.top - storyBounds.top) * scale, bounds.width * scale, bounds.height * scale)
+          }
+          const padding = ['europlan', 'gazprom'].includes(activePartner) ? storyLayout.padding : storyLayout.padding / 2
+          const logoScale = activePartner === 'vtb' ? 0.43 : activePartner === 'element' ? 0.35 : activePartner === 'inter' ? 0.58 : templateStory.hasAttribute('data-large-partner-logo') ? 0.65 : 0.5
+          const width = (image.width - 2 * padding) * logoScale
+          const height = width * partnerLogo.naturalHeight / partnerLogo.naturalWidth
+          const x = padding + (image.width - 2 * padding - width) * partnerLogoPosition / 2
+          const bottomWhitespace = templateStory.hasAttribute('data-europlan-template') ? width * 89 / 945 : 0
+          const bottomPadding = storyLayout.padding
+          context.drawImage(partnerLogo, x, image.height - bottomPadding - height + bottomWhitespace, width, height)
+          image.toBlob((blob) => {
+            if (!blob) return
+            const url = URL.createObjectURL(blob)
+            const link = document.createElement('a')
+            link.href = url
+            link.download = fileName
+            link.click()
+            window.setTimeout(() => URL.revokeObjectURL(url), 1000)
+          }, 'image/png')
+          return
+        }
         const selected = swatches[selectedIndex]
         const color = selected?.dataset.storyColor
         if (!photoCanvas || !color || !logo) return
@@ -3224,7 +3877,7 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
         const logoAspect = exportLogo.naturalWidth / exportLogo.naturalHeight
         const logoWidth = exportWordmark
           ? hasManager
-            ? 480
+            ? 528
             : wordmarkWidth
           : storyLayout.logoHeight * logoAspect
         const logoHeight = exportWordmark
@@ -3235,26 +3888,26 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
           storyLayout.width - 2 * storyLayout.padding - blockWidth
         const blockX = storyLayout.padding + logoTravel * exportLogoProgress
         const logoX = blockX + (blockWidth - logoWidth) * exportLogoProgress
-        const captionSpace = exportCaption ? 42 : 0
-        const footerContentHeight = Math.max(logoHeight + captionSpace, 132)
-        const footerPadding = 36
+        const captionSpace = exportCaption ? (exportWordmark ? 20 : 24) : 0
+        const footerContentHeight = Math.max(logoHeight + captionSpace, hasManager ? managerCanvas?.height ?? 132 : 132)
+        const footerPadding = 60
+        const footerTopPadding = 36
         const logoY = hasManager
-          ? storyLayout.height -
-            footerPadding -
-            (footerContentHeight + logoHeight + captionSpace) / 2
-          : storyLayout.height - storyLayout.padding - captionSpace - logoHeight
+          ? storyLayout.height - footerPadding - logoHeight - captionSpace
+          : storyLayout.height - storyLayout.padding - 24 - captionSpace - logoHeight
         if (ctaCanvas && !ctaCanvas.hidden) {
           context.drawImage(
             ctaCanvas,
             storyLayout.padding,
             hasManager
               ? storyLayout.height -
-                  2 * footerPadding -
+                  footerPadding - footerTopPadding -
                   footerContentHeight -
                   16 -
                   ctaCanvas.height
               : storyLayout.height -
                   storyLayout.padding -
+                  24 -
                   captionSpace -
                   logoHeight -
                   40 -
@@ -3262,16 +3915,13 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
           )
         }
         if (managerCanvas && !managerCanvas.hidden) {
-          const managerTop =
-            storyLayout.height -
-            footerPadding -
-            (footerContentHeight + managerCanvas.height) / 2
+          const managerTop = storyLayout.height - footerPadding - managerCanvas.height
           context.fillStyle = footerColor
           context.fillRect(
             0,
-            storyLayout.height - 2 * footerPadding - footerContentHeight,
+            storyLayout.height - footerPadding - footerTopPadding - footerContentHeight,
             image.width,
-            2 * footerPadding + footerContentHeight,
+            footerPadding + footerTopPadding + footerContentHeight,
           )
           context.drawImage(
             managerCanvas,
@@ -3297,7 +3947,7 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
         context.restore()
         if (exportCaption) {
           await document.fonts.load(
-            '400 28px "Onest"',
+            '400 24px "Onest"',
             'Завод-производитель спецтехники',
           )
           context.fillStyle =
@@ -3306,15 +3956,15 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
                 ? '#212121'
                 : '#fff'
               : exportLogoColor
-          context.font = '400 28px "Onest"'
-          context.textAlign = (['left', 'center', 'right'] as const)[
+          context.font = '400 24px "Onest"'
+          context.textAlign = exportWordmark ? 'right' : (['left', 'center', 'right'] as const)[
             Math.round(exportLogoProgress * lastLogoPosition)
           ]
           context.textBaseline = 'middle'
           context.fillText(
             'Завод-производитель спецтехники',
-            blockX + blockWidth * exportLogoProgress,
-            logoY + logoHeight + 27,
+            exportWordmark ? logoX + logoWidth : blockX + blockWidth * exportLogoProgress,
+            logoY + logoHeight + (exportWordmark ? 8 : 12),
           )
         }
 
@@ -3324,7 +3974,7 @@ const downloadHint = 'Скачать PNG · 1080 × 1920'
           const url = URL.createObjectURL(blob)
           const link = document.createElement('a')
           link.href = url
-          link.download = `story-${image.width}x${image.height}.png`
+          link.download = fileName
           link.click()
           window.setTimeout(() => URL.revokeObjectURL(url), 1000)
         }, 'image/png')
